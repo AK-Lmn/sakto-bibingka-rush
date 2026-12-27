@@ -1,0 +1,2502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABF0lEQVR4nI1TsYrCQBScPeIfWB2HhRCQXGMjBPwIbQQttRJ77yNir1bX3oFNvkE0WFpoQCQpZLFKY2OZWOg+kt3N4mt2F2bmzXvDAoZyqvXMqdYzE8YykW3ffT66yMIkZjrch0n9ndIKiO4DpwkAsH0XZaNYphn/wj0AIAo4CcsYVpj1VefuTm/356vwTj0OlrcsyMdtXyHfT2u0RlcSST2OMIkZbVbYU8ifved5XZEIAIhUaIlyTLPJku63RQf30xo6bGmM0/mYOlcaNQDAYXNRcCRQlka+sw5bcGD7Lr7b/0TMj3HYXDD8tZQklBSA92IUKSg7iAJOwDCJGW1b6kwO8t2jgCP1OJF1c8sumLy8sl8nC4l6AKAtgPvSOdRKAAAAAElFTkSuQmCC" />
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACZklEQVR4nNVXv0sjQRT+dtlKIjapJFUgClsJoqTSf0C4NBYH1yRn4S+wMpU2nlWsLBSLc9McWFyTg+P+gCOIaGMRFlQMGINVGvG4KiRXhJnMTN7sjrMH4lfNJG/e970f83YXeM/w09m+n872k/jwkpDnavnBpoB+2Gk6Nn7cxOQAcrU8bDNhJYDhoz+T5LidADV6BtssvEqAjjyJiEQl+B8w7ty46EXcFS5geisijcR0iuR3hQvSXmcTJWbkDx2p6PQqmCSdzZWeIs9RYpw4UtGJSjw2vQAA+HvzGwDQqLcAAMXAk/zcn7f5ulcZrsNO03FMaquSM2IVl6ff+JqJEMlV9CptehSzAXMWXkvpGyGeXJa287uD/eWXD1y4W85gZ2UJALD/9ecIlxd2mg4KkLJwFl5zIXuQoz9YPwEAbB+vDr08bOL51yMAYGLtBwCgWuqiGHjYWVkiiXuVNsJO03GBQS2ozmZC1OglcoCT80x8/sTXUeRAzCCiGk8lp8CaslrqSk1HgfcAVQpTsLSbQIxeEmAl4uk7gEHEY9MLPHJTcoAogdgPuVqeDxcdosiLgQe3nNGSkwJ0YHec3QId+dFhyAeSCUgB6q0Qs7B9vIqD9RMtOUMxGFZXFz1g8E6Yq+X5MGJZ2NjyybQvzqakPUt/FGJLcH/ehlvOSBE16i1p7DbqLSntYu3joH1M+ulsX3XC7nS11CXPMJHUOV0JyB8p8pfbPxifSklCVLAzom2cCKPvAtVhXHrHp1KkCFK0iQATR7ZnrL6M4krwGhgLUN9kKBu/Av5mZSomUoAJqQjRxkbMm+AfgiRLzG49B14AAAAASUVORK5CYII=" />
+<link rel="apple-touch-icon" href="/icon/apple-touch-icon.png" />
+<title>SAKTO! Bibingka Rush</title>
+<meta name="description" content="A pixel art Simbang Gabi rush in 90 seconds: cook bibingka, puto bumbong, kutsinta, pichi-pichi, sapin-sapin and suman, pull them out at SAKTO, fan the uling, and serve the suki before they walk out. Siyam na gabi, siyam na twist." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sakto-bibingka-rush.vercel.app/" />
+<meta property="og:title" content="SAKTO! Bibingka Rush" />
+<meta property="og:description" content="Gutom na ang buong barangay! Magluto, kunin sa SAKTO, paypay ang uling. 90 seconds, magkano ang kikitain mo? #appbuildersphgamejam2026" />
+<meta property="og:image" content="https://sakto-bibingka-rush.vercel.app/share.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="SAKTO! Bibingka Rush, a pixel art bibingka stall in front of a church before dawn" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#2b1626" />
+<style>
+  @font-face { font-family: "Kakanin Pixel"; font-weight: 400; src: url(data:font/woff2;base64,d09GMgABAAAAAAekAAoAAAAAMqAAAAdXAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAggwK01zAWgE2AiQDgxwLgVAABCAFcgeGThubJzOD9nIPMiKo1gncGILWMP8uKJ5uxCmE0Ajhcc69Oo0xNImxgtbQjNNNRRHDN0vx3fKLCr06iOfH3A0xfYiIpoWI9tE9mSRrJPFKpNF+ACDIpkQgDOXvCzfo49d03qeDvQ2rGFHJvppC5FgoXaM6OC/mgZH+Df/Wqv3e5TISS03KcwmDMPT4vCqc7Di/4xOPEeA3aCLgwbh5A6f9r2XNbvcjBmHA4vFRYSRG3vT1r6m0hLwOCyckoef135qbcEkRk8Yll4zDSHyMxqNwAqu4zKZZJT1uMbKjGrURWOCNoww+lEFg0QizBaX3O9P/9aGgryeaNQwx4PnWWtAHrW8yWV8HJCj0RSWjL9zDrRCergfoAw7ooxHXG/D/d4wUDLDCjyhSsmntYlXHMU8888ufOIireEqgHPms+Wz4nAeFUoAQEJ2a00WPfs/24iIef0QwAnWLgTpXPWpHbSutWlQTP2nwE/4T+r379fh196V7LdEQGQ+FbLeZr4qG3KKGRs36/NKynvKcimx+a2r7ewfyuvksADgD/EF8o/uH/sf8hwfAy3cYFR0VFS1ORY1TMWRAR0NPaXzzEKdNy2SahawYpCZmzbybnIY6KUzzedaYTSiLvFRWfSRtmLGRiIbHAnFifaKYamNGWSycwBSdPs2QdfiRU9c6Csjgn7x+4l7nKOckw2UiUQj0zHphHtU0Ey6B3DRa9HrPAile2WxuqZPhCKidqWxUWNtRWTvZCfFNxhpnCmG7ZGJef4h1E0T2GiJGG+rNZvjoMVeJf1pEmzkHi0ERfdCIhLVACoPIhBnJzeuDxwMSYvs/POO+cRudLCpaAxE00TDbZqJV83DHe+7Mmk40Gd790huFYciIq48e8brPFjEjs2a0UW49qkgQPOjIIVoGlx3VjziHXhGU7mkMnVLvgzQlDnAfDSWJFJMSOaaq6MZrGsyewmHGesZY6i3XZq7zVOKUCaXwnAaUm/NUCkhaJeFObAVeC3m9EbO69MSJT8ikSxeuiNKGkTUyS2lGZYOS1GuYwtCU3et0TEAfKqKnFgXVBbXZNs0im8fQJWTZViaaVbEVzQz3GHdIMwKlgc6FdpfknOJI7MYXzdqWNNWuLZ51wjPvKgsYziQiQYjyB81DqXWG1hJcvKJpySmya15AzQazU5UoI0dEIIFsIpiGpcQ0rPhWFCo/17pPjOWAAdfMsPMMbq2dKBM57ZR8Es/bnL8ExDLajCvT0Au5eeVyz76iA3YvVVQdi5d/Oe5uXpaRnXki6RjKqbHrkQrYnKqrKPUaqGdeQM75NVX08TdCAxenMIqLw7lChykr29IZv/zJAGZpxxyUlTW1mGR5O03IOdnAOhisngZD5/UVhZt+XZ+eRIUDCaMrctkg9NiieL5J9R1Tl6pajcGkAzYEfFiEqxgyGZo4CyYl3KTlilK8d0XvQMa7+2HKF8byzUEDMl4i9y1nXDV4ifp8rXmv94n1kJkJeUYQh8iGYhtka2yfZEZdVbnGmbNbDw+aXcnLU87pLGjyWj/y1HvdQwsFOzOo+uxVQNETsm50F2rLe/X41lL0ZwcAxeqcvF9qFiJ7i6VvUB6onH6qydEaH+S71cHYvPFHi785NTkIaD8Nlwp6ZLT3qXHxoo4LVFDN93yQ3eoLQSXOOLXlTp8aBwo5RYbb4rWtQxItv1rj4bcmqUJWE4wdTgnR8kO3j38GC8RNizYoo7p8YzKapn7H7xsmFXfDXVHfm4mplJMPElT07aSrvEaSMqSlDB21ze4D5ZW64deLEzKMtzG1I8H5GJ3mGyBfl5y5P84iT1WDDE9L7VrFw5U4Fwb5ks3Kh67KTnQZfrMS35mrsTK01kpNDdlxLwdWF1IOgZAjt0wXH/x8LSB6R3fY5NdIsfqA0zmY+fDOXAjMrE83GSuOj3og4TGVW74YUI+UKVsZUsAw5Bh+SBJItDUSqDAWCRAtb03Mr5Uu9ROlWVw+hN/yNOL6cey//z3on39B+vm8fIsv/H8OF6dD0lmneeS3HMcklE0D8yF8jYZh0mkX5o9g6zk/4qAQ6rh5h5YOqtDeJjU7PFogWNKAgh1Usfkq2bEymFcIxllpOAxicHqHjowWBfVtIhFwzrcFIMBtkXjWMCUcpGOBKj+Ip6UGMWUCTw30eMo9957Jkcn/jDf5p2bJoy7pmLB+cuSYfInpMjs2Xvv6YUML4z2zljiY8/9HVFBUUlZRpVqNWpk6uXrqa6Dho4pQNd0wLdvhdLk93s/Xzz8gMCg4JDQsPCIyKhpAhAllXMi09IzMrOwcpY11PsSUS219zLWP87qf9/vbOzq7unv06tNvwGBe+EHwDASGQGFwBBKFxmBx9lcqAEFgCBQGRyBtrTQEgSFQGByBRKExWJz9lQ5AEBgChcERSFsrGYAgMAQKgyNsrqTDuDmzlwY+8QhowrIoAGGwTuVM0dkWZzxpJScbKKdxuMwY2OqKddsjTJq0sLw7d0TWNWfP8tsOFnJyxe5KfYy9/YsA) format("woff2"); }
+  @font-face { font-family: "Kakanin Pixel"; font-weight: 700; src: url(data:font/woff2;base64,d09GMgABAAAAAAfEAAoAAAAAMBwAAAd4AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAggwKzmC8GAE2AiQDgxwLgVAABCAFaQeGThtQJSOSC86GiIrNNYT/lpzKkBIFsNN/SjCEMFHzGhkPkhYuEtGgz0z2vJ3F+cYiC6GIs/OHPTCxEaY1+V/yUdHoLsE/tNbe31lEfDDxhic/KRXrB6RG0kQTT0RoEsXaDtsG+0UbVc/Zy3P8GgCD54D3ykW/U/2oB1z+g+O0N2j2cbPmam6Pt+n4F5bVK0WUJxhfosn9NW+LLYEENN+63oAd6HpCpXK1443uJP38tWL7COt3njVPLJsrfjNFYaoEEFwJrkao/yYb+5quY8NYgfGMPP1/l/1sstlFlq6rkBxsFQ7hMDIbcs+QGULt7gtHaS/vvf3/Z2aWVhUoD9IgLB7jUTgBz39/Md3ukepTogFQ83vSvKWiIIHGg5hjXHDs3re1N43XkTo9hAihxHbsZncDhDXQuI0Qscvx6/nlv78Lxtl2DGG4cAdugoHNImy/4X5bnmKgF68/wwWQLFhntwFSk/AWl/9/Yx0Wl3iKqaeTgaK9P4545Il3PmCqzbJ5tsweoj10gM5EigdLKQ10Mdj28hOn2Eyb+1eEcPDOXe9M7/d67NYPeKl50c+/K9MnIXW0AGOs3jfilxFDMk4iZpi9hW0U+sE0zLQTHABBANyB8x3zQPwMbLw3kZVYSErbtKWiKSdNl9rdUqBNVxWC5dVEnNgElKLCFhJtafT11UxN2ZBSfreSYGItj4LU8roAxcbhFk/m5JsBSSU3Isht8pRUUGJlXyXJk/+t6HI/XwFMBBXDH2exVITeIJcIPMn+6wtUgaoKz+VrE5R3ARsqCuuk6fNUHM0ZA3prOLPW3Lko4ukQAEUAtUSkVmyJQXf3ArzaS0Y7CPpSj2KouD8BS4fEBQAs6+yiM05OrNIRRorqrI1lL2RA9JczBsGphZlWSqB5QHCo5GKWHYaDPAGYCnlp2XRO8CnQXLhfZC/UwRA6aXjre/pH4BcWuW1uX/BDXgRMYGzMnrC0hRlNCIecRXAbwAZdFfCbABbAG9rSOJgLlh2jaRThgN76vNBYcA4+ed6h2tlOao0qZEIJ1JcEa+HBYQgcmN5/CbFDWJ8Yf12c7+tQnZ7lA2fKMtUGyEkchmBywwcR+dyAJSqQkWBywULwXAKYZgAMMIFI+jxpC5DZmgZSqKOsdUMQqM7thb6AIIBzvA5eH4huDzcQpIBuJiD+7DZSt/ki8fMBYxo2H88kdkiAYRLnBIZIzgyK4DBmYcERDPowADgPuNcanAHK3koyoAQSFHSxmX9apUOJijqRhDiHvTN8LEqgOBL7BTJipHyGq4vntkdviw5pZmrtKZM1z8H3SX01j3Ccb9yWoC94Y9Vqos+EeSpaK1RFcaROGTA/8ZfcpY1p4tWiV/OrgFfGsMHbBJNMsnH0rZFLW62LWwg7zkGEdqDOs1anNEArO84nOAlL7dWl6Szke8Ei1c92fu3d+dPt4HY6+EkBPAAYr+rA5EgAjOsaYm2xBiOqGQfcVjN2E+wl8bQbIp7fgHqLtHPBR3Eb0o7gc7QrKq1zwPi6hu1knNDMwSxQ1h4q8NjYlyxkvcme6mm80O1Ebc0OT5H1vUmDlUlTvvIRknRd3Bd9FNwU37ix3uoSX1FJRYtLxK2T2DiW+FoKNp5uLLxQ7FnancrIdfAtMuh21Oe9kn4p8HkpgqOcP4oXeQcDH5tVJAi03cbGez62mMwh0UZqbUH1e0O9Psjfo++fcGfSGtQRiAimJW3Xfwlcd4d+3ftvu0svfkZ83gSra3iYDG1KiS94PR+rrwZAb34nZG7eDVvQP2t1U9CzDT6GuRmyq/AxACm/s46JwYkXsnFihVzN44ONpZfJllv+FWFD6gSmrFUzkkatFeNhiDqhHB/eyHh+yejsMcdOcfxS/PZOehK4R+IDPymznabeOR98W5PQjHEQCb8V7cTWqHj/MaedsBzRj5+oZw5LhP4JGeZK4v0WE2XwsyySNQSArh6uA7thGEoZhzC+KAJ/dqPqWjm/Zb4M4LWPq6bx5XwOKWbUHzAIeuClJwFj3OiszaNsfTkVBsepeK8l1Ce8M8azAFqBuXbmbN+3nebrxLVCf+RJ/f5b9M8wb/A6rsc/9BKwDAZX5eQP8Qfv4jNaOO4P6q/l0GsFekXf5VDj7Y1lkPHCAUuli6ohm6W30Z5aXkIclTfAI9DTHiblwPI3FQJQ8pIdUBDR9BblJQwSs0fbEGRP0wAO3JnLHLyEVpgTbz6/4MONQhgwT346MsPp/uyf++f/vs1/0HmjI50nOn24PxuLt/1x5sWBLy/8Sr5hF/w/jBwZuQpTuCIUqShFK0axilO8EpQIsNgcLo8vEIrEEqlMDkIwgmI4QVK0QqlSa7Q6vcFoMlusNrvD6XJ7vBwujy8QisQSqUyuUKrUGq1ObzBiJrPFarM7nC63x4v72CVsM1J+QoAyLqSntLEufxhhApRxIb3UcCZAGRfSU9pYlz+CMAHKuJBeqlERAAAAAB5yYAr6l5aYf9u7Jp0jiLElKlXdO7qRjq6iQ5WkaO0JxI4b6cujlnTo0L0Gobvl/sl626GJlS3ZYd/k7ss=) format("woff2"); }
+  /* --px: one art pixel. --d1/--d2/--d3: one dot of small, medium and large lettering. All set in layout(). */
+  :root { --px: 2px; --d1: 1.334px; --d2: 2px; --d3: 3px; --ink: #2a1422; --paper: #fff3da; --edge: #b5652e; --wood: #7a431f; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font: 400 calc(var(--d1) * 10) / 1.25 "Kakanin Pixel", ui-monospace, monospace;
+    -webkit-font-smoothing: none; background: #140c26; color: var(--paper);
+    overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; padding: 0; background: none; touch-action: manipulation; }
+  button:focus-visible, input:focus-visible { outline: var(--px) solid #fff; outline-offset: var(--px); }
+  canvas, img { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+  [hidden] { display: none !important; }
+  .ico { width: calc(var(--w) * var(--ip, var(--d1))); height: calc(var(--h) * var(--ip, var(--d1))); vertical-align: -.12em; }
+
+  #app {
+    position: relative; max-width: 760px; height: 100vh; height: 100dvh; margin: 0 auto; overflow: hidden;
+    display: flex; flex-direction: column; background: #3b1f2c;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  /* the plaza carries on behind the game when the window is wider than it */
+  #bgCv { position: fixed; left: 0; top: 0; display: block; pointer-events: none; }
+  #app.framed { box-shadow: 0 0 0 var(--px) var(--ink), 0 0 calc(var(--px) * 14) calc(var(--px) * 2) rgba(12, 6, 26, .7); }
+  #fx { position: absolute; left: 0; top: 0; z-index: 30; pointer-events: none; }
+
+  /* ---------- HUD ---------- */
+  .hud {
+    flex: none; display: flex; align-items: center; gap: 9px; color: var(--ink);
+    padding: max(5px, env(safe-area-inset-top, 0px)) 8px 5px; background: #ffdca0;
+    border-bottom: var(--px) solid var(--ink); box-shadow: inset 0 calc(var(--px) * -1) 0 #d8924a;
+  }
+  .hud b { font-weight: 700; font-size: calc(var(--d2) * 10); line-height: 1; display: block; white-space: nowrap; }
+  .hud span { font-size: calc(var(--d1) * 10); line-height: 1; }
+  .stat.cash { min-width: calc(var(--d2) * 30); }
+  .stat.cash b { color: #1f7a3a; } .stat span { color: #8a4b22; }
+  .stat b.pop { animation: pop .24s steps(3); }
+  @keyframes pop { 40% { transform: translateY(calc(var(--px) * -2)); } }
+  .combo b { color: #c2410c; }
+  .pips { display: grid; grid-template-columns: repeat(10, 3px); gap: 1px; margin-top: 4px; }
+  .pips i { height: 6px; background: #c9945c; } .pips i.on { background: #e8431f; }
+  .combo.fever b { color: #d6246a; animation: flick .24s steps(2) infinite; } .combo.fever .pips i.on { background: #ffb01e; box-shadow: 0 0 0 1px #d6246a; }
+  @keyframes flick { 50% { color: #f58a2c; } }
+  .timewrap { flex: 1; min-width: 56px; }
+  .timebar { height: 12px; background: #7a4a34; border: 2px solid var(--ink); }
+  .timefill { height: 100%; background: linear-gradient(#ffe98a 0 33%, #ffb01e 33% 78%, #d9791a 78%); }
+  .timefill.low { background: linear-gradient(#ff9a8a 0 33%, #e8353f 33% 78%, #a81e38 78%); }
+  .timelabel { display: flex; justify-content: space-between; align-items: center; margin-top: 3px; gap: 4px; }
+  .timelabel span { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  .timelabel i { font-style: normal; display: none; } @media (min-width: 700px) { .timelabel i { display: inline; } }
+  .timelabel b { font-size: calc(var(--d1) * 10); }
+  .iconbtn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; --ip: var(--d2); --face: #f0a24a; --lo: #b5622a; }
+  .iconbtn, .ghostbtn, .bigbtn, #paypayBtn, #shopBtn, .up-buy, .nights button {
+    position: relative; background: var(--face); color: var(--ink); margin: var(--px);
+    box-shadow: 0 calc(var(--px) * -1) 0 var(--ink), 0 var(--px) 0 var(--ink), calc(var(--px) * -1) 0 0 var(--ink), var(--px) 0 0 var(--ink),
+      inset 0 calc(var(--px) * -1.5) 0 var(--lo), inset 0 var(--px) 0 rgba(255,255,255,.45);
+  }
+  .iconbtn { margin: 0; width: 38px; height: 38px; }
+  .iconbtn.red { --face: #e8505a; --lo: #a3263e; }
+  button:active:not(:disabled) { transform: translateY(var(--px)); }
+
+  .ticker { flex: none; position: relative; overflow: hidden; height: calc(var(--d1) * 14 + var(--d2) * 11); display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 0 10px; background: #2b1626; color: #ffe9bd; border-bottom: var(--px) solid var(--ink); line-height: 1.12; }
+  .ticker span { display: block; max-height: 2.3em; overflow: hidden; }
+  .ticker .pop { animation: tickpop .2s steps(2); }
+  @keyframes tickpop { from { transform: translateY(calc(var(--px) * 2)); } }
+
+  /* ---------- plaza and customers ---------- */
+  .scene { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: #1c1650; }
+  #sceneCv { position: absolute; left: 0; bottom: 0; display: block; }
+  .customers { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .cust { position: relative; min-width: 0; height: 100%; }
+  .cust:active:not(:disabled) { transform: none; }
+  .cust:disabled { cursor: default; }
+  .cust .name { position: absolute; left: 1px; right: 1px; bottom: calc(var(--px) * 8 + 1px); text-align: center; font-weight: 700; color: #ffe9bd;
+    line-height: 1; white-space: nowrap; overflow: hidden; text-shadow: 1px 1px 0 var(--ink), -1px 0 0 var(--ink), 0 -1px 0 var(--ink); }
+
+  /* announcements slide across the message strip, never over the customers */
+  .rush-banner { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; font-weight: 700; display: flex; flex-direction: column; justify-content: center;
+    font-size: calc(var(--d2) * 10); line-height: 1; color: #ffe27a; background: #c22a38; text-shadow: 2px 2px 0 var(--ink); }
+  .rush-banner small { display: block; margin-top: 2px; font-size: calc(var(--d1) * 10); color: #fff; text-shadow: 1px 1px 0 var(--ink); }
+  .rush-banner.gold { background: #d9791a; color: #fff6c8; } .rush-banner.blue { background: #2b3f8a; color: #fff; }
+  .rush-banner.show { animation: slam 1.9s steps(24) forwards; }
+  @keyframes slam { 0% { opacity: 1; transform: translateX(-100%); } 10%, 86% { opacity: 1; transform: none; } 100% { opacity: 1; transform: translateX(100%); } }
+
+  /* ---------- stoves ---------- */
+  .work { flex: none; background: #3b1f2c var(--woodbg) 0 0 / auto; image-rendering: pixelated; }
+  .stall { position: relative; padding: 4px 6px 5px; }
+  .pots { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .pot { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 5px 4px; background: rgba(24, 10, 22, .74);
+    box-shadow: inset 0 0 0 var(--px) var(--ink), inset 0 calc(var(--px) * -2) 0 rgba(255, 190, 110, .14); }
+  .pot canvas { display: block; flex: none; max-width: none; }
+  .pot .zonebar { position: relative; width: 100%; height: 13px; border: 2px solid var(--ink); background: #7fb2e5; }
+  .pot .needle { position: absolute; top: -3px; bottom: -3px; width: 6px; margin-left: -3px; background: #fff; border: 2px solid var(--ink); left: 0; }
+  .pot .status { height: calc(var(--d1) * 10); margin-top: 3px; line-height: 1; font-weight: 700; white-space: nowrap; color: #e8c9a0; }
+  .pot:nth-last-child(n+5) .status, .pot:nth-last-child(n+5) ~ .pot .status { font-weight: 400; }
+  .pot.hilaw .status { color: #a8d0ff; } .pot.sakto .status { color: #9cf09a; } .pot.toasty .status { color: #ffc46b; } .pot.sunog .status { color: #ff8a7a; }
+  .pot.sakto { box-shadow: inset 0 0 0 var(--px) #57d05c, inset 0 0 0 calc(var(--px) * 2) var(--ink); animation: glow .4s steps(2) infinite; }
+  .pot.sunog { animation: jit .16s steps(2) infinite; }
+  @keyframes glow { 50% { box-shadow: inset 0 0 0 var(--px) #e6ff9a, inset 0 0 0 calc(var(--px) * 2) #2c7a3c; } }
+  @keyframes jit { 50% { transform: translateX(1px); } }
+  .pot.free .zonebar { visibility: hidden; }
+  .dark .stall::before { content: ""; position: absolute; inset: 0; background: rgba(8, 4, 26, .72); z-index: 1; pointer-events: none; }
+  .dark .pot canvas { position: relative; z-index: 2; }
+  .dark .pot.sakto, .dark .pot.sunog { animation: none; box-shadow: inset 0 0 0 var(--px) var(--ink); }
+  .dark .pot .zonebar, .dark .pot .status { visibility: hidden; }
+  .heatrow { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+  .heatlabel { font-weight: 700; color: #ffd9a0; }
+  .heatbar { flex: 1; height: 14px; border: 2px solid var(--ink); position: relative; overflow: hidden;
+    background: linear-gradient(90deg, #4a6fa5 0 25%, #d8a63a 25% 45%, #49b04f 45% 82%, #f58a2c 82% 91%, #dc3545 91%); }
+  .heatmask { position: absolute; inset: 0 0 0 auto; background: rgba(24, 10, 22, .72); }
+  .heatneedle { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px var(--ink); }
+  #paypayBtn { flex: none; min-width: calc(var(--d2) * 50); height: 38px; padding: 0 8px; font-weight: 700; --face: #ff8a3c; --lo: #b8431c; }
+  #paypayBtn:disabled { --face: #9a7a70; --lo: #6b4c4c; }
+  #paypayBtn .ico { --ip: var(--d2); vertical-align: middle; margin-right: 4px; } #paypayBtn.fanning .ico { animation: fan .1s steps(2) 4; }
+  @keyframes fan { 50% { transform: rotate(-28deg); } }
+
+  .trayrow { display: flex; align-items: center; gap: 6px; padding: 0 8px 2px; }
+  .tray { flex: 1; min-width: 0; height: 42px; display: flex; align-items: center; padding: 0 5px; background: #c98a4a var(--weavebg); box-shadow: inset 0 0 0 var(--px) var(--ink), inset 0 0 0 calc(var(--px) * 2) #8a4b22; }
+  .tray .none { color: #4a2414; font-weight: 700; padding-left: 6px; }
+  .chip { position: relative; flex: 0 1 44px; min-width: 12px; height: 38px; }
+  .chip img { position: absolute; left: 50%; top: 50%; width: calc(var(--tp) * 28); height: calc(var(--tp) * 22); transform: translate(-50%, -50%); }
+  .chip.new { animation: land .3s steps(4) backwards; }
+  @keyframes land { 0%, 60% { opacity: 0; transform: translateY(-8px); } 80% { opacity: 1; transform: translateY(2px); } }
+  .traylabel { flex: none; font-weight: 700; color: #ffd9a0; }
+  #shopBtn { flex: none; height: 38px; min-width: 62px; padding: 0 6px; --face: #ffc93c; --lo: #c9861e; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  #shopBtn small { font-size: inherit; }
+  #shopBtn .dot { position: absolute; top: -6px; right: -4px; width: 10px; height: 10px; background: #e8353f; box-shadow: 0 0 0 2px var(--ink); animation: blinkdot .8s steps(2) infinite; }
+  @keyframes blinkdot { 50% { background: #ffd0c8; } }
+  #helperBadge { position: absolute; top: -9px; right: 8px; z-index: 3; background: #fff3da; color: var(--ink); padding: 1px 6px; box-shadow: 0 0 0 2px var(--ink); font-weight: 700; }
+
+  /* ---------- food trays: tap to cook ---------- */
+  .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 3px 6px 6px; }
+  .cookbtn { position: relative; height: var(--cookh, 72px); min-width: 0; overflow: visible; }
+  .cookbtn canvas { position: absolute; left: 0; top: 0; }
+  .cookbtn .lab { position: absolute; left: calc(var(--px) * 3); right: calc(var(--px) * 3); bottom: calc(var(--px) * 3); padding: 3px 2px 2px 5px; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(42, 20, 34, .86); font-weight: 700; line-height: 1; white-space: nowrap; }
+  .cookbtn .lab span { font-weight: 400; } .cookbtn .lab em { font-style: normal; color: #ffd43b; }
+  .cookbtn .lab i { font-style: normal; } @media (max-width: 379px) { .cookbtn .lab i { display: none; } }
+  .cookbtn:disabled canvas { filter: brightness(.7) saturate(.8); }
+  .cookbtn .tag { display: none; position: absolute; z-index: 2; right: calc(var(--px) * -1); top: calc(var(--px) * -1); padding: 3px 4px 2px; background: #e8353f; color: #fff; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px var(--ink); }
+  .cookbtn.needed .tag { display: block; }
+  .cookbtn.needed::before { content: ""; position: absolute; inset: 0; z-index: 1; border: calc(var(--px) * 1.5) solid #ffd43b; animation: need .5s steps(2) infinite; pointer-events: none; }
+  @keyframes need { 50% { border-color: #fff6c0; } }
+
+  .floaty { position: absolute; z-index: 40; font-weight: 700; font-size: calc(var(--d2) * 10); color: #b8ff9a; pointer-events: none; white-space: nowrap; transform: translateX(-50%);
+    text-shadow: 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 2px 0 var(--ink); animation: floatup 1.1s steps(14) forwards; }
+  .floaty.bad { color: #ff9d8a; } .floaty.tip, .floaty.fever { color: #ffd43b; } .floaty.fever { font-size: calc(var(--d3) * 10); }
+  @keyframes floatup { 0% { margin-top: 10px; } 15% { margin-top: -6px; } 100% { margin-top: -52px; opacity: .9; } }
+  #app.shake { animation: shake .3s steps(6); }
+  @keyframes shake { 20% { transform: translate(-3px, 2px); } 40% { transform: translate(3px, -1px); } 60% { transform: translate(-2px, 1px); } 80% { transform: translate(2px, 0); } }
+  #app.fever .work { box-shadow: 0 calc(var(--px) * -2) 0 #ffb01e; }
+
+  /* ---------- cards ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 12px; background: rgba(16, 8, 30, .74); }
+  .card { width: min(460px, 100%); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; text-align: center; color: #4a2414;
+    background: #fff3da; padding: 16px 14px 14px; border: calc(var(--px) * 1) solid var(--ink);
+    box-shadow: inset 0 0 0 calc(var(--px) * 1.5) #d8924a, inset 0 0 0 calc(var(--px) * 2.5) #ffe0a8; }
+  .card h1, .card h2 { margin: 0; font-weight: 700; line-height: 1; color: #ffcf4a; font-size: calc(var(--d3) * 10);
+    text-shadow: 0 -2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 0 5px 0 #a3263e, 2px 5px 0 #a3263e, -2px 5px 0 #a3263e; }
+  .card h2 { font-size: calc(var(--d2) * 10 + 5px); font-size: calc(var(--d2) * 10); color: #a3263e; text-shadow: none; }
+  .logo span { display: block; } .logo span:first-child { font-size: calc(var(--d3) * 15); margin-bottom: 7px; }
+  .card p { margin: 8px 0 0; } .sub { color: #8a4b22; }
+  .cast-row { display: flex; justify-content: center; margin-top: 8px; height: calc(var(--px) * 58); overflow: hidden; border-bottom: calc(var(--px) * 3) solid var(--wood); }
+  .cast-row canvas { width: calc(var(--px) * 60); height: calc(var(--px) * 66); margin: 0 calc(var(--px) * -2); }
+  .howto { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .howto li { font-weight: 700; line-height: 1.05; } .howto .ico { --ip: var(--px); display: block; margin: 0 auto 4px; height: calc(var(--ip) * 13); object-fit: contain; }
+  .nights { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin: 12px 2px 0; }
+  .nights button { margin: 0; height: 40px; min-width: 0; font-weight: 700; --face: #6d5aa8; --lo: #46347c; color: #fff; }
+  .nights button.done { --face: #49b04f; --lo: #2c7a3c; } .nights button.sel { --face: #ffc93c; --lo: #c9861e; color: var(--ink); }
+  .nights button:disabled { --face: #cbb898; --lo: #ab9676; color: #8a7458; cursor: default; }
+  .nights.small button { height: 20px; }
+  .nighttip { min-height: 2.5em; color: #4a2414; } .nighttip b { color: #a3263e; }
+  .fine { color: #8a4b22; }
+  .bigbtn, .ghostbtn { display: block; width: calc(100% - var(--px) * 2); margin: 12px var(--px) 0; font-weight: 700; }
+  .bigbtn { min-height: 54px; padding: 9px 8px 11px; font-size: calc(var(--d2) * 10); line-height: 1; --face: #4fb856; --lo: #2c7a3c; color: #fff; text-shadow: 2px 2px 0 #1c5230; }
+  .bigbtn small { display: block; font-weight: 400; line-height: 1.15; margin-top: 6px; font-size: calc(var(--d1) * 10); text-shadow: none; }
+  .ghostbtn { min-height: 44px; --face: #ffe0a8; --lo: #d8a468; } .ghostbtn.gold { --face: #ffc93c; --lo: #c9861e; }
+  #startBtn { position: sticky; bottom: 2px; z-index: 2; }
+  .btnpair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .kita { font-weight: 700; font-size: calc(var(--d3) * 20); line-height: 1; color: #2c8a3e; margin: 10px 0 2px; }
+  .rank-badge { display: inline-block; margin-top: 6px; padding: 7px 12px 6px; background: #c2255c; color: #fff; font-weight: 700; font-size: calc(var(--d2) * 10); line-height: 1; box-shadow: 0 0 0 var(--px) var(--ink); --ip: var(--d2); }
+  .record { display: inline-block; margin-top: 10px; padding: 4px 8px; background: #2c8a3e; color: #fff; font-weight: 700; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+  .stats div { background: #fffaf0; padding: 6px 2px 5px; box-shadow: inset 0 0 0 2px #d8a468; }
+  .stats b { display: block; font-weight: 700; font-size: calc(var(--d2) * 10); line-height: 1.1; } .stats span { color: #8a4b22; }
+  .challenge, .ipon-line { margin-top: 12px; padding: 8px; background: #ffe7b8; box-shadow: inset 0 0 0 2px #d8a468; font-weight: 700; }
+  .stallname { color: #8a4b22; font-weight: 700; margin-bottom: 5px; overflow-wrap: anywhere; }
+  .endcard { position: relative; } .confetti { position: absolute; top: 0; width: 6px; height: 6px; z-index: 5; pointer-events: none; animation: conf 2.4s steps(26) forwards; }
+  @keyframes conf { to { transform: translate(var(--dx), 520px); opacity: 0; } }
+  .namebox { display: block; margin-top: 10px; font-weight: 700; }
+  .namebox input { display: block; width: 100%; height: 42px; margin-top: 4px; padding: 0 10px; text-align: center; font-size: max(16px, calc(var(--d1) * 10)); border: var(--px) solid var(--ink); border-radius: 0; background: #fffaf0; color: #4a2414; user-select: text; -webkit-user-select: text; }
+  .namebox input::placeholder { color: #a8876a; }
+  #shareImg { display: block; width: 100%; margin: 8px 0; border: var(--px) solid var(--ink); -webkit-touch-callout: default; }
+  .shop-card { width: min(600px, 100%); text-align: left; }
+  .shop-head { display: flex; align-items: center; gap: 10px; } .shop-head h2 { flex: 1; }
+  .wallet-pill { background: #2c8a3e; color: #fff; font-weight: 700; padding: 7px 9px 5px; box-shadow: 0 0 0 2px var(--ink); white-space: nowrap; }
+  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .up-card { background: #fffaf0; padding: 8px; box-shadow: inset 0 0 0 2px #d8a468; display: flex; flex-direction: column; gap: 5px; }
+  .up-card.afford { background: #fff3b8; box-shadow: inset 0 0 0 2px #c9861e; } .up-card.maxed { background: #dff0c8; }
+  .up-top { display: flex; gap: 8px; align-items: center; } .up-icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; background: #ffdca0; box-shadow: inset 0 0 0 2px var(--ink); --ip: var(--px); }
+  .up-name { font-weight: 700; line-height: 1.05; display: block; } .up-pips { display: flex; gap: 3px; margin-top: 4px; } .up-pips i { width: 12px; height: 6px; background: #d8c4a0; } .up-pips i.on { background: #f58a2c; }
+  .up-effect { flex: 1; color: #6b4430; line-height: 1.15; } .up-effect b { color: #2c7a3c; }
+  .up-buy { min-height: 40px; font-weight: 700; --face: #4fb856; --lo: #2c7a3c; color: #fff; } .up-buy:disabled { --face: #cbb898; --lo: #ab9676; color: #7a6448; cursor: default; }
+  .shop-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; } .shop-reset { min-height: 44px; margin-top: 12px; color: #a3263e; text-decoration: underline; }
+
+  @media (max-height: 620px), (max-height: 800px) and (min-width: 600px) { #startOverlay .cast-row { display: none; } }
+  @media (max-width: 350px) { .shop-grid { gap: 6px; } .hud { gap: 6px; } .iconbtn { width: 34px; } }
+  /* wider than tall (desktop, or a phone held sideways): plaza left, stall right */
+  @media (min-aspect-ratio: 115/100) {
+    #app { max-width: min(1280px, 190vh); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; }
+    .hud { grid-column: 1 / 3; } .ticker { grid-column: 1; } .scene { grid-column: 1; }
+    .work { grid-column: 2; grid-row: 2 / 4; overflow: hidden; display: flex; flex-direction: column; justify-content: space-evenly; border-left: var(--px) solid var(--ink); }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; } .floaty { animation-duration: 1.1s !important; } .rush-banner.show { animation: hold 1.9s forwards !important; } }
+  @keyframes hold { 0%, 95% { opacity: 1; } 100% { opacity: 0; } }
+</style>
+</head>
+<body>
+<canvas id="bgCv" aria-hidden="true" hidden></canvas>
+<div id="app">
+  <div class="hud">
+    <div class="stat cash"><b id="cash">₱0</b><span>Kaha</span></div>
+    <div class="stat combo" id="comboStat"><b id="combo">×0</b><span class="pips" id="pips" aria-hidden="true"></span></div>
+    <div class="timewrap">
+      <div class="timebar"><div class="timefill" id="timefill"></div></div>
+      <div class="timelabel"><span id="nightLabel">Gabi 1</span><b id="clock">1:30</b></div>
+    </div>
+    <button class="iconbtn" id="soundBtn" aria-label="Toggle sound"></button>
+    <button class="iconbtn" id="pauseBtn" aria-label="Pause game"></button>
+  </div>
+  <div class="ticker" aria-live="polite"><span id="ticker">Buksan na ang stall! Gutom na ang mga nagsimba.</span><div class="rush-banner" id="rushBanner" aria-hidden="true"></div></div>
+
+  <div class="scene" id="scene">
+    <canvas id="sceneCv" aria-hidden="true"></canvas>
+    <div class="customers" id="customers"></div>
+  </div>
+
+  <div class="work">
+    <div class="stall">
+      <span id="helperBadge" hidden></span>
+      <div class="pots" id="pots"></div>
+      <div class="heatrow">
+        <span class="heatlabel">Uling</span>
+        <div class="heatbar"><div class="heatmask" id="heatmask"></div><div class="heatneedle" id="heatneedle"></div></div>
+        <button id="paypayBtn">Paypay!</button>
+      </div>
+    </div>
+    <div class="trayrow">
+      <div class="tray" id="tray"><span class="none">Wala pa!</span></div>
+      <span class="traylabel" id="trayLabel">0/9</span>
+      <button id="shopBtn" aria-label="Open upgrade shop"><span class="i" id="shopIcon"></span><small id="shopBtnWallet">₱0</small></button>
+    </div>
+    <div class="controls" id="controls"></div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+</div>
+
+<div class="overlay" id="startOverlay">
+  <div class="card">
+    <h1 class="logo"><span>SAKTO!</span><span>Bibingka Rush</span></h1>
+    <p class="sub">Simbang Gabi, 4:00 AM. Gutom na ang buong barangay!</p>
+    <div class="cast-row" id="castRow" aria-hidden="true"></div>
+    <ol class="howto" id="howto"></ol>
+    <div class="nights" id="nights" role="group" aria-label="Pumili ng gabi"></div>
+    <p class="nighttip" id="nightTip"></p>
+    <p class="fine" id="startBest" hidden></p>
+    <label class="namebox">Pangalan ng stall mo<input id="stallName" maxlength="18" placeholder="Bibingka Stall" autocomplete="off"></label>
+    <button class="bigbtn" id="startBtn">Buksan ang Stall!</button>
+    <button class="ghostbtn" id="shopBtnStart">Upgrade Shop</button>
+  </div>
+</div>
+
+<div class="overlay" id="pauseOverlay" hidden>
+  <div class="card">
+    <h2>Pahinga muna</h2>
+    <p class="sub">Nagkakape lang ang tindera. The suki can wait, konti lang.</p>
+    <button class="bigbtn" id="resumeBtn">Balik sa Stall</button>
+    <button class="ghostbtn" id="shopBtnPause">Upgrade Shop</button>
+    <button class="ghostbtn" id="restartBtn1">Ulitin ang gabi</button>
+    <button class="ghostbtn" id="nightsBtn">Pumili ng ibang gabi</button>
+  </div>
+</div>
+
+<div class="overlay" id="endOverlay" hidden>
+  <div class="card endcard" id="endCard">
+    <div class="stallname" id="endStall"></div>
+    <h2 id="endTitle">Tapos na ang gabi!</h2>
+    <div class="kita" id="finalKita">₱0</div>
+    <div><span class="rank-badge" id="finalRank">Bibingka Beginner</span></div>
+    <div id="recordWrap"></div>
+    <p class="sub" id="finalLine"></p>
+    <button class="bigbtn" id="nextBtn"></button>
+    <button class="ghostbtn" id="againBtn">Isa pang umaga!</button>
+    <div class="stats">
+      <div><b id="stServed">0</b><span>Served</span></div>
+      <div><b id="stPerfect">0</b><span>Sakto</span></div>
+      <div><b id="stCombo">×0</b><span>Best combo</span></div>
+      <div><b id="stSunog">0</b><span>Sunog</span></div>
+      <div><b id="stWalk">0</b><span>Walkouts</span></div>
+      <div><b id="stBest">₱0</b><span id="stBestLabel">Best</span></div>
+    </div>
+    <div class="nights small" id="endNights" aria-hidden="true"></div>
+    <div class="challenge" id="challengeLine"></div>
+    <div class="btnpair">
+      <button class="ghostbtn" id="shareBtn">Share score</button>
+      <button class="ghostbtn" id="copyBtn">Copy my score</button>
+    </div>
+    <p class="fine" id="reactLine"></p>
+    <div class="ipon-line" id="iponLine"></div>
+    <button class="ghostbtn gold" id="shopBtnEnd">Upgrade Shop</button>
+  </div>
+</div>
+
+<div class="overlay" id="shareOverlay" hidden>
+  <div class="card">
+    <p class="sub">Long-press the picture to save it, then send it to your friends.</p>
+    <img id="shareImg" alt="Your score card">
+    <button class="ghostbtn" id="shareClose">Close</button>
+  </div>
+</div>
+
+<div class="overlay" id="shopOverlay" hidden>
+  <div class="card shop-card" role="dialog" aria-label="Upgrade shop">
+    <div class="shop-head">
+      <h2>Upgrade Shop</h2>
+      <span class="wallet-pill" id="shopWallet">₱0</span>
+      <button class="iconbtn red" id="shopClose" aria-label="Close shop"></button>
+    </div>
+    <p class="shop-note">Ang kita mo bawat umaga, diretso sa <b>ipon</b>. Permanent ang upgrades, dala mo sa bawat gabi.</p>
+    <div class="shop-grid" id="shopGrid"></div>
+    <div class="shop-foot">
+      <button class="shop-reset" id="shopReset">Reset ipon + upgrades</button>
+      <button class="ghostbtn gold" id="shopDone">Balik sa stall</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================================================================
+     PIXEL ART: every sprite is drawn here in code, no image files.
+     A tiny rasterizer fills shapes with short colour ramps and an
+     ordered dither, then adds a dark outline.
+     ================================================================ */
+  var INK = [42, 20, 34];
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function rgb(h) {
+    if (typeof h !== "string") return h;
+    var n = parseInt(h.slice(1), 16);
+    return [n >> 16 & 255, n >> 8 & 255, n & 255];
+  }
+  function mix(a, b, t) {
+    a = rgb(a); b = rgb(b);
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  }
+  function css(c) { c = rgb(c); return "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")"; }
+  /* dark to light, shadows lean purple and lights lean warm */
+  function ramp(h) {
+    var c = rgb(h);
+    return [mix(c, [38, 12, 48], .74), mix(c, [62, 20, 78], .44), mix(c, [96, 36, 88], .19), c, mix(c, [255, 246, 206], .42)];
+  }
+  /* hair keeps its own colour in the light so black hair never turns grey */
+  function hairRamp(h) {
+    var c = rgb(h), l = c[0] + c[1] + c[2];
+    return [mix(c, [30, 10, 40], .7), mix(c, [40, 14, 52], .38), c, mix(c, l > 380 ? [255, 255, 255] : [176, 112, 104], l > 380 ? .3 : .2), mix(c, l > 380 ? [255, 255, 255] : [214, 150, 128], l > 380 ? .75 : .42)];
+  }
+  function hash(x, y, s) {
+    var n = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1274126177);
+    n = Math.imul(n ^ n >>> 13, 1274126177);
+    return ((n ^ n >>> 16) >>> 0) / 4294967296;
+  }
+  function vnoise(x, y, s) {
+    var xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    var a = hash(xi, yi, s), b = hash(xi + 1, yi, s), c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s);
+    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  /* ---- shapes: an inside test plus its bounds ---- */
+  function E(cx, cy, rx, ry) {
+    return { x0: cx - rx, y0: cy - ry, x1: cx + rx, y1: cy + ry, f: function (x, y) {
+      var a = (x - cx) / rx, b = (y - cy) / ry; return a * a + b * b <= 1; } };
+  }
+  function R(x, y, w, h, r) {
+    r = r || 0;
+    return { x0: x, y0: y, x1: x + w, y1: y + h, f: function (px, py) {
+      if (px < x || py < y || px >= x + w || py >= y + h) return false;
+      var dx = Math.max(x + r - px, px - (x + w - r), 0), dy = Math.max(y + r - py, py - (y + h - r), 0);
+      return dx * dx + dy * dy <= r * r + .01; } };
+  }
+  function G() {
+    var p = Array.isArray(arguments[0]) ? arguments[0] : Array.prototype.slice.call(arguments);
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = p.length / 2;
+    for (var i = 0; i < n; i++) {
+      x0 = Math.min(x0, p[i * 2]); x1 = Math.max(x1, p[i * 2]);
+      y0 = Math.min(y0, p[i * 2 + 1]); y1 = Math.max(y1, p[i * 2 + 1]);
+    }
+    return { x0: x0, y0: y0, x1: x1, y1: y1, f: function (x, y) {
+      var c = false;
+      for (var i = 0, j = n - 1; i < n; j = i++) {
+        var yi = p[i * 2 + 1], yj = p[j * 2 + 1];
+        if (yi > y !== yj > y && x < (p[j * 2] - p[i * 2]) * (y - yi) / (yj - yi) + p[i * 2]) c = !c;
+      }
+      return c; } };
+  }
+  function U() {
+    var s = arguments, o = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
+    for (var i = 0; i < s.length; i++) {
+      o.x0 = Math.min(o.x0, s[i].x0); o.y0 = Math.min(o.y0, s[i].y0);
+      o.x1 = Math.max(o.x1, s[i].x1); o.y1 = Math.max(o.y1, s[i].y1);
+    }
+    o.f = function (x, y) { for (var i = 0; i < s.length; i++) if (s[i].f(x, y)) return true; return false; };
+    return o;
+  }
+  function D(a, b) { return { x0: a.x0, y0: a.y0, x1: a.x1, y1: a.y1, f: function (x, y) { return a.f(x, y) && !b.f(x, y); } }; }
+  function I(a, b) { return { x0: a.x0, y0: a.y0, x1: a.x1, y1: a.y1, f: function (x, y) { return a.f(x, y) && b.f(x, y); } }; }
+  function rot(s, cx, cy, deg) {
+    var a = deg * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), q = Math.max(s.x1 - s.x0, s.y1 - s.y0) * .75 + 2;
+    var mx = (s.x0 + s.x1) / 2, my = (s.y0 + s.y1) / 2;
+    var nx = cx + (mx - cx) * c - (my - cy) * n, ny = cy + (mx - cx) * n + (my - cy) * c;
+    return { x0: nx - q, y0: ny - q, x1: nx + q, y1: ny + q, f: function (x, y) {
+      var dx = x - cx, dy = y - cy; return s.f(cx + dx * c + dy * n, cy - dx * n + dy * c); } };
+  }
+
+  /* ---- shading helpers: return 0 (dark) to 1 (light) ---- */
+  function sph(cx, cy, rx, ry, lo, hi) {
+    lo = lo === undefined ? .2 : lo; hi = hi === undefined ? 1 : hi;
+    return function (x, y) {
+      var a = (x - cx) / rx, b = (y - cy) / ry, z = Math.sqrt(Math.max(0, 1 - a * a - b * b));
+      return lo + (hi - lo) * clamp(-a * .46 - b * .58 + z * .67, 0, 1); };
+  }
+  function lin(y0, y1, a, b) { return function (x, y) { return a + (b - a) * clamp((y - y0) / (y1 - y0), 0, 1); }; }
+  function linx(x0, x1, a, b) { return function (x) { return a + (b - a) * clamp((x - x0) / (x1 - x0), 0, 1); }; }
+
+  function Px(w, h) { this.w = w; this.h = h; this.d = new Uint8ClampedArray(w * h * 4); }
+  Px.prototype.set = function (x, y, c) {
+    x |= 0; y |= 0;
+    if (x < 0 || y < 0 || x >= this.w || y >= this.h) return this;
+    var i = (y * this.w + x) * 4, d = this.d;
+    d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255; return this;
+  };
+  Px.prototype.get = function (x, y) {
+    if (x < 0 || y < 0 || x >= this.w || y >= this.h) return 0;
+    return this.d[(y * this.w + x) * 4 + 3];
+  };
+  /* rp: ramp or single colour. o: {ol: outline colour or true, soft: dither width, tex: fn added to shade, on: only over existing pixels} */
+  Px.prototype.fill = function (s, rp, sh, o) {
+    o = o || {};
+    var multi = Array.isArray(rp) && Array.isArray(rp[0]), n = multi ? rp.length : 1, k = 1 / (o.soft || .45);
+    if (!multi) rp = [rgb(rp)];
+    var ol = o.ol === true ? (multi ? rp[0] : INK) : o.ol ? rgb(o.ol) : null;
+    var x0 = Math.max(0, Math.floor(s.x0)), y0 = Math.max(0, Math.floor(s.y0));
+    var x1 = Math.min(this.w - 1, Math.ceil(s.x1)), y1 = Math.min(this.h - 1, Math.ceil(s.y1));
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var px = x + .5, py = y + .5;
+      if (!s.f(px, py)) continue;
+      if (o.on && !this.get(x, y)) continue;
+      if (ol && !(s.f(px - 1, py) && s.f(px + 1, py) && s.f(px, py - 1) && s.f(px, py + 1))) { this.set(x, y, ol); continue; }
+      if (n === 1) { this.set(x, y, rp[0]); continue; }
+      var t = typeof sh === "function" ? sh(px, py) : sh === undefined ? .7 : sh;
+      if (o.tex) t += o.tex(x, y);
+      var lo = ol ? 1 : 0, v = lo + clamp(t, 0, .999) * (n - lo), i = Math.floor(v), fr = (v - i - 1) * k + 1;
+      if (i < n - 1 && fr > (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16) i++;
+      this.set(x, y, rp[i]);
+    }
+    return this;
+  };
+  Px.prototype.stamp = function (x, y, rows, pal, flip) {
+    for (var j = 0; j < rows.length; j++) for (var i = 0; i < rows[j].length; i++) {
+      var c = pal[rows[j][flip ? rows[j].length - 1 - i : i]];
+      if (c) this.set(x + i, y + j, rgb(c));
+    }
+    return this;
+  };
+  Px.prototype.line = function (x0, y0, x1, y1, c) {
+    var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); c = rgb(c);
+    for (var i = 0; i <= n; i++) this.set(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), c);
+    return this;
+  };
+  Px.prototype.outline = function (c) {
+    c = rgb(c || INK);
+    var src = new Uint8ClampedArray(this.d), w = this.w, h = this.h, self = this;
+    function a(x, y) { return x < 0 || y < 0 || x >= w || y >= h ? 0 : src[(y * w + x) * 4 + 3]; }
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++)
+      if (!a(x, y) && (a(x - 1, y) || a(x + 1, y) || a(x, y - 1) || a(x, y + 1))) self.set(x, y, c);
+    return this;
+  };
+  /* recolour every pixel, used for rim light and silhouettes */
+  Px.prototype.map = function (fn) {
+    for (var y = 0; y < this.h; y++) for (var x = 0; x < this.w; x++) {
+      var i = (y * this.w + x) * 4;
+      if (!this.d[i + 3]) continue;
+      var c = fn([this.d[i], this.d[i + 1], this.d[i + 2]], x, y);
+      if (c) { this.d[i] = c[0]; this.d[i + 1] = c[1]; this.d[i + 2] = c[2]; }
+    }
+    return this;
+  };
+  Px.prototype.canvas = function () {
+    if (this._c) return this._c;
+    var c = document.createElement("canvas"); c.width = this.w; c.height = this.h;
+    c.getContext("2d").putImageData(new ImageData(this.d, this.w, this.h), 0, 0);
+    return this._c = c;
+  };
+  var memo = {};
+  function cached(key, make) { return memo[key] || (memo[key] = make()); }
+
+  /* ================= FOOD =================
+     u is how cooked it looks: 0 raw, 1 start of SAKTO, 2 end of SAKTO, 3 burnt */
+  function doneness(u, raw, done, toast, burnt) {
+    if (u < 1) return mix(raw, done, Math.pow(clamp(u, 0, 1), 1.25) * .82);
+    if (u < 2) return rgb(done);
+    if (u < 3) return mix(done, toast, .45 + .55 * (u - 2));
+    return rgb(burnt);
+  }
+  var LEAF = ramp("#4fa83d"), COCO = ramp("#fff3dc"), CHAR = ramp("#4a3a3c");
+  function leafBase(S, cx, cy, rx, ry) {
+    var s = U(E(cx, cy, rx, ry), G(cx - rx - 1, cy, cx - rx + 5, cy - 3, cx - rx + 5, cy + 3), G(cx + rx + 1, cy, cx + rx - 5, cy - 3, cx + rx - 5, cy + 3));
+    S.fill(s, LEAF, lin(cy - ry, cy + ry, .85, .3), { ol: true, tex: function (x, y) { return ((x + y) % 4 === 0 ? -.2 : 0); } });
+  }
+  function shreds(S, pts, c, len) {
+    pts.forEach(function (p) {
+      S.set(p[0], p[1], rgb(c));
+      if (len !== 1) S.set(p[0] + 1, p[1] + (p[2] || 0), rgb(c));
+    });
+  }
+  function burntBits(S, s, seed) {
+    for (var y = Math.floor(s.y0); y < s.y1; y++) for (var x = Math.floor(s.x0); x < s.x1; x++)
+      if (s.f(x + .5, y + .5)) {
+        var h = hash(x, y, seed);
+        if (h > .965) S.set(x, y, [255, 120, 40]); else if (h > .93) S.set(x, y, [150, 50, 30]);
+      }
+  }
+  function disc(S, cx, cy, rx, ry, th, col, o) {
+    var rp = ramp(col), side = U(E(cx, cy + th, rx, ry), R(cx - rx, cy, rx * 2, th));
+    S.fill(side, rp, lin(cy, cy + th + ry, .55, .1), { ol: true });
+    S.fill(E(cx, cy, rx, ry), rp, sph(cx, cy, rx * 1.15, ry * 1.25, .42, 1), Object.assign({ ol: rp[1] }, o));
+  }
+  var DRAW = {
+    bibingka: function (S, cx, cy, k, u) {
+      var rise = clamp(u, 0, 1), rx = 10.5 * k * (.9 + .1 * rise), ry = 6.2 * k * (.86 + .14 * rise), th = 1 + 2.4 * k * rise;
+      cy -= th * .5;
+      var col = doneness(u, "#fff0b8", "#f7b53c", "#a8601f", "#3f2c2c"), top = E(cx, cy, rx, ry);
+      disc(S, cx, cy, rx, ry, th, col, { tex: function (x, y) { return (vnoise(x * .6, y * .8, 7) - .5) * .3; } });
+      /* browning spreads in patches */
+      var br = u < .45 ? 0 : u < 1 ? .28 * (u - .45) / .55 : u < 2 ? .34 : u < 3 ? .62 : 0;
+      if (br) S.fill({ x0: top.x0 + 1, y0: top.y0 + 1, x1: top.x1 - 1, y1: top.y1 - 1, f: function (x, y) {
+        var a = (x - cx) / (rx - 1), b = (y - cy) / (ry - 1); return a * a + b * b < 1 && vnoise(x * .34 + 3, y * .5, 21) < br + .12 * (a * a + b * b); } },
+        ramp(u < 2 ? "#c9701f" : "#6b3818"), .72, { soft: .8 });
+      if (u < .4) { /* wet batter shine */
+        S.line(cx - rx * .5, cy - ry * .45, cx - rx * .1, cy - ry * .6, [255, 255, 240]);
+      } else if (u < 3) {
+        S.fill(E(cx + rx * .32, cy - ry * .2, 3.4 * k, 2.3 * k), ramp("#fffaf0"), .85, { ol: [150, 96, 60] });
+        S.fill(E(cx + rx * .32, cy - ry * .2, 1.6 * k, 1.1 * k), "#f08a18");
+        var ch = u < 2 ? [255, 250, 225] : [236, 196, 140];
+        S.fill(rot(R(cx - rx * .62, cy - 1, 5 * k, 1.6), cx - rx * .4, cy, -24), ch);
+        S.fill(rot(R(cx - rx * .2, cy + ry * .28, 5 * k, 1.6), cx, cy + ry * .4, 16), ch);
+        S.fill(rot(R(cx - rx * .28, cy - ry * .62, 4 * k, 1.4), cx - 1, cy - ry * .5, 10), ch);
+      } else burntBits(S, top, 5);
+    },
+    puto: function (S, cx, cy, k, u) {
+      var col = doneness(u, "#cdb6dd", "#8a45c4", "#56286e", "#33262f"), rp = ramp(col);
+      for (var i = 0; i < 3; i++) {
+        var x = cx + (i - 1) * 6.4 * k, y = cy - (i === 1 ? 1.6 : 0) * k;
+        var s = U(R(x - 2.7 * k, y - 6 * k, 5.4 * k, 12 * k), E(x, y + 6 * k, 2.7 * k, 1.8 * k), E(x, y - 6 * k, 2.7 * k, 1.8 * k));
+        s = rot(s, x, y, 14);
+        S.fill(s, rp, linx(x - 3.4 * k, x + 3.4 * k, .95, .22), { ol: true, tex: function (a, b) { return (hash(a, b, 3) - .5) * .34; } });
+      }
+      if (u >= .8 && u < 3) {
+        var m = E(cx - 1, cy - 1 * k, 7.5 * k, 3.2 * k);
+        S.fill({ x0: m.x0, y0: m.y0, x1: m.x1, y1: m.y1, f: function (x, y) { return m.f(x, y) && hash(x, y, 17) > .36; } }, u < 2 ? COCO : ramp("#e5c08c"), function (x, y) { return .5 + hash(x, y, 4) * .5; });
+        shreds(S, [[cx - 4, cy], [cx + 1, cy - 2], [cx + 4, cy + 1]], "#a85a24");
+      } else if (u >= 3) burntBits(S, E(cx, cy, 9 * k, 7 * k), 9);
+    },
+    kutsinta: function (S, cx, cy, k, u) {
+      var col = doneness(u, "#f6d9a6", "#c8651b", "#7d3517", "#33211f");
+      [[-6.2, 2], [6.2, 2], [0, -2.6]].sort(function (a, b) { return a[1] - b[1]; }).forEach(function (p, i) {
+        var x = cx + p[0] * k, y = cy + p[1] * k;
+        disc(S, x, y, 5.9 * k, 3.7 * k, 2.4 * k, col);
+        S.fill(E(x, y + .4, 3.1 * k, 1.6 * k), ramp(col), .3);
+        if (u >= .8 && u < 3) {
+          S.fill({ x0: x - 4, y0: y - 3, x1: x + 4, y1: y + 3, f: function (a, b) { return E(x, y - .4, 3.4 * k, 1.7 * k).f(a, b) && hash(a, b, 30 + i) > .3; } }, u < 2 ? COCO : ramp("#dfb888"), function (a, b) { return .55 + hash(a, b, 2) * .45; });
+        } else if (u < .8) S.set(x - 2, y - 2, [255, 250, 230]);
+        else burntBits(S, E(x, y, 5 * k, 3 * k), 3 + i);
+      });
+    },
+    pichi: function (S, cx, cy, k, u) {
+      var col = doneness(u, "#fbf6dc", "#ffd23e", "#c98a26", "#3c2e28");
+      [[-5.8, -1.6], [5.4, -2], [-.6, -3.6], [-7, 3], [6.6, 2.8], [0, 2.4]].forEach(function (p, i) {
+        var x = cx + p[0] * k, y = cy + p[1] * k, s = rot(R(x - 3.8 * k, y - 2.9 * k, 7.6 * k, 5.8 * k, 2.4 * k), x, y, i * 23 - 30);
+        S.fill(s, ramp(col), sph(x, y, 5 * k, 4 * k, .3, 1), { ol: true });
+        if (u >= .75 && u < 3) S.fill({ x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, f: function (a, b) {
+          return s.f(a, b) && s.f(a + 1, b) && s.f(a - 1, b) && s.f(a, b + 1) && s.f(a, b - 1) && hash(a, b, 50 + i) > .68; } }, u < 2 ? COCO : ramp("#e4bd84"), function (a, b) { return .5 + hash(a, b, 6) * .5; });
+        else if (u >= 3) burntBits(S, s, 60 + i);
+      });
+    },
+    sapin: function (S, cx, cy, k, u, stage) {
+      var L = stage === 1 ? [["#c9b4e6", "#8d56cf"]] : [["#8d56cf", "#8d56cf"], ["#fdeed2", "#fff4dc"], ["#ffe08a", "#ffb01e"]];
+      var rx = 10.4 * k, ry = 5 * k, th = 3.5 * k, y = cy + (L.length - 1) * th * .5 - 1;
+      L.forEach(function (c, i) {
+        var own = i === L.length - 1 || stage === 1 ? u : Math.max(u, 1);
+        var col = u >= 3 ? rgb("#3a2a2e") : i === L.length - 1 ? doneness(own, c[0], c[1], mix(c[1], "#6b3818", .6), "#3a2a2e") : u >= 2 ? mix(c[1], "#6b3818", .35) : c[1];
+        disc(S, cx, y - i * th, rx, ry, th, col);
+      });
+      var ty = y - (L.length - 1) * th;
+      if (u >= 3) burntBits(S, E(cx, ty, rx, ry), 8);
+      else if (u >= .8) S.fill({ x0: cx - rx, y0: ty - ry, x1: cx + rx, y1: ty + ry, f: function (a, b) { return E(cx, ty, rx * .72, ry * .62).f(a, b) && hash(a, b, 71) > .5; } }, ramp("#a05a24"), function (a, b) { return .3 + hash(a, b, 5) * .7; });
+      else S.line(cx - 4 * k, ty - 2 * k, cx, ty - 2.6 * k, [255, 255, 245]);
+    },
+    suman: function (S, cx, cy, k, u) {
+      var col = doneness(u, "#7ed04a", "#7f9a35", "#7a5a26", "#33291f"), rp = ramp(col);
+      [[1.5, -3.6], [-1.5, 3]].forEach(function (p, i) {
+        var x = cx + p[0] * k, y = cy + p[1] * k, s = rot(U(R(x - 9 * k, y - 3 * k, 18 * k, 6 * k), E(x - 9 * k, y, 2 * k, 3 * k), E(x + 9 * k, y, 2 * k, 3 * k)), x, y, -9);
+        S.fill(s, rp, lin(y - 4 * k, y + 4 * k, 1, .15), { ol: true, tex: function (a, b) { return (a + (b >> 1)) % 4 === 0 ? -.22 : 0; } });
+        [-5, 4].forEach(function (d) { var tx = x + d * k; S.line(tx, y - 2.6 * k - d * .15, tx + 1, y + 2.6 * k - d * .15, u >= 3 ? [90, 60, 44] : [246, 222, 160]); });
+        if (u >= .8 && u < 3) {
+          S.fill(E(x + 9.4 * k, y - 1.5 * k, 2.2 * k, 2.8 * k), ramp(u < 2 ? "#fff3d6" : "#dba860"), sph(x + 9 * k, y - 2, 3, 4, .4, 1), { ol: [98, 84, 40] });
+        } else if (u >= 3) burntBits(S, s, 80 + i);
+      });
+    }
+  };
+  /* a serving on a banana leaf: order cards, tray, results */
+  function foodSprite(type, q, stage) {
+    return cached("food" + type + q + (stage || 2), function () {
+      var S = new Px(28, 22), u = { hilaw: .35, sakto: 1.4, toasty: 2.6, sunog: 3 }[q || "sakto"];
+      leafBase(S, 14, 15.5, 12, 4.6);
+      DRAW[type](S, 14, 11, .92, u, stage || 2);
+      return S.outline().canvas();
+    });
+  }
+
+  /* ---- kalan: clay stove, coals, and the food in its cooking vessel ---- */
+  var PW = 48, PH = 40;
+  function kalanSprite(glow) {
+    return cached("kalan" + glow, function () {
+      var S = new Px(PW, PH), clay = ramp("#b5593a");
+      S.fill(G(9, 22, 39, 22, 36, 39, 12, 39), clay, linx(8, 42, .95, .2), { ol: true, tex: function (x, y) { return (vnoise(x * .3, y * .9, 4) - .5) * .25; } });
+      S.fill(R(7, 20, 34, 4, 1.5), clay, lin(20, 24, 1, .35), { ol: true });
+      S.fill(U(R(17, 30, 14, 8), E(24, 30, 7, 4)), "#2a1016", 0, { ol: clay[0] });
+      var g = glow / 4, em = [[90, 34, 30], [170, 50, 28], [240, 100, 30], [255, 196, 70], [255, 246, 190]];
+      for (var y = 29; y < 38; y++) for (var x = 18; x < 30; x++) {
+        if (!S.get(x, y) || !U(R(18, 30, 12, 7), E(24, 30, 6, 3)).f(x + .5, y + .5)) continue;
+        var n = vnoise(x * .55, y * .7, 40 + glow) * .8 + (y - 28) / 14 - .35 + g * .42;
+        if (n > .28) S.set(x, y, em[clamp(Math.floor((n - .2) * 5), 0, Math.min(4, 1 + glow))]);
+      }
+      return S.outline().canvas();
+    });
+  }
+  function coldKalan() {
+    return cached("kalanempty", function () {
+      var S = new Px(PW, PH);
+      S.fill(E(24, 17, 17, 6.5), ramp("#8d4a34"), lin(11, 24, .3, .9), { ol: true });
+      S.fill(E(24, 17.6, 14, 4.6), ramp("#5a3a30"), lin(13, 22, .2, .8), { ol: [58, 30, 26] });
+      S.fill(E(24, 18.4, 9, 2.6), ramp("#4fa83d"), .55, { ol: [38, 74, 36] });
+      return S.outline().canvas();
+    });
+  }
+  /* u quantised by the caller, wob is a two-frame wobble */
+  function potSprite(type, u, stage, wob) {
+    return cached("pot" + type + u.toFixed(2) + stage + wob, function () {
+      var S = new Px(PW, PH), i, x;
+      if (type === "puto") {
+        /* steamer can with bamboo tubes; the rice climbs out as it cooks */
+        S.fill(R(9, 14, 30, 9, 2), ramp("#8fa3ad"), linx(8, 42, 1, .15), { ol: true });
+        S.fill(E(24, 14, 15, 3.4), ramp("#6b7f8a"), .5, { ol: [52, 62, 78] });
+        var col = doneness(u, "#d9c8e6", "#8a45c4", "#56286e", "#33262f"), up = 1 + 6 * clamp(u, 0, 1) + (wob && u > .4 && u < 3 ? 1 : 0);
+        for (i = 0; i < 3; i++) {
+          x = 15 + i * 9;
+          S.fill(U(R(x - 2.5, 11 - up, 5, up + 2), E(x, 11 - up, 2.5, 1.6)), ramp(col), linx(x - 3, x + 3, .95, .25), { ol: true, tex: function (a, b) { return (hash(a, b, 3) - .5) * .3; } });
+          S.fill(R(x - 3.5, 10, 7, 10, 1), ramp("#c9a24e"), linx(x - 4, x + 4, 1, .15), { ol: true });
+          S.line(x - 2, 15, x + 2, 15, [128, 90, 40]);
+          if (u >= 1 && u < 2) { S.set(x - 1, 11 - up, [255, 250, 230]); S.set(x + 1, 12 - up, [255, 250, 230]); }
+        }
+        if (u >= 3) burntBits(S, R(11, 3, 26, 8), 12);
+      } else {
+        var pan = type === "suman" || type === "sapin" ? "#9aa9b5" : type === "bibingka" ? "#a4553a" : "#7d8f9c";
+        S.fill(U(E(24, 19, 18, 5.5), R(6, 14, 36, 5)), ramp(pan), linx(5, 44, .95, .12), { ol: true });
+        S.fill(E(24, 14, 18, 7.6), ramp(pan), lin(6, 22, .35, 1), { ol: true });
+        S.fill(E(24, 14.4, 15.6, 6), type === "bibingka" ? LEAF : ramp(type === "suman" ? "#6fa8a0" : "#d8cbb4"), lin(8, 21, .25, .7), { ol: mix(pan, INK, .5) });
+        var y = type === "sapin" ? 11.5 : 13 + (wob ? .6 : 0);
+        DRAW[type](S, 24, y, type === "bibingka" ? 1.18 : 1.08, u, stage);
+        if (u < .85) { /* bubbles while it is still wet */
+          for (i = 0; i < 3; i++) {
+            var bx = 24 + Math.round((hash(i, wob, Math.round(u * 20)) - .5) * 17), by = 13 + Math.round((hash(i, wob + 5, Math.round(u * 20)) - .5) * 6);
+            S.set(bx, by, [255, 255, 245]); S.set(bx + 1, by + 1, mix(pan, "#ffffff", .3));
+          }
+        }
+      }
+      return S.outline().canvas();
+    });
+  }
+
+  /* ---- big food trays for the cook buttons ---- */
+  function tileSprite(type, w, h) {
+    return cached("tile" + type + w + "x" + h, function () {
+      var S = new Px(w, h), x, y, i, n = 0;
+      S.fill(R(0, 0, w, h), ramp("#7a431f"), lin(0, h, .9, .3), { tex: function (a, b) { return (vnoise(a * .16, b * .9, 2) - .5) * .5; } });
+      var T = new Px(w - 6, h - 6), tw = w - 6, th = h - 6;
+      var base = { bibingka: "#3f8f3a", puto: "#4fa83d", kutsinta: "#4fa83d", pichi: "#efe0c0", sapin: "#4fa83d", suman: "#4c7a34" }[type];
+      T.fill(R(0, 0, tw, th), ramp(base), .5, { tex: function (a, b) { return ((a + b * 2) % 7 === 0 ? -.3 : 0) + (vnoise(a * .3, b * .3, 5) - .5) * .4; } });
+      if (type === "bibingka") {
+        for (x = -2; x < tw + 14; x += 19) DRAW.bibingka(T, x + 8, th / 2 + 1 + (n++ % 2 ? 1 : 0), Math.min(.95, th / 17), n === 2 ? 1.2 : 1.6);
+      } else if (type === "puto") {
+        for (x = -3; x < tw + 6; x += 6) {
+          T.fill(rot(R(x, -6, 5.4, th + 12, 2), x + 3, th / 2, 10), ramp("#8a45c4"), linx(x, x + 6, .95, .2), { ol: true, tex: function (a, b) { return (hash(a, b, 3) - .5) * .4; } });
+        }
+        for (i = 0; i < tw * th * .2; i++) { x = hash(i, 1, 90) * tw; y = th * .5 + (hash(i, 2, 90) + hash(i, 3, 90) - 1) * th * .55; T.set(x, y, hash(i, 4, 9) > .14 ? [255, 246, 226] : [160, 84, 36]); }
+      } else if (type === "kutsinta") {
+        for (y = 4; y < th + 5; y += 8) for (x = 5 + (n++ % 2) * 6; x < tw + 6; x += 12) {
+          disc(T, x, y - 1, 5.6, 3.8, 1.6, "#c8651b");
+          for (i = 0; i < 9; i++) T.set(x - 3 + hash(i, x, y) * 6, y - 3 + hash(i, x, y + 1) * 3.4, [255, 246, 226]);
+        }
+      } else if (type === "pichi") {
+        for (y = 2; y < th + 4; y += 6) for (x = 2 + (n++ % 2) * 5; x < tw + 5; x += 9) {
+          var s = rot(R(x - 4, y - 3, 8, 6, 2.4), x, y, hash(x, y, 1) * 80 - 40);
+          T.fill(s, ramp("#ffd23e"), sph(x, y, 5, 4, .3, 1), { ol: true });
+          for (i = 0; i < 6; i++) { var a = x - 3 + hash(i, x, y) * 6, b = y - 2 + hash(i, x, y + 1) * 4; if (s.f(a, b)) T.set(a, b, [255, 248, 230]); }
+        }
+      } else if (type === "sapin") {
+        for (x = -th; x < tw + 4; x += 15) {
+          [["#8d56cf", 0], ["#fff4dc", 5], ["#ffb01e", 9]].forEach(function (c) {
+            T.fill(G(x + c[1] + th * .5, -1, x + c[1] + 5 + th * .5, -1, x + c[1] + 5, th + 1, x + c[1], th + 1), ramp(c[0]), lin(0, th, 1, .45), { ol: c[1] ? false : true });
+          });
+        }
+        for (i = 0; i < tw * th * .045; i++) T.set(hash(i, 1, 33) * tw, hash(i, 2, 33) * th, [140, 74, 30]);
+        T.line(0, th * .5 | 0, tw, th * .5 | 0, [92, 40, 80]);
+      } else {
+        for (y = 1; y < th + 12; y += 7.5) for (x = -6 + (n++ % 2) * 11; x < tw + 10; x += 24) {
+          var sl = rot(U(R(x, y - 3, 17, 6), E(x, y, 2.6, 3), E(x + 17, y, 2.6, 3)), tw / 2, th / 2, -10);
+          (function (yy, col) {
+            T.fill(sl, ramp(col), function (qx, qy) { var ly = th / 2 + (qx - tw / 2) * .174 + (qy - th / 2) * .985; return clamp(.95 - (ly - yy + 3) / 6 * .75, .12, 1); }, { ol: true, tex: function (a, b) { return (a + (b >> 1)) % 4 === 0 ? -.2 : 0; } });
+          })(y, ["#a4c04a", "#b8d458", "#94b444"][(n + (x / 24 | 0)) % 3]);
+          var mx = (sl.x0 + sl.x1) / 2, my2 = (sl.y0 + sl.y1) / 2;
+          [-5, 5].forEach(function (d) { T.line(mx + d, my2 - d * .18 - 2, mx + d + 1, my2 - d * .18 + 2, [246, 222, 160]); });
+        }
+      }
+      /* seat the tray in its wooden frame */
+      for (y = 0; y < th; y++) for (x = 0; x < tw; x++) if (T.get(x, y)) {
+        i = (y * tw + x) * 4; var c = [T.d[i], T.d[i + 1], T.d[i + 2]];
+        S.set(x + 3, y + 3, y < 2 || x < 1 ? mix(c, INK, .42) : c);
+      }
+      for (x = 2; x < w - 2; x++) { S.set(x, 2, INK); S.set(x, h - 3, INK); }
+      for (y = 2; y < h - 2; y++) { S.set(2, y, INK); S.set(w - 3, y, INK); }
+      return S.canvas();
+    });
+  }
+
+  /* ================= PEOPLE =================
+     60 x 64 busts in three layers (back hair, body, head) so heads can bob */
+  var BW = 60, BH = 66;
+  function P(name, skin, hair, hairColor, shirt, acc, w) {
+    return { name: name, skin: skin, hair: hair, hairColor: hairColor, shirt: shirt, acc: (acc || "").split(","), w: w || 0 };
+  }
+  var EYE = {
+    open: [".KKKK.", "WKHKKW", "WKHKIW", "WKKIIW", ".KIIK."],
+    blink: ["......", "......", "......", "KKKKKK", ".k..k."],
+    happy: ["......", "..KK..", ".KKKK.", "KK..KK", "K....K"],
+    squint: ["......", "KKKKKK", "WKHKKW", "WKKIKW", ".kkkk."]
+  };
+  var MOUTH = {
+    smile: ["M......M", ".M....M.", "..MMMM.."],
+    flat: ["........", ".MMMMMM.", "........"],
+    frown: ["..MMMM..", ".M....M.", "M......M"],
+    talk: [".MMMMMM.", ".MddddM.", ".MdrrdM.", "..MMMM.."],
+    happy: ["MMMMMMMM", "MwwwwwwM", "MddddddM", ".MdrrdM.", "..MMMM.."],
+    yell: [".MMMMMM.", "MwwwwwwM", "MddrrddM", "MdrrrrdM", ".MMMMMM."]
+  };
+  var MOODS = {
+    idle: ["open", "smile", 0], blink: ["blink", "smile", 0], talk: ["open", "talk", -1],
+    annoyed: ["squint", "flat", 1], annoyedBlink: ["blink", "flat", 1],
+    angry: ["squint", "yell", 2], angry2: ["squint", "frown", 2],
+    happy: ["happy", "happy", -1], sad: ["blink", "frown", -2]
+  };
+  function person(p, mood) {
+    return cached("p" + p.name + mood, function () {
+      var has = function (a) { return p.acc.indexOf(a) !== -1; };
+      var sk = ramp(p.skin), hr = hairRamp(p.hairColor), sh = ramp(p.shirt), h = p.hair, w = p.w;
+      var cx = 30, rx = 13.2 + w * .8;
+      var strand = { ol: true, tex: function (x, y) { return Math.sin(x * 1.5 + y * .35) * .13; } };
+      var hairSh = sph(27, 16, 21, 24, .12, 1.02);
+
+      /* back layer */
+      var B = new Px(BW, BH);
+      if (h === "long") B.fill(U(E(30, 23, rx + 5.5, 18), R(30 - rx - 5.5, 23, rx * 2 + 11, 33), E(30 - rx * .55, 55, 9, 6), E(30 + rx * .55, 55, 9, 6)), hr, sph(27, 26, 24, 40, .05, .8), strand);
+      if (h === "bob") B.fill(U(E(30, 23, rx + 5.5, 18), R(30 - rx - 5.5, 22, rx * 2 + 11, 18, 4)), hr, sph(27, 24, 24, 26, .05, .85), strand);
+      if (h === "pigtails") [-1, 1].forEach(function (d) {
+        B.fill(rot(U(E(30 + d * (rx + 6.5), 31, 5.5, 8), G(30 + d * (rx + 2), 35, 30 + d * (rx + 11), 34, 30 + d * (rx + 7), 46)), 30 + d * (rx + 6), 30, d * -8), hr, sph(30 + d * (rx + 5), 27, 9, 14, .1, 1), strand);
+      });
+      if (h === "pony") B.fill(U(E(47, 17, 6.5, 8), G(43, 14, 54, 17, 55, 34, 49, 44, 47, 28)), hr, sph(46, 18, 12, 24, .1, .95), strand);
+      if (h === "curly") for (var i = 0; i < 11; i++) {
+        var a = Math.PI * (1.12 - i * .124 * 1.0) ; var ca = Math.PI + (i / 10) * Math.PI;
+        B.fill(E(30 + Math.cos(ca) * (rx + 2.5), 21 + Math.sin(ca) * 13 + (i === 0 || i === 10 ? 6 : 0), 6.2, 6.2), hr, sph(28 + Math.cos(ca) * (rx + 2), 19 + Math.sin(ca) * 13, 8, 8, .1, 1), { ol: hr[0] });
+      }
+      if (h === "hijab") B.fill(U(E(30, 24, rx + 5, 19), G(30 - rx - 5, 26, 30 + rx + 5, 26, 51, 62, 9, 62)), hr, sph(26, 26, 26, 38, .1, .85), { ol: true });
+
+      /* body */
+      var T = new Px(BW, BH), sw = w * 1.4;
+      var torso = U(G(24, 43, 36, 43, 46 + sw, 47, 53 + sw * .6, 53, 56, 62, 56, 66, 4, 66, 4, 62, 7 - sw * .6, 53, 14 - sw, 47), E(13 - sw * .5, 55, 7, 8), E(47 + sw * .5, 55, 7, 8));
+      var folds = function (x, y) { return (Math.abs(x - 13) < 1 || Math.abs(x - 46) < 1) && y > 54 ? -.3 : (vnoise(x * .22, y * .16, 6) - .5) * .28; };
+      T.fill(torso, sh, sph(24, 50, 36, 26, .12, 1), { ol: true, tex: folds });
+      if (has("stripes")) for (var sy = 50; sy < 66; sy += 5) T.fill(I(torso, R(5, sy, 50, 2)), ramp("#fff3da"), sph(24, 50, 34, 26, .2, 1), {});
+      if (has("floral")) [[12, 56], [20, 50], [41, 51], [48, 57], [27, 60], [36, 62], [16, 63]].forEach(function (q) { T.stamp(q[0] - 1, q[1] - 1, [".w.", "wyw", ".w."], { w: "#fff3da", y: "#ffc93c" }); });
+      if (has("checks")) T.fill({ x0: 0, y0: 44, x1: 60, y1: 66, f: function (x, y) { return torso.f(x, y) && torso.f(x + 1, y) && torso.f(x - 1, y) && ((x | 0) % 7 === 0 || (y | 0) % 6 === 0); } }, sh[1]);
+      /* neck and collar */
+      T.fill(R(25, 36, 10, 11, 2), sk, lin(36, 47, .1, .6), { ol: sk[1] });
+      if (has("polo") || has("tie") || has("barong") || has("nurse") || has("badge")) {
+        T.fill(G(24, 42, 30, 49, 25, 53, 19, 45), sh, .95, { ol: true });
+        T.fill(G(36, 42, 30, 49, 35, 53, 41, 45), sh, .6, { ol: true });
+      } else T.fill(D(E(30, 44, 9, 5.4), E(30, 42, 7, 4.4)), sh, .35, { ol: sh[0] });
+      if (has("barong")) for (var by = 50; by < 66; by += 3) { T.set(27, by, [190, 160, 110]); T.set(33, by, [190, 160, 110]); T.set(28, by + 1, [190, 160, 110]); T.set(32, by + 1, [190, 160, 110]); }
+      if (has("hoodie")) { T.fill(D(E(30, 45, 14, 7), E(30, 42, 8, 5)), sh, .8, { ol: true }); T.line(26, 51, 25, 58, "#fff3da"); T.line(34, 51, 35, 58, "#fff3da"); }
+      if (has("tie")) { T.fill(G(28, 48, 32, 48, 34, 60, 30, 64, 26, 60), ramp("#c2255c"), linx(26, 34, 1, .3), { ol: true }); }
+      if (has("lanyard")) { T.line(22, 47, 29, 58, "#2f7fd0"); T.line(38, 47, 31, 58, "#2f7fd0"); T.fill(R(26, 57, 8, 8), ramp("#f4f6f8"), .8, { ol: INK }); T.set(28, 60, [47, 127, 208]); T.set(29, 60, [47, 127, 208]); T.set(30, 60, [47, 127, 208]); }
+      if (has("sash")) T.fill(I(torso, G(8, 47, 17, 44, 52, 66, 38, 66)), ramp("#2166b8"), linx(10, 48, 1, .3), { ol: true });
+      if (has("sash")) T.stamp(27, 54, [".YYY.", "YyyyY", "YyYyY", "YyyyY", ".YYY."], { Y: "#b5761a", y: "#ffd43b" });
+      if (has("badge")) T.stamp(40, 51, ["..Y..", "YYyYY", ".YyY.", ".Y.Y."], { Y: "#ffc93c", y: "#fff3a8" });
+      if (has("towel")) { T.fill(G(12, 46, 21, 44, 22, 66, 11, 66), ramp("#f4f1ea"), linx(10, 23, 1, .35), { ol: true }); [50, 54].forEach(function (y) { T.line(13, y, 20, y, "#d9485f"); }); }
+      if (has("choir")) { T.fill(G(20, 44, 30, 54, 40, 44, 43, 48, 30, 62, 17, 48), ramp("#d62f3c"), linx(17, 43, 1, .3), { ol: true }); }
+      if (has("shawl")) T.fill(I(torso, U(G(4, 52, 22, 45, 32, 66, 4, 66), G(56, 52, 38, 45, 28, 66, 56, 66))), ramp("#b98be0"), sph(22, 50, 34, 24, .1, 1), { ol: true, tex: function (x, y) { return (x + y) % 5 === 0 ? -.25 : (x - y + 200) % 5 === 0 ? -.12 : 0; } });
+      if (has("necklace")) [[23, 47], [25, 49], [27, 50], [30, 51], [33, 50], [35, 49], [37, 47]].forEach(function (q) { T.set(q[0], q[1], [255, 212, 59]); T.set(q[0], q[1] + 1, [181, 118, 26]); });
+      if (has("scapular")) { T.line(25, 46, 29, 54, "#7a4a24"); T.line(35, 46, 31, 54, "#7a4a24"); T.fill(R(27, 54, 6, 7), ramp("#a86a34"), .7, { ol: INK }); T.set(30, 56, [255, 236, 190]); T.set(30, 57, [255, 236, 190]); T.set(29, 57, [255, 236, 190]); T.set(31, 57, [255, 236, 190]); T.set(30, 58, [255, 236, 190]); }
+      if (h === "hijab") T.fill(U(G(18, 40, 42, 40, 49, 54, 30, 62, 11, 54)), hr, sph(25, 42, 26, 20, .15, 1), { ol: true, tex: function (x, y) { return Math.sin((x - 30) * .5 + y * .7) * .16; } });
+
+      /* head */
+      var H = new Px(BW, BH), m = MOODS[mood];
+      var face = U(E(cx, 23, rx, 13), E(cx, 28.6, rx - 1.3, 11.4));
+      if (h !== "hijab") [-1, 1].forEach(function (d) {
+        H.fill(E(cx + d * (rx + .6), 27, 3, 4), sk, d < 0 ? .75 : .35, { ol: sk[0] });
+        if (has("earrings")) { H.set(cx + d * (rx + 1) - (d > 0 ? 0 : 1), 32, [255, 212, 59]); H.set(cx + d * (rx + 1) - (d > 0 ? 0 : 1), 33, [214, 146, 30]); }
+      });
+      H.fill(face, sk, sph(24, 20, 26, 27, .3, 1.06), { ol: sk[0], soft: .3 });
+      /* cheeks, nose */
+      var blush = mix(sk[3], "#ff5c5c", .36);
+      [[19, 32], [38, 32]].forEach(function (c) { for (var i = 0; i < 4; i++) for (var j = 0; j < 2; j++) if (j || i % 3) H.set(c[0] + i, c[1] + j, blush); });
+      H.set(30, 30, sk[2]); H.set(31, 31, sk[1]); H.set(30, 32, sk[1]); H.set(29, 32, sk[2]);
+      if (has("wrinkles")) { H.line(17, 34, 19, 36, sk[2]); H.line(42, 34, 40, 36, sk[2]); H.line(26, 17, 34, 17, sk[2]); }
+      /* eyes */
+      var pal = { K: [36, 18, 26], W: [255, 252, 244], H: [255, 255, 255], I: has("lite") ? [140, 92, 40] : [112, 62, 34], k: sk[1] };
+      H.stamp(20, 24, EYE[m[0]], pal); H.stamp(34, 24, EYE[m[0]], pal, true);
+      if (has("lash") && m[0] !== "blink") { H.set(19, 24, pal.K); H.set(40, 24, pal.K); H.set(19, m[0] === "happy" ? 27 : 25, pal.K); H.set(40, m[0] === "happy" ? 27 : 25, pal.K); }
+      /* brows tilt with mood */
+      var bc = has("greybrow") ? [150, 150, 162] : mix(p.browColor || p.hairColor, INK, .45), t = m[2];
+      for (var bi = 0; bi < 6; bi++) {
+        var dy = t > 0 ? Math.round((bi / 5) * t * 1.5) - (t > 1 ? 0 : 1) : t === -2 ? 1 - Math.round(bi / 3) : -1 - (bi > 1 && bi < 5 ? 0 : -0);
+        H.set(20 + bi, 21 + dy, bc); H.set(39 - bi, 21 + dy, bc);
+        if (!has("lash") && bi > 0) { H.set(20 + bi, 20 + dy, bc); H.set(39 - bi, 20 + dy, bc); }
+      }
+      /* mouth */
+      var my = 35, mp = { M: has("lipstick") ? [190, 30, 74] : mix(sk[1], [120, 30, 30], .55), d: [96, 20, 34], r: [232, 92, 104], w: [255, 252, 244] };
+      if (has("beardwhite") || has("beard")) {
+        H.fill(D(U(E(cx, 33, rx + 1, 14), E(cx, 42, 9, 8)), U(E(cx, 25, rx - 2.5, 9.5), R(0, 0, 60, 26))), ramp(has("beard") ? "#3a2620" : "#f4f1ea"), sph(25, 32, 20, 18, .2, 1), { ol: true, tex: function (x, y) { return Math.sin(x * 1.3 + y * .5) * .14; } });
+        my = 36;
+      }
+      H.stamp(26, my, MOUTH[m[1]], mp);
+      if (has("mustache") || has("beardwhite")) H.fill(U(rot(E(26.5, 34, 4.6, 1.9), 26.5, 34, -14), rot(E(33.5, 34, 4.6, 1.9), 33.5, 34, 14)), ramp(has("beardwhite") || has("greybrow") ? "#dfe3ea" : "#3a2620"), .7, { ol: true });
+      if (has("glasses")) {
+        var gl = [58, 44, 66];
+        [[18, 23], [32, 23]].forEach(function (q) {
+          for (var i = 1; i < 9; i++) { H.set(q[0] + i, q[1], gl); H.set(q[0] + i, q[1] + 8, gl); }
+          for (var j = 1; j < 8; j++) { H.set(q[0], q[1] + j, gl); H.set(q[0] + 9, q[1] + j, gl); }
+          H.set(q[0] + 2, q[1] + 1, [255, 255, 255]); H.set(q[0] + 1, q[1] + 2, [255, 255, 255]);
+        });
+        H.line(28, 26, 31, 26, gl);
+      }
+      if (has("sunglasses")) {
+        H.fill(U(R(18, 24, 11, 7, 2), R(31, 24, 11, 7, 2), R(28, 25, 4, 2)), [30, 26, 44]);
+        [[20, 26], [33, 26]].forEach(function (q) { H.line(q[0], q[1] + 1, q[0] + 2, q[1] - 1, [128, 150, 200]); H.line(q[0] + 1, q[1] + 2, q[0] + 4, q[1] - 1, [84, 98, 150]); });
+      }
+
+      /* front hair and hats */
+      var cap = U(E(cx, 18.5, rx + 3, 15.5), R(cx - rx - 3, 18, rx * 2 + 6, 6));
+      if (h === "short") H.fill(D(U(cap, R(cx - rx - 2, 18, 4, 9), R(cx + rx - 2, 18, 4, 9)), U(E(cx, 31, rx - .5, 13.5), G(20, 20, 24, 13, 27, 19), G(30, 19, 35, 13, 38, 20))), hr, hairSh, strand);
+      if (h === "crop") H.fill(D(E(cx, 17, rx + 1.4, 13), U(E(cx, 30, rx + 1, 14.5), R(0, 25, 60, 9))), hr, hairSh, { ol: true, tex: function (x, y) { return (hash(x, y, 8) - .5) * .45; } });
+      if (h === "long" || h === "bob" || h === "pony" || h === "pigtails")
+        H.fill(D(U(cap, R(cx - rx - 3, 20, 4.5, h === "long" || h === "bob" ? 15 : 6), R(cx + rx - 1.5, 20, 4.5, h === "long" || h === "bob" ? 15 : 6)),
+          h === "bob" || h === "pigtails" ? U(R(cx - rx + 1.5, 19.5, rx * 2 - 3, 30), G(cx - 5, 20, cx - 3, 15, cx - 1, 20)) : U(E(cx + 3, 31, rx - 1, 15), G(cx - rx + 2, 34, cx - rx + 2, 22, cx + 2, 15, cx + 4, 34))), hr, hairSh, strand);
+      if (h === "bun" || h === "graybun") {
+        H.fill(E(cx, 3.8, 7, 5.2), hr, sph(28, 2, 8, 7, .1, 1), strand);
+        H.fill(D(U(cap, R(cx - rx - 2, 18, 4, 8), R(cx + rx - 2, 18, 4, 8)), U(E(cx - 5.5, 30, 9.5, 14.5), E(cx + 5.5, 30, 9.5, 14.5))), hr, hairSh, strand);
+      }
+      if (h === "curly") [[18, 15], [24, 11], [31, 9.5], [38, 11], [43, 16], [28, 15], [35, 15]].forEach(function (q) { H.fill(E(q[0], q[1], 5.4, 5), hr, sph(q[0] - 1, q[1] - 1, 7, 7, .1, 1), { ol: hr[0] }); });
+      if (h === "bald") {
+        H.fill(D(U(R(cx - rx - 1.5, 19, 4, 9, 1), R(cx + rx - 2.5, 19, 4, 9, 1)), E(cx, 30, 0, 0)), hr, .6, { ol: true });
+        H.line(22, 14, 26, 12, [255, 246, 226]); H.set(21, 15, [255, 246, 226]);
+      }
+      if (h === "cap" || h === "capback") {
+        H.fill(D(E(cx, 18.5, rx + 2.6, 15.5), R(0, 18, 60, 30)), hr, hairSh, { ol: true, tex: function (x) { return x === 30 || x === 22 || x === 38 ? -.3 : 0; } });
+        if (h === "cap") H.fill(U(E(cx, 18.6, rx + 5, 3.2)), hr, lin(16, 22, .7, .15), { ol: true });
+        else H.fill(R(cx - rx - 2.6, 15.5, rx * 2 + 5.2, 4, 1), hr, .35, { ol: true });
+        H.fill(E(cx, 3.8, 2.2, 1.6), hr, .5, { ol: true });
+        if (h === "capback") H.fill(D(E(cx, 24, rx, 6), E(cx, 28, rx + 2, 7.4)), ramp("#3a2620"), .6);
+      }
+      if (h === "hijab") {
+        H.fill(D(U(E(cx, 21, rx + 4, 18.5), G(cx - rx - 4, 22, cx + rx + 4, 22, cx + rx - 2, 44, cx - rx + 2, 44)), E(cx, 28.5, rx - 1.2, 12.6)), hr, sph(25, 16, 24, 28, .15, 1), { ol: true, tex: function (x, y) { return Math.sin((x - y) * .45) * .1; } });
+        H.set(41, 41, [255, 212, 59]); H.set(42, 41, [255, 240, 170]); H.set(41, 42, [181, 118, 26]);
+      }
+      if (h === "santa") {
+        H.fill(U(D(E(cx, 17, rx + 2, 15), R(0, 17, 60, 40)), G(36, 5, 50, 10, 53, 22, 46, 20, 42, 14)), ramp("#d62f3c"), sph(24, 8, 26, 22, .1, 1), { ol: true });
+        H.fill(R(cx - rx - 4, 15, rx * 2 + 8, 5.5, 2.5), ramp("#fbf7f0"), lin(14, 21, 1, .4), { ol: true });
+        H.fill(E(50, 24, 4, 4), ramp("#fbf7f0"), sph(49, 23, 5, 5, .3, 1), { ol: true });
+      }
+      if (h === "salakot") {
+        H.fill(U(G(cx, -1, 57, 17, 3, 17), E(cx, 17, 27, 4)), ramp("#d9a84a"), sph(22, 8, 34, 18, .15, 1), { ol: true, tex: function (x, y) { return (x + y) % 4 === 0 || (x - y + 100) % 4 === 0 ? -.22 : 0; } });
+      }
+      if (has("bow")) H.stamp(38, 4, ["RR...RR", "RrR.RrR", "RrrRrrR", "RrR.RrR", "RR...RR"], { R: "#a3164e", r: "#ff5c9a" });
+      if (has("flower")) H.stamp(40, 10, [".ww.ww.", "wwwwwww", ".wwyww.", "wwyyyww", ".wwyww.", "wwwwwww", ".ww.ww."], { w: "#fff6ea", y: "#ffc93c" });
+      if (has("nurse")) H.fill(G(20, 9, 23, 2, 37, 2, 40, 9), ramp("#f6fbff"), lin(1, 9, 1, .5), { ol: INK }).stamp(28, 3, [".r.", "rrr", ".r."].map(function (r) { return r + "."; }), { r: "#e03131" });
+      if (has("headphones")) {
+        for (var ha = 0; ha <= 30; ha++) { var an = Math.PI + ha / 30 * Math.PI; H.set(30 + Math.cos(an) * (rx + 4), 23 + Math.sin(an) * 19.5, [52, 48, 72]); H.set(30 + Math.cos(an) * (rx + 3), 23 + Math.sin(an) * 18.5, [96, 92, 124]); }
+        [-1, 1].forEach(function (d) { H.fill(R(cx + d * (rx + 2) - 3, 22, 6, 10, 2), ramp("#ffc93c"), d < 0 ? .85 : .5, { ol: INK }); });
+      }
+      if (has("starpin")) H.stamp(40, 11, ["..Y..", ".YyY.", "YyyyY", ".YyY.", ".Y.Y."], { Y: "#d6921e", y: "#fff0a0" });
+
+      /* warm stall light from below left, cool dawn rim on the right */
+      [B, T, H].forEach(function (S) {
+        S.outline();
+        S.map(function (c, x, y) {
+          var right = !S.get(x + 2, y) && S.get(x + 1, y);
+          return right ? mix(c, [128, 150, 255], .26) : null;
+        });
+      });
+      return { back: B.canvas(), body: T.canvas(), head: H.canvas() };
+    });
+  }
+  /* hands: raised arm with fist, or fingers resting on the counter */
+  function handSprite(p, kind) {
+    return cached("hand" + p.name + kind, function () {
+      var sk = ramp(p.skin), sh = ramp(p.shirt), S;
+      if (kind === "rest") {
+        S = new Px(10, 7);
+        S.fill(U(R(1, 2, 8, 4, 1.5)), sk, lin(1, 6, 1, .4), { ol: true });
+        S.set(3, 4, sk[1]); S.set(5, 4, sk[1]); S.set(7, 4, sk[1]);
+        return S.canvas();
+      }
+      S = new Px(16, 30);
+      S.fill(G(3, 30, 13, 30, 12, 11, 5, 11), sh, linx(3, 13, .95, .3), { ol: true });
+      S.fill(R(4, 10, 9, 3, 1), sh, .4, { ol: true });
+      S.fill(R(6, 8, 5, 5), sk, .4);
+      S.fill(E(8.5, 6, 4.4, 4.8), sk, sph(7, 5, 6, 6, .3, 1), { ol: true });
+      if (kind === "wave") { S.fill(U(R(4, 0, 2.4, 6, 1), R(7, 0, 2.4, 5, 1), R(10, 0, 2.4, 6, 1)), sk, .8, {}); S.outline(sk[0]); }
+      else { S.set(6, 5, sk[1]); S.set(8, 5, sk[1]); S.set(10, 5, sk[1]); }
+      return S.outline().canvas();
+    });
+  }
+
+  /* ================= ICONS ================= */
+  var IP = { K: "#2a1422", W: "#fffaf0", Y: "#ffd43b", y: "#fff0a0", O: "#f58a2c", R: "#dc3545", r: "#9c1f3c", G: "#49b04f", g: "#2c7a3c",
+    B: "#4a9be8", b: "#2b5fa8", P: "#a45fe0", p: "#6a35a8", N: "#8a4b22", n: "#c98a4a", C: "#fbe3b4", S: "#9aa6b8", s: "#5f6a80", F: "#ff8fb0" };
+  var ICON = {
+    star: ["....KK....", "...KyYK...", "...KyYK...", "KKKyYYYKKK", "KyyYYYYYOK", ".KyYYYYOK.", "..KYYYOK..", ".KyYOOYOK.", ".KYOKKOOK.", ".KKK..KKK."],
+    keso: ["......KKK.", "....KKyYK.", "..KKyyYYOK", "KKyyyYYYOK", "KYYYYYYYOK", "KYKYYYKYOK", "KYYYKYYYOK", "KOOOOOOOOK", ".KKKKKKKK."],
+    tsokolate: [".S..S.....", "..S..S....", ".S..S.....", "KKKKKKKK..", "KNNNNNNKKK", "KWWWWWCK.K", "KWWRWWCK.K", "KWWWWWCKKK", "KWWWWCCK..", ".KKKKKK..."],
+    heart: [".KKK.KKK.", "KRFRKRRRK", "KFRRRRRrK", "KRRRRRRrK", ".KRRRRrK.", "..KRRrK..", "...KrK...", "....K...."],
+    coin: ["..KKKKK..", ".KyyYYOK.", "KyYKKKYOK", "KyYKYKYOK", "KYKKKKKOK", "KYYKKKYOK", "KYYKYYYOK", ".KOYYOOK.", "..KKKKK.."],
+    fire: ["....K....", "...KRK...", "..KRRK...", "..KROKKK.", ".KROORRK.", "KRROYORRK", "KROYYYORK", "KROYyYORK", ".KROyORK.", "..KKKKK.."],
+    fan: ["...KKKK....", ".KKCnCCKK..", ".KnCCnCCnK.", "KCCnCCnCCnK", "KnCCnCCnCCK", "KCnCCnCCnCK", ".KCCnCCnCK.", "..KKCnCKK..", "....KNK....", "....KNK....", "....KKK...."],
+    clock: ["..KKKKK..", ".KWWWWWK.", "KWWWRWWWK", "KWWWRWWWK", "KWWWRRRWK", "KWWWWWWWK", "KSWWWWWSK", ".KSWWWSK.", "..KKKKK.."],
+    trophy: [".KKKKKKK.", "KKyYYYOKK", "K.yYYYO.K", "KKyYYYOKK", ".KKYYOKK.", "...KYK...", "...KOK...", "..KNNNK..", "..KKKKK.."],
+    pause: ["KKK.KKK", "KWK.KWK", "KWK.KWK", "KWK.KWK", "KWK.KWK", "KWK.KWK", "KKK.KKK"],
+    play: ["KK....", "KWKK..", "KWWWKK", "KWWWWK", "KWWWKK", "KWKK..", "KK...."],
+    again: ["..KKKK.K.", ".KGGGGKGK", "KGGKKGGGK", "KGK.KGGGK", "KGK..KKKK", "KGK...KGK", "KGGKKKGGK", ".KGGGGGK.", "..KKKKK.."],
+    share: ["......KKK.", ".....KBBBK", "....KKBBBK", "KKKKbKKKK.", "KBBBKK....", "KBBBK.KKK.", "KKKKbKBBBK", "....KKBBBK", "......KKK."],
+    copy: ["..KKKK...", ".KSSSSKK.", "KKKKKKKSK", "KWWWWWWKK", "KWKKKKWKK", "KWWWWWWKK", "KWKKKKWKK", "KWWWWWWK.", "KKKKKKKK."],
+    sound: ["...KK..K..", "..KWK...K.", "KKKWK.K..K", "KWWWK..K.K", "KWWWK..K.K", "KKKWK.K..K", "..KWK...K.", "...KK..K.."],
+    mute: ["...KK......", "..KWK......", "KKKWK.K...K", "KWWWK..K.K.", "KWWWK...K..", "KKKWK..K.K.", "..KWK.K...K", "...KK......"],
+    shop: [".KKKKKKK.", "KRWRWRWRK", "KRWRWRWRK", "KRWRWRWRK", ".KKKKKKK.", ".KCCCCnK.", ".KCKKCnK.", ".KCKKCnK.", ".KKKKKKK."],
+    lock: ["..KKK..", ".KSSSK.", ".KSKSK.", "KKKKKKK", "KyYYYOK", "KYYKYOK", "KYYKYOK", "KOOOOOK", "KKKKKKK"],
+    moon: ["..KKKK..", ".KyyK...", "KyYK....", "KyYK....", "KyYYK..K", "KYYYYKKK", ".KYYYYK.", "..KKKK.."],
+    basket: ["..KKKKK..", ".K.....K.", "KKKKKKKKK", "KnCnCnCnK", "KCnCnCnCK", ".KnCnCnK.", ".KCnCnCK.", "..KKKKK.."],
+    bench: ["KKKKKKKKK", "KnnnnnnNK", "KKKKKKKKK", ".KNK.KNK.", ".KNK.KNK.", "KKNKKKNKK", "KNNNNNNNK", "KKKKKKKKK"],
+    jar: ["..KKKKK..", "..KSSSK..", ".KKKKKKK.", "KWB...BWK", "KWYO.YOBK", "KWOYYOYBK", "KWYOYYOBK", "KBYYOYYBK", ".KKKKKKK."],
+    lantern: ["...KKK...", "....K....", "..KKKKK..", ".KRYRYRK.", "KRYyRyYRK", "KRYyRyYRK", ".KRYRYRK.", "..KKKKK..", "...OOO...", "...O.O..."],
+    pan: ["K.......K", "KKKKKKKKK", "KsSSSSSsK", "KsSSSSSsK", ".KsSSSsK.", "..KKKKK..", "...R.R...", "..ROROR.."],
+    helper: ["..KKKKK..", ".KWWWWWK.", ".KWWWWSK.", "..KWWSK..", ".KKKKKKK.", ".KnKnKnK.", ".KnnnnnK.", "..KnRnK..", "...KKK..."],
+    check: ["......KK", ".....KGK", "KK..KGgK", "KGKKGgK.", "KgGGgK..", ".KggK...", "..KK...."],
+    close: ["KK...KK", "KWK.KWK", ".KWKWK.", "..KWK..", ".KWKWK.", "KWK.KWK", "KK...KK"],
+    hand: ["...KK....", "..KCCK...", "..KCCK...", "..KCCKKK.", "KKKCCCCCK", "KCKCCCCCK", ".KCCCCCCK", "..KCCCCK.", "...KKKK.."],
+    bell: ["....K....", "...KYK...", "..KyYOK..", "..KyYOK..", ".KyYYYOK.", ".KyYYYOK.", "KyYYYYYOK", "KKKKKKKKK", "...KOK...", "....K...."],
+    crown: ["K...K...K", "KK.KYK.KK", "KYKYYYKYK", "KyYYYYYOK", "KYRYBYROK", "KYYYYYOOK", "KKKKKKKKK"],
+    rain: ["..KKKK...", ".KWWWSKK.", "KWWWWSSSK", "KSSSSSSsK", ".KKKKKKK.", ".B..B..B.", "B..B..B..", "...B..B.."],
+    wind: [".....KK..", "KKKKK.WK.", ".WWWWWK..", "KKKKKKKK.", "WWWWWWWWK", "KKKKKK.WK", ".WWWWKWK.", "....KKK.."],
+    candle: ["....O....", "...OYO...", "...OyO...", "....K....", "..KKKKK..", "..KWWSK..", "..KWWSK..", "..KWWSK..", ".KKKKKKK.", ".KNNNNNK.", ".KKKKKKK."],
+    note: ["...KKKKKK", "...KPPPPK", "...KKKKPK", "...KPK.KPK", ".KKKPKKKPK", "KPPPPKPPPK", "KPpPKKPpPK", ".KKK..KKK."],
+    leaf: ["......KKK", "...KKKGGK", "..KGGGgGK", ".KGGGgGGK", ".KGGgGGK.", "KGGgGGGK.", "KGgGGKK..", "KgKKK....", "KK......."],
+    sad: ["..KKKKK..", ".KBBBBBK.", "KBBBBBBBK", "KBKKBKKBK", "KBBBBBBBK", "KBBKKKBBK", ".KKBBBKK.", "..KKKKK.."],
+    wow: ["....Y....", ".Y.....Y.", "...KKK...", "..KyYOK..", "Y.KYYOK.Y", "..KYOOK..", "...KKK...", ".Y.....Y.", "....Y...."],
+    smoke: ["...SS....", "..SWWS...", ".SWWWSS..", ".SWWSWWS.", "SWWWWWWS.", "SWSWWWSS.", ".SS.SS..."],
+    trash: ["...KKK...", "KKKKKKKKK", "KSSSSSSsK", "KKKKKKKKK", ".KSKSKsK.", ".KSKSKsK.", ".KSKSKsK.", ".KKKKKKK."],
+    bolt: ["....KKK", "...KYK.", "..KYYK.", ".KYYKKK", "KYYYYYK", "KKKYYK.", "..KYK..", ".KYK...", ".KK...."],
+    tray: [".........", "..KKKKK..", "KKnCnCnKK", "KnCnCnCnK", "KNnnnnnNK", ".KKKKKKK."],
+    church: ["....K....", "...KKK...", "....K....", "...KCK...", "..KCCCK..", ".KCCYCCK.", "KCCCCCCCK", "KCNCCCNCK", "KCCKNKCCK", "KCCKNKCCK", "KKKKKKKKK"],
+    spark: ["...W...", "...W...", "..WyW..", "WWyYyWW", "..WyW..", "...W...", "...W..."]
+  };
+  function iconPx(name) {
+    var rows = ICON[name], w = rows.reduce(function (a, r) { return Math.max(a, r.length); }, 0), S = new Px(w, rows.length);
+    return S.stamp(0, 0, rows, IP);
+  }
+  function icon(name) { return cached("icon" + name, function () { return iconPx(name).canvas(); }); }
+  function iconURL(name) { return cached("iurl" + name, function () { return icon(name).toDataURL(); }); }
+  /* inline icon for text: scales with the pixel size of the text around it */
+  function ico(name, k) {
+    var c = icon(name);
+    return '<img class="ico" alt="" src="' + iconURL(name) + '" style="--w:' + c.width * (k || 1) + ";--h:" + c.height * (k || 1) + '">';
+  }
+  function rich(s) { return s.replace(/\{(\w+)\}/g, function (m, n) { return ICON[n] ? ico(n) : m; }); }
+
+  /* tiny digits for counts on order cards */
+  var DIG = { "2": ["###", "..#", "###", "#..", "###"], "3": ["###", "..#", "###", "..#", "###"], "4": ["#.#", "#.#", "###", "..#", "..#"], x: ["...", "#.#", ".#.", "#.#", "..."] };
+  /* small serving for crowded order cards */
+  function miniFood(type, stage) {
+    return cached("mini" + type, function () {
+      var S = new Px(21, 17); leafBase(S, 10.5, 12, 9, 3.4); DRAW[type](S, 10.5, 8.6, .68, 1.4, 2); return S.outline().canvas();
+    });
+  }
+  function countSprite(n) {
+    return cached("cnt" + n, function () {
+      var S = new Px(11, 7);
+      [["x", 1], [String(n), 5]].forEach(function (d) { S.stamp(d[1] + 1, 1, DIG[d[0]], { "#": "#fffaf0" }); });
+      return S.outline().canvas();
+    });
+  }
+
+  /* ================= PLAZA ================= */
+  function parolSprite(c1, c2, r, lit) {
+    return cached("parol" + c1 + r + lit, function () {
+      var n = r * 2 + 5, S = new Px(n, n + Math.round(r * .7)), cx = n / 2, i, pts = [];
+      for (i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .54 : r; pts.push(cx + Math.cos(a) * q, cx + Math.sin(a) * q); }
+      [-1, 1].forEach(function (d) {
+        var tx = Math.floor(cx + d * r * .59 - 1); for (var y = 0; y < r * .85; y++) for (var k = 0; k < 3; k++) S.set(tx + k, cx + r * .72 + y, rgb((y + k) % 3 ? c2 : c1));
+      });
+      S.fill(G(pts), ramp(c1), function (x, y) { var a = Math.atan2(y - cx, x - cx) + Math.PI / 2, k = ((a / (Math.PI / 5)) % 2 + 2) % 2; return (k < 1 ? .98 : .6) * (lit ? 1 : .8); }, { soft: .1 });
+      S.fill(E(cx, cx, r * .42, r * .42), ramp(c2), lit ? 1 : .6, { ol: true });
+      if (r > 6) S.fill(E(cx, cx, 1.6, 1.6), "#fffbe0");
+      return S.outline().canvas();
+    });
+  }
+  /* sky from deep night to sunrise, step 0..5 */
+  var SKY = [["#0d0b2a", "#1c1650", "#332065", "#4a2a6c"], ["#110e36", "#251c62", "#432a74", "#6a3570"], ["#1a1648", "#35277a", "#663a84", "#a04c74"],
+    ["#262060", "#50389a", "#9a4e8c", "#e0706a"], ["#3a3488", "#7a58b0", "#d8769a", "#ffa066"], ["#5a62b8", "#a884cc", "#ffa6a0", "#ffd884"]];
+  function skyCanvas(w, h, step, mood) {
+    return cached("sky" + w + "," + h + step + mood, function () {
+      var S = new Px(w, h), c = SKY[step].map(rgb);
+      if (mood === "rain") c = c.map(function (x) { return mix(x, [52, 62, 92], .55); });
+      if (mood === "dark") c = c.map(function (x) { return mix(x, [8, 8, 30], .4); });
+      var rp = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 4; j++) rp.push(mix(c[i], c[i + 1], j / 4)); rp.push(c[3]);
+      S.fill(R(0, 0, w, h), rp, lin(0, h * .86, 0, 1), { soft: .8 });
+      return S.canvas();
+    });
+  }
+  function plazaCanvas(w, h, mood, up) {
+    return cached("plaza" + w + "," + h + mood + up, function () {
+      var S = new Px(w, h), g = h - 13 - up, cx = Math.round(w / 2), x, y, i, d;
+      var stone = ramp(mood === "rain" ? "#a3938f" : "#cfa478"), dark = ramp("#3a2a62");
+      /* far trees and rooftops */
+      S.fill({ x0: 0, y0: g - 34, x1: w, y1: g + 2, f: function (a, b) { return b > g - 17 - vnoise(a * .11, 1, 3) * 15 - Math.abs(Math.sin(a * .5)) * 2; } }, dark, function (a, b) { return .25 + vnoise(a * .3, b * .3, 9) * .4; }, {});
+      [[cx - 92, 26], [cx + 70, 24], [cx - 150, 30], [cx + 128, 28]].forEach(function (q, n) {
+        S.fill(R(q[0], g - 17, q[1], 19), ramp("#55386e"), .5, { ol: true });
+        S.fill(G(q[0] - 4, g - 16, q[0] + q[1] / 2, g - 27, q[0] + q[1] + 4, g - 16), ramp("#6e3f5e"), linx(q[0], q[0] + q[1], .8, .3), { ol: true });
+        for (i = 0; i < 2; i++) { S.fill(R(q[0] + 4 + i * 11, g - 12, 6, 7), "#ffcf6b", 0, { ol: INK }); }
+      });
+      /* palms */
+      [[cx - 62, 40], [cx + 60, 46], [cx - 122, 48], [cx + 116, 40]].forEach(function (q, n) {
+        for (y = 0; y < q[1]; y++) { x = q[0] + Math.sin(y * .05) * (n % 2 ? 5 : -5); S.set(x, g - y, y % 3 ? [70, 44, 78] : [48, 28, 62]); S.set(x + 1, g - y, [96, 60, 92]); }
+        var tx = q[0] + Math.sin(q[1] * .05) * (n % 2 ? 5 : -5), ty = g - q[1];
+        for (i = 0; i < 7; i++) { var a = Math.PI + i * Math.PI / 6 + .0, len = 12;
+          for (d = 0; d < len; d++) { var px = tx + Math.cos(a) * d, py = ty + Math.sin(a) * d * .55 + d * d * .055; S.set(px, py, [44, 78, 86]); S.set(px, py + 1, [30, 54, 74]); if (d > 3) S.set(px, py + 2, d % 2 ? [30, 54, 74] : [44, 78, 86]); } }
+      });
+      /* old stone church, lit from inside */
+      var tex = { ol: true, tex: function (a, b) { return ((b % 4 === 0) || ((a + (b >> 2) * 3) % 7 === 0) ? -.16 : 0) + (hash(a, b, 2) - .5) * .18; } };
+      S.fill(R(cx - 45, g - 42, 17, 44), stone, linx(cx - 45, cx - 28, .85, .35), tex);           /* bell tower */
+      S.fill(R(cx - 43, g - 56, 13, 15), stone, linx(cx - 43, cx - 30, .85, .35), tex);
+      S.fill(U(E(cx - 36.5, g - 56, 6.5, 6), R(cx - 37, g - 66, 1, 6)), stone, .6, { ol: true });
+      S.fill(U(R(cx - 39, g - 52, 5, 8), E(cx - 36.5, g - 52, 2.5, 2.6)), "#ffca5e", 0, { ol: INK });
+      S.fill(U(R(cx - 39, g - 34, 5, 8), E(cx - 36.5, g - 34, 2.5, 2.6)), "#ffca5e", 0, { ol: INK });
+      S.fill(U(G(cx - 28, g + 2, cx - 28, g - 26, cx - 22, g - 32, cx - 14, g - 42, cx, g - 54, cx + 14, g - 42, cx + 22, g - 32, cx + 28, g - 26, cx + 28, g + 2)), stone, sph(cx - 6, g - 26, 44, 44, .3, 1), tex);
+      [-23, -12, 10, 21].forEach(function (q) { S.fill(R(cx + q, g - 26, 3, 28), stone, .95, { ol: stone[1] }); });
+      S.fill(R(cx - 29, g - 28, 58, 3), stone, .9, { ol: true });
+      S.fill(E(cx, g - 38, 5, 5), "#ffb84a", 0, { ol: INK }); S.line(cx - 4, g - 38, cx + 3, g - 38, INK); S.line(cx, g - 42, cx, g - 35, INK);
+      S.fill(U(R(cx - 6, g - 14, 12, 16), E(cx, g - 14, 6, 6)), ["#a5481e", "#e8862c", "#ffc658", "#fff0b0"].map(rgb), sph(cx, g - 6, 9, 14, .2, 1), { ol: INK });
+      [-18, 16].forEach(function (q) { S.fill(U(R(cx + q - 1, g - 18, 5, 9), E(cx + q + 1.5, g - 18, 2.5, 2.5)), "#ffc658", 0, { ol: INK }); });
+      S.line(cx, g - 63, cx, g - 55, [255, 226, 150]); S.line(cx - 2, g - 61, cx + 2, g - 61, [255, 226, 150]);
+      /* plaza stones */
+      S.fill(R(0, g + 1, w, h - g), ramp(mood === "rain" ? "#6b6a8e" : "#8a5a78"), function (a, b) { return clamp(1 - Math.abs(a - cx) / (w * .55), 0, 1) * .75 + .1; }, { tex: function (a, b) { return (b - g) % 4 === 0 || (a + (b - g >> 2) * 5) % 11 === 0 ? -.25 : 0; } });
+      return S.canvas();
+    });
+  }
+  /* houses, food booths and palms for the side bars of a wide window */
+  function barsCanvas(B, mood) {
+    return cached("bars" + [B.w, B.h, B.L, B.R, B.g].join() + mood, function () {
+      var S = new Px(B.w, B.h), g = B.g, wet = mood === "rain";
+      function strip(x0, x1, dir) {
+        if (x1 - x0 < 1) return;
+        S.fill({ x0: x0, y0: g - 40, x1: x1, y1: g + 2, f: function (a, b) { return b > g - 17 - vnoise(a * .11, 1, 3) * 15 - Math.abs(Math.sin(a * .5)) * 2; } }, ramp("#3a2a62"), function (a, b) { return .25 + vnoise(a * .3, b * .3, 9) * .4; }, {});
+        S.fill(R(x0, g + 1, x1 - x0, B.h - g), ramp(wet ? "#6b6a8e" : "#8a5a78"), .12, { tex: function (a, b) { return (b - g) % 4 === 0 || (a + (b - g >> 2) * 5) % 11 === 0 ? -.25 : 0; } });
+        var n = 0, x = dir < 0 ? x1 - 24 : x0 + 24;
+        for (; dir < 0 ? x > x0 - 30 : x < x1 + 30; x += dir * 46, n++) { palm(x + dir * 24, 40 + (n * 7) % 13, n); if (n % 2) booth(x, n); else house(x, n); }
+      }
+      function house(cx, n) {
+        var w = 30 + n % 3 * 2, a = Math.round(cx - w / 2);
+        S.fill(R(a, g - 19, w, 21), ramp(["#55386e", "#4a3f78", "#6a3f62"][n % 3]), .5, { ol: true });
+        S.fill(G(a - 4, g - 18, a + w / 2, g - 31, a + w + 4, g - 18), ramp("#6e3f5e"), linx(a, a + w, .8, .3), { ol: true });
+        [5, w - 11].forEach(function (q) { S.fill(R(a + q, g - 14, 6, 7), "#ffcf6b", 0, { ol: INK }); S.line(a + q + 3, g - 14, a + q + 3, g - 8, INK); });
+        S.fill(R(a + (w >> 1) - 3, g - 10, 6, 11), "#3a2238", 0, { ol: INK });
+      }
+      function booth(cx, n) {
+        var a = Math.round(cx - 15), roof = [["#d63a45", "#fff0d2"], ["#2f8f5a", "#fff0d2"], ["#d8923a", "#fff0d2"]][(n >> 1) % 3];
+        S.fill(R(a + 1, g - 18, 28, 12), "#5a2f3a", 0, { ol: INK }); S.fill(R(a + 3, g - 15, 24, 8), ["#b5562a", "#f0a038", "#ffd880"].map(rgb), sph(a + 15, g - 12, 15, 9, .3, 1), {});
+        S.fill(R(a, g - 7, 30, 10), ramp("#8a5030"), .55, { ol: true });
+        for (var i = 0; i < 5; i++) S.fill(R(a - 2 + i * 7, g - 26, 7, 9 + (i % 2)), ramp(roof[i % 2]), .75, { ol: INK });
+        for (i = 0; i < 4; i++) S.fill(E(a + 6 + i * 6, g - 8, 2.4, 1.6), i % 2 ? "#ffd98a" : "#a878e0", 0, { ol: INK });
+      }
+      function palm(bx, ht, n) {
+        var y, i, d, bend = n % 2 ? 5 : -5; bx = Math.round(bx);
+        for (y = 0; y < ht; y++) { var x = bx + Math.sin(y * .05) * bend; S.set(x, g - y, y % 3 ? [70, 44, 78] : [48, 28, 62]); S.set(x + 1, g - y, [96, 60, 92]); }
+        var tx = bx + Math.sin(ht * .05) * bend, ty = g - ht;
+        for (i = 0; i < 7; i++) for (d = 0; d < 12; d++) { var a = Math.PI + i * Math.PI / 6, qx = tx + Math.cos(a) * d, qy = ty + Math.sin(a) * d * .55 + d * d * .055; S.set(qx, qy, [44, 78, 86]); S.set(qx, qy + 1, [30, 54, 74]); if (d > 3) S.set(qx, qy + 2, d % 2 ? [30, 54, 74] : [44, 78, 86]); }
+      }
+      strip(0, B.L, -1); strip(B.R, B.w, 1);
+      return S.canvas();
+    });
+  }
+  /* small churchgoers crossing the plaza */
+  function walker(n, f) {
+    return cached("walk" + n + f, function () {
+      var S = new Px(9, 16), c = ["#c2456b", "#4a78c8", "#d8923a", "#5a9a5a", "#8a5ac0", "#d8c8a8"][n % 6];
+      S.fill(R(f ? 2 : 3, 11, 2, 4), "#33244a"); S.fill(R(f ? 5 : 4, 11, 2, 4), "#33244a");
+      S.fill(R(2, 6, 5, 6, 1), ramp(c), linx(1, 8, .9, .3));
+      S.fill(E(4.5, 3.6, 2.2, 2.4), ramp("#c98a5a"), .7); S.fill(R(2.4, 1, 4.2, 2, 1), n % 3 === 1 ? "#efe6d8" : "#2f1c2c");
+      return S.outline().canvas();
+    });
+  }
+  /* striped awning with a wooden beam, tiled to width */
+  function awningCanvas(w, h) {
+    return cached("awn" + w + h, function () {
+      var S = new Px(w, h + 6), a = ramp("#d63a45"), b = ramp("#fff0d2");
+      for (var x = 0; x < w; x++) {
+        var i = Math.floor(x / 11), q = x % 11, len = h + (q > 1 && q < 9 ? 4 : q === 1 || q === 9 ? 3 : 1);
+        for (var y = 0; y < len; y++) {
+          var t = clamp(.95 - Math.abs(y - h * .35) / h * .9, .1, .99), rp = i % 2 ? b : a, v = t * 3 + .8, k = Math.floor(v);
+          if (v - k > (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16) k++;
+          S.set(x, y, y === len - 1 || q === 0 ? rp[0] : rp[clamp(k, 0, 4)]);
+        }
+        S.set(x, len, INK);
+      }
+      return S.canvas();
+    });
+  }
+  function ledgeCanvas(w, h) {
+    return cached("ledge" + w + "," + h, function () {
+      var S = new Px(w, h), rp = ramp("#a05a2c");
+      S.fill(R(0, 0, w, h), rp, function (x, y) { return y < 5 ? 1 : .62 - (y - 5) / h * .5; }, { tex: function (x, y) { return (vnoise(x * .06, y * .8, 12) - .5) * .55 + (hash(x, y, 4) - .5) * .12; } });
+      for (var x = 0; x < w; x++) { S.set(x, 0, INK); S.set(x, 5, rp[0]); S.set(x, 6, rp[1]); S.set(x, h - 1, INK); }
+      return S.canvas();
+    });
+  }
+  /* order card: bordered paper with a dithered fade and a tail */
+  function cardCanvas(w, h, tone) {
+    return cached("card" + w + "," + h + tone, function () {
+      var S = new Px(w, h + 6), ed = { norm: "#b5652e", ready: "#3f9e4a", hurry: "#d8842a", angry: "#d63a45", vip: "#d6a01e", fever: "#ff8a1e" }[tone], e = ramp(ed);
+      var body = R(0, 0, w, h, 3), cx = Math.floor(w / 2);
+      S.fill(G(cx - 5, h - 2, cx + 5, h - 2, cx, h + 5), e, .75, { ol: INK });
+      S.fill(body, e, lin(0, h, 1, .45), { ol: INK });
+      S.fill(R(3, 3, w - 6, h - 6, 1), [rgb("#e8b87a"), rgb("#f7dcae"), rgb("#fff3da"), rgb("#fffaf0")], lin(3, h, 1.05, tone === "vip" ? -.1 : .1), { ol: e[0], soft: .9 });
+      return S.canvas();
+    });
+  }
+  function ghostSprite() {
+    return cached("ghost", function () {
+      var S = new Px(BW, BH);
+      S.fill(U(E(30, 25, 13, 15), R(25, 36, 10, 10), G(24, 43, 36, 43, 46, 47, 56, 62, 56, 66, 4, 66, 4, 62, 14, 47)), [24, 16, 48]);
+      return S.canvas();
+    });
+  }
+
+  /* ================= MENU ================= */
+  var FOOD = {
+    bibingka: { name: "Bibingka", short: "Bibingka", price: 65, cookSecs: 7.0, zone: [62, 88], kesoBonus: 25, special: "keso" },
+    puto:     { name: "Puto Bumbong", short: "Puto", price: 55, cookSecs: 6.0, zone: [60, 88], kesoBonus: 15, special: "tsokolate" },
+    kutsinta: { name: "Kutsinta", short: "Kutsinta", price: 35, cookSecs: 3.5, zone: [66, 86], kesoBonus: 10, special: "tsokolate" },
+    pichi:    { name: "Pichi-Pichi", short: "Pichi", price: 45, cookSecs: 5.0, zone: [62, 88], kesoBonus: 10, special: "keso" },
+    sapin:    { name: "Sapin-Sapin", short: "Sapin", price: 90, cookSecs: 4.5, zone: [60, 88], kesoBonus: 20, special: "keso" },
+    suman:    { name: "Suman", short: "Suman", price: 95, cookSecs: 10.0, zone: [56, 92], kesoBonus: 20, special: "tsokolate" }
+  };
+  var COOK_ORDER = ["bibingka", "puto", "kutsinta", "pichi", "sapin", "suman"];
+  var PEOPLE = [
+    P("Aling Nena", "#dc9a5e", "bun", "#3a2230", "#e0457b", "earrings,floral,lipstick,lash,flower", 1),
+    P("Mang Domeng", "#b8703e", "bald", "#c3c8d2", "#3f8fd6", "mustache,greybrow,polo,wrinkles,checks", 1),
+    P("Ate Fatima", "#eab080", "hijab", "#8d62d9", "#5c3aa8", "lash", 0),
+    P("Ate Grace", "#f2b98a", "long", "#3b2026", "#f5b921", "earrings,lash", 0),
+    P("Manong Berting", "#a2623a", "salakot", "#4a3a30", "#3f9e4a", "towel,mustache,wrinkles", 0),
+    P("Pinsan Leo", "#cd8650", "curly", "#2e1c2a", "#5877e0", "hoodie,headphones", 0),
+    P("Inaanak Mia", "#fbd0a6", "pigtails", "#4a2830", "#f06fa4", "bow,lash", -1),
+    P("Totoy", "#bf7845", "capback", "#d93a3f", "#f58a2c", "stripes", -1),
+    P("Tita Baby", "#f0b684", "curly", "#8a4426", "#cf2f45", "earrings,necklace,lipstick,lash", 1),
+    P("Lola Pining", "#dda070", "graybun", "#d9dce6", "#7d5cc9", "glasses,shawl,wrinkles,greybrow", 0),
+    P("Sir Tanod", "#a2623a", "cap", "#23456e", "#2f6fb0", "badge,mustache", 1),
+    P("Ma'am Reyes", "#eab080", "bob", "#2f1c26", "#1ba39c", "glasses,earrings,lash,polo", 0),
+    P("Santa (incog)", "#fbcfa8", "santa", "#ffffff", "#d62f3c", "beardwhite,sunglasses,greybrow", 2),
+    P("Choir Kid Bea", "#dc9a5e", "pony", "#3a2024", "#f4f1ea", "choir,bow,lash", -1),
+    P("Nurse Joy", "#fbd0a6", "pony", "#7a4526", "#cfe6f7", "nurse,lash", 0),
+    P("Kuya Corpo", "#cd8650", "short", "#2a1c2c", "#cfdff0", "tie,lanyard,glasses", 0),
+    P("Deboto Jun", "#b8703e", "crop", "#2a1a22", "#efe2c4", "scapular,barong", 0),
+    P("Kuya Rider", "#c47c48", "crop", "#241a20", "#e8622a", "beard,hoodie", 1)
+  ];
+  var VIPS = [
+    P("Ninang Vicky", "#fbd0a6", "bun", "#2f1a22", "#b51f5c", "earrings,necklace,lipstick,lash,starpin", 0),
+    P("Ninong Bert", "#dc9a5e", "short", "#4a3428", "#3a3f52", "tie,mustache", 1),
+    P("Mayor", "#cd8650", "short", "#6d7484", "#f1ead6", "barong,sash,glasses", 2),
+    P("Madam Rosa", "#f0b684", "long", "#5a2c1c", "#7a2348", "earrings,necklace,lipstick,lash", 0)
+  ];
+  var CHOIR = [
+    P("Choir Kid Paolo", "#b8703e", "short", "#2a1a22", "#f4f1ea", "choir", -1),
+    P("Choir Kid Ria", "#f2b98a", "bob", "#3b2026", "#f4f1ea", "choir,lash", -1),
+    PEOPLE[13]
+  ];
+
+  /* ================= NINE NIGHTS =================
+     Every field after tip is a rule change that step(), spawnCustomer() or serveCustomer() reads. */
+  var NIGHTS = [
+    { name: "Unang Gabi", icon: "moon", tip: "Mabait pa ang mga suki: mas mahaba ang pasensya nila.", patience: 1.25 },
+    { name: "Tag-ulan", icon: "rain", tip: "Umuulan! Doble bilis lumamig ang uling, kaya paypay lang nang paypay.", sky: "rain", cool: 2.2 },
+    { name: "Choir Night", icon: "note", tip: "Dadaan ang choir. Tatlong pareho ang order nila, at may +₱60 kapag kumpleto.", choir: true },
+    { name: "Amihan", icon: "wind", tip: "Bugso ng hangin! Biglang umiinit ang uling, kaya huwag sobrahan ang paypay.", gust: true, cool: .75 },
+    { name: "Brownout", icon: "candle", tip: "Mawawalan ng ilaw! Sa kulay ng kakanin ka titingin. +₱15 sa bawat sakto sa dilim.", sky: "dark", brownout: true },
+    { name: "Tsokolate Night", icon: "tsokolate", tip: "Halos lahat may extra keso o tsokolate. Sakto lang ang buo ang bonus.", special: .62 },
+    { name: "Noche Buena Prep", icon: "leaf", tip: "Sapin-sapin at suman agad ang hanap. Mabagal lutuin, malaki ang kita.", heavy: true },
+    { name: "Bisita ni Mayor", icon: "crown", tip: "Darating si Mayor na may anim na order. +₱300 kapag nakumpleto mo.", mayor: true },
+    { name: "Misa de Gallo", icon: "church", tip: "Huling gabi! Mas maaga ang rush at mas mahaba ang Combo Fever.", sky: "fest", rushAt: 45, fever: 12 }
+  ];
+  function night() { return NIGHTS[state.night - 1]; }
+
+  var SPECIALS = {
+    keso:      { icon: "keso", label: "extra keso", bonus: 30 },
+    tsokolate: { icon: "tsokolate", label: "may tsokolate", bonus: 25 }
+  };
+  var HAPPY_LINES = [
+    "Salamat! Ang sarap!", "Sakto, mainit-init pa!", "Ito ang tunay na Pasko!",
+    "Babalik ako bukas!", "Worth it ang paggising ng 4am!", "Chef's kiss!",
+    "Amoy Pasko talaga!", "Suki forever na ako!"
+  ];
+  var HILAW_LINES = [
+    "Hilaw pa ito ah…", "Malambot pa sa gitna!", "Reklamo: hilaw!",
+    "Parang hindi naluto…", "Ate, hilaw po ito."
+  ];
+  var WALK_LINES = [
+    "Ang tagal! Uwi na lang ako.", "Magkakape na lang ako sa bahay.",
+    "Next Simbang Gabi na lang…", "Gutom na gutom na ako eh!",
+    "Ay, pila pala ito? Pass."
+  ];
+  var RANKS = [
+    { min: 6000, icon: "crown", title: "Simbang Gabi Legend", line: "Buong barangay, busog. Ikaw na ang alamat ng 4AM." },
+    { min: 4200, icon: "fire", title: "Bibingka Boss", line: "Pila hanggang kanto, at kinaya mo lahat!" },
+    { min: 2800, icon: "star", title: "Suki Magnet", line: "May regulars ka na. Bukas ulit, same spot!" },
+    { min: 1700, icon: "moon", title: "Kalan Apprentice", line: "Konting paypay pa, boss level na yan." },
+    { min: 800,  icon: "pan", title: "Bibingka Beginner", line: "May sunog, may hilaw, pero may kita!" },
+    { min: 0,    icon: "sad", title: "Tindera na Inaantok", line: "Nagising ka ng 4AM para matulog sa stall." }
+  ];
+  function rankFor(k) { return RANKS.filter(function (r) { return k >= r.min; })[0]; }
+
+  /* ================= SAVED DATA ================= */
+  var GAME_SECS = 90, RUSH_AT = 65, FEVER_AT = 10, FEVER_SECS = 8;
+  var state = null;
+  var BEST_KEY = "bibingka-stall-tycoon-best", META_KEY = "bibingka-stall-tycoon-meta-v1", NAME_KEY = "bibingka-stall-name", NIGHT_KEY = "bibingka-stall-nights-v1";
+  function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  var sessionBest = 0, bestRankTitle = "";
+  var savedBest = load(BEST_KEY);
+  if (savedBest && typeof savedBest.kita === "number") {
+    sessionBest = savedBest.kita;
+    /* older saves kept an emoji in front of the rank */
+    bestRankTitle = String(savedBest.rank || "").replace(/[^A-Za-z ]/g, "").trim();
+  }
+  function saveBest(kita, rankTitle) { save(BEST_KEY, { kita: kita, rank: rankTitle }); }
+  var meta = { wallet: 0, levels: {}, runs: 0 }, savedMeta = load(META_KEY);
+  if (savedMeta && typeof savedMeta.wallet === "number") {
+    meta.wallet = Math.max(0, Math.floor(savedMeta.wallet));
+    meta.levels = savedMeta.levels || {};
+    meta.runs = savedMeta.runs || 0;
+  }
+  function saveMeta() { save(META_KEY, meta); }
+  /* nights: open = highest unlocked, best = kita per night */
+  var nights = load(NIGHT_KEY) || {};
+  nights = { open: clamp(Math.floor(+nights.open) || 1, 1, 9), best: nights.best && typeof nights.best === "object" ? nights.best : {} };
+  var chosenNight = nights.open;
+  function nightsDone() { var n = 0; for (var i = 1; i <= 9; i++) if (nights.best[i] >= 0) n++; return n; }
+
+  var UPGRADES = [
+    { id:"tray", icon:"basket", name:"Malaking Tray", prices:[250,600,1200],
+      effects:["Tray space: 9","Tray space: 12","Tray space: 16","Tray space: 22"] },
+    { id:"bilis", icon:"fire", name:"Turbo Uling", prices:[300,700,1400],
+      effects:["Cook speed normal","Cook speed +12%","Cook speed +24%","Cook speed +36%"] },
+    { id:"pasensya", icon:"bench", name:"Comfy Bangko", prices:[300,700,1500],
+      effects:["Patience normal","Suki patience +20%","Suki patience +40%","Suki patience +60%"] },
+    { id:"sakto", icon:"star", name:"Sakto Zone+", prices:[350,800,1600],
+      effects:["SAKTO zone normal","SAKTO zone mas malapad","SAKTO zone malapad pa","SAKTO zone pinakamalapad"] },
+    { id:"kesong", icon:"keso", name:"Kesong Puti", prices:[400,1000,2200],
+      effects:["Walang keso bonus","Keso bonus bawat kakanin","Keso bonus ×2","Keso bonus ×3"] },
+    { id:"tip", icon:"jar", name:"Galanteng Tip Jar", prices:[400,900,1800],
+      effects:["Tips normal","Tips ×1.5","Tips ×2","Tips ×2.5"] },
+    { id:"tsokolate", icon:"tsokolate", name:"Tsokolate Machine", prices:[450,1000,2000],
+      effects:["Special bonus normal","Special bonus +₱20, mas madalas","Special bonus +₱40","Special bonus +₱60"] },
+    { id:"parol", icon:"lantern", name:"Parol Lights", prices:[500,1100,2200],
+      effects:["VIP suki bihira","VIP mas madalas + mas maaga","VIP madalas talaga","VIP halos lagi"] },
+    { id:"kalan", icon:"pan", name:"Extra Kalan", prices:[600,1800],
+      effects:["3 kalan","4 kalan","5 kalan"] },
+    { id:"helper", icon:"helper", name:"Tindera Helper", prices:[1200,2500,4500],
+      effects:["Walang helper","Auto-serve bawat 4s","Auto-serve bawat 2.5s","Auto-serve 1.5s + auto-pull SAKTO"] }
+  ];
+  var MAXLV = {}; UPGRADES.forEach(function (u) { MAXLV[u.id] = u.prices.length; });
+  function lvl(id) { return Math.min(meta.levels[id] || 0, MAXLV[id] || 0); }
+  function trayCap() { return [9,12,16,22][lvl("tray")]; }
+  function effectiveZone(type) {
+    var z = FOOD[type].zone, l = lvl("sakto");
+    return [Math.max(40, z[0] - 4*l), Math.min(98, z[1] + 3*l)];
+  }
+  function upgradeTag() {
+    var n = UPGRADES.reduce(function (a, u) { return a + lvl(u.id); }, 0);
+    return n ? "may upgrades (" + n + ")" : "walang upgrades";
+  }
+  function anyAffordable() {
+    return UPGRADES.some(function (u) { var l = lvl(u.id); return l < u.prices.length && meta.wallet >= u.prices[l]; });
+  }
+  var rafId = null, lastTs = 0, gameSeq = 0;
+  var soundOn = true, audioCtx = null;
+
+  function freshState() {
+    return {
+      gameId: ++gameSeq, night: chosenNight,
+      phase: "ready",           // ready | playing | paused | ended
+      timeLeft: GAME_SECS, elapsed: 0,
+      cash: 0, kita: 0, combo: 0, bestCombo: 0,
+      served: 0, perfect: 0, sunog: 0, walkouts: 0, fevers: 0, feverT: 0,
+      heat: 55,
+      pots: Array(3 + lvl("kalan")).fill(null), // {type, progress, stage, q1, t}
+      slots: [null, null, null],                // customers keep their place in line
+      tray: [],                                 // {type, quality, dark}
+      spawnIn: 0, nextId: 1, helperT: 0,
+      gustIn: 9, gustT: 0, choirIn: 12, mayorDone: false, dark: false,
+      rushDone: false, lastCallDone: false, lastTickSec: -1,
+      paypayCd: 0,
+      tut: 0  // 0 cook -> 1 wait for sakto -> 2 tap pot -> 3 tap suki -> 4 paypay -> 5 done
+    };
+  }
+  function custs() { return state.slots.filter(Boolean); }
+  state = freshState();
+
+  /* ================= DOM ================= */
+  function $(id) { return document.getElementById(id); }
+  var el = {
+    app: $("app"), cash: $("cash"), combo: $("combo"), clock: $("clock"), pips: $("pips"),
+    timefill: $("timefill"), ticker: $("ticker"), customers: $("customers"), scene: $("scene"), sceneCv: $("sceneCv"), fx: $("fx"),
+    pots: $("pots"), tray: $("tray"), heatmask: $("heatmask"), heatneedle: $("heatneedle"),
+    paypay: $("paypayBtn"), controls: $("controls"), shopBtn: $("shopBtn"), shopOverlay: $("shopOverlay"),
+    startOverlay: $("startOverlay"), pauseOverlay: $("pauseOverlay"), endOverlay: $("endOverlay")
+  };
+  var calm = false;
+  try {
+    var mq = window.matchMedia("(prefers-reduced-motion: reduce)"); calm = mq.matches;
+    if (mq.addEventListener) mq.addEventListener("change", function () { calm = mq.matches; });
+  } catch (e) { /* old browser */ }
+
+  /* static pixel art in the interface */
+  $("soundBtn").innerHTML = ico("sound"); $("pauseBtn").innerHTML = ico("pause"); $("shopClose").innerHTML = ico("close"); $("shopIcon").innerHTML = ico("shop", 1.2);
+  el.paypay.innerHTML = ico("fan") + "<span>Paypay!</span>";
+  $("reactLine").innerHTML = ico("heart") + " Nag-enjoy ka? React sa mismong game post sa group!<br><b>#appbuildersphgamejam2026</b>";
+  $("howto").innerHTML = [["pan", "Magluto"], ["star", "Kunin sa sakto"], ["hand", "Tap suki"], ["fan", "Paypay"]].map(function (h) {
+    return "<li>" + ico(h[0]) + h[1] + "</li>"; }).join("");
+  var pipEls = []; for (var pi = 0; pi < 10; pi++) pipEls.push(el.pips.appendChild(document.createElement("i")));
+
+  var cookBtns = {};
+  COOK_ORDER.forEach(function (type) {
+    var b = document.createElement("button"), f = FOOD[type];
+    b.className = "cookbtn"; b.setAttribute("data-cook", type); b.setAttribute("aria-label", "Cook " + f.name + ", ₱" + f.price);
+    b.innerHTML = '<canvas aria-hidden="true"></canvas><span class="tag" aria-hidden="true">!</span><span class="lab"><span>' + f.short + "</span><em><i>₱</i>" + f.price + "</em></span>";
+    b.addEventListener("click", function () { startCooking(type, b); });
+    cookBtns[type] = el.controls.appendChild(b);
+  });
+  /* customers and stoves keep the same buttons all round, so a tap is never lost to a redraw */
+  var slotEls = [0, 1, 2].map(function (i) {
+    var b = document.createElement("button"); b.className = "cust"; b.disabled = true; b.innerHTML = '<span class="name"></span>';
+    b.addEventListener("click", function () { var c = state.slots[i]; if (c) serveCustomer(c); });
+    return el.customers.appendChild(b);
+  });
+  var potEls = [];
+  function buildPots() {
+    if (potEls.length === state.pots.length) return;
+    el.pots.innerHTML = "";
+    potEls = state.pots.map(function (_, i) {
+      var b = document.createElement("button"); b.className = "pot free";
+      b.innerHTML = '<canvas width="48" height="50" aria-hidden="true"></canvas><span class="zonebar"><span class="needle"></span></span><span class="status"></span>';
+      b.addEventListener("click", function () { tapPot(i); });
+      el.pots.appendChild(b);
+      return { b: b, cv: b.querySelector("canvas"), g: b.querySelector("canvas").getContext("2d"), bar: b.querySelector(".zonebar"), needle: b.querySelector(".needle"), status: b.querySelector(".status"), key: "" };
+    });
+    layout();
+  }
+
+  /* ================= LAYOUT: whole art pixels on every screen ================= */
+  var px = 2, SW = 0, SH = 0, LEDGE = 24, sg = null, fg = null, laid = "";
+  function layout() {
+    var w = el.app.clientWidth, vh = el.app.clientHeight, dpr = window.devicePixelRatio || 1, side = innerWidth > innerHeight * 1.15;
+    function snap(v) { return Math.max(1, Math.round(v * dpr)) / dpr; }
+    var root = document.documentElement.style, half = side ? w / 2 : w;
+    px = snap(side ? clamp(Math.min(half / 180, vh / 215), 1.5, 4) : clamp(Math.min(w / 190, vh / 375), 1.3, 4));
+    var big = side ? vh > 560 && half >= 420 : w >= 600;
+    var d1 = Math.ceil((w < 350 ? 1 : Math.max(1.25, half / 300)) * dpr - .01) / dpr; if (dpr === 1) d1 = big ? 2 : 1.5;
+    if (big) d1 = Math.max(d1, snap(1.75));
+    root.setProperty("--px", px + "px"); root.setProperty("--d1", d1 + "px");
+    root.setProperty("--d2", Math.max(d1, snap(w < 350 ? 1.67 : big ? 2.5 : 2)) + "px"); root.setProperty("--d3", snap(big ? 4 : w < 350 || side ? 2.5 : 3) + "px");
+    root.setProperty("--tp", snap(vh < 640 ? 1.34 : 1.5) + "px");
+    var cook = side ? clamp((vh - (big ? 340 : 262)) / 2, 40, 130) : big ? clamp((vh - 620) / 2, 76, 150) : clamp(Math.floor((vh - 420) / 2 * .46), 46, 104);
+    root.setProperty("--cookh", cook + "px");
+    /* stoves */
+    var n = potEls.length || 3, pc = (half - 12 - (n - 1) * 6) / n - 10, pp = Math.floor(Math.min(px, side ? Math.max(1.5, (vh - cook * 2 - (big ? 235 : 215)) / 50) : vh < 620 ? 1.5 : vh < 700 ? 1.75 : px, pc / 42) * dpr) / dpr || 1;
+    potEls.forEach(function (p) { p.cv.style.width = 48 * pp + "px"; p.cv.style.height = 50 * pp + "px"; p.cv.style.margin = "0 " + Math.min(0, (pc - 48 * pp) / 2) + "px"; });
+    /* cook tiles */
+    COOK_ORDER.forEach(function (t) {
+      var b = cookBtns[t], c = b.firstChild, tw = Math.max(20, Math.ceil(b.clientWidth / px)), th = Math.max(16, Math.ceil(b.clientHeight / px));
+      if (c._k === tw + "x" + th) { c.style.width = tw * px + "px"; c.style.height = th * px + "px"; return; }
+      c._k = tw + "x" + th; c.width = tw; c.height = th; c.style.width = tw * px + "px"; c.style.height = th * px + "px";
+      c.getContext("2d").drawImage(tileSprite(t, tw, th), 0, 0);
+    });
+    /* plaza */
+    SW = Math.ceil(el.scene.clientWidth / px); SH = Math.max(40, Math.ceil(el.scene.clientHeight / px));
+    if (el.sceneCv.width !== SW || el.sceneCv.height !== SH || !sg) { el.sceneCv.width = SW; el.sceneCv.height = SH; sg = el.sceneCv.getContext("2d"); }
+    el.sceneCv.style.width = SW * px + "px"; el.sceneCv.style.height = SH * px + "px";
+    var fw = Math.ceil(w / px), fh = Math.ceil(vh / px);
+    if (el.fx.width !== fw || el.fx.height !== fh || !fg) { el.fx.width = fw; el.fx.height = fh; fg = el.fx.getContext("2d"); }
+    el.fx.style.width = fw * px + "px"; el.fx.style.height = fh * px + "px";
+    layoutBackdrop(vh);
+    drawScene(0);
+  }
+  /* side bars: art pixels line up with the scene, so ground and sky join at the edge of the game */
+  var bg = null, bgBox = null, bgT = 0;
+  function layoutBackdrop(vh) {
+    var cv = $("bgCv"), a = el.app.getBoundingClientRect(), left = el.app.offsetLeft, right = innerWidth - left - el.app.clientWidth;
+    var on = Math.max(left, right) >= 4;
+    cv.hidden = !on; el.app.classList.toggle("framed", on); bgBox = null;
+    if (!on) return;
+    var L = Math.ceil(left / px), aw = Math.ceil(el.app.clientWidth / px), w = L + aw + Math.ceil(right / px) + 1, h = Math.ceil(vh / px) + 1;
+    if (cv.width !== w || cv.height !== h || !bg) { cv.width = w; cv.height = h; bg = cv.getContext("2d"); }
+    cv.style.width = w * px + "px"; cv.style.height = h * px + "px"; cv.style.left = left - L * px + "px";
+    var fl = SH - LEDGE, up = clamp(Math.round((fl - 92) * .5), 0, 34), bottom = Math.round((el.scene.offsetTop + el.scene.clientHeight) / px);
+    bgBox = { w: w, h: h, L: L, R: L + aw, top: bottom - SH, fl: fl, g: bottom - LEDGE - 13 - up }; bgT = 0;
+  }
+  window.addEventListener("resize", function () { layout(); });
+  (function () {
+    var S = new Px(64, 48);
+    S.fill(R(0, 0, 64, 48), ramp("#7a4426"), .45, { tex: function (x, y) { var pl = y % 16; return (pl === 0 ? -.5 : pl === 1 ? .22 : 0) + (vnoise((x % 64) * .09, y * .9, (y / 16 | 0) + 3) - .5) * .5; } });
+    var W = new Px(8, 8);
+    for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) { var over = (x >> 2) + (y >> 2) & 1, e = over ? y % 4 : x % 4; W.set(x, y, rgb(e === 0 ? "#8a5428" : e === 3 ? "#b07a3c" : "#d8a45a")); }
+    var r = document.documentElement.style;
+    r.setProperty("--woodbg", "url(" + S.canvas().toDataURL() + ")"); r.setProperty("--weavebg", "url(" + W.canvas().toDataURL() + ")");
+    document.querySelector(".work").style.backgroundSize = "calc(var(--px) * 64) calc(var(--px) * 48)";
+    el.tray.style.backgroundSize = "calc(var(--px) * 8)";
+  })();
+
+  $("castRow").innerHTML = "";
+  [4, 0, 9].forEach(function (i) {
+    var c = document.createElement("canvas"); c.width = BW; c.height = BH; var g = c.getContext("2d"), s = person(PEOPLE[i], i === 0 ? "happy" : "idle");
+    g.drawImage(s.back, 0, 0); g.drawImage(s.body, 0, 0); g.drawImage(s.head, 0, 0); $("castRow").appendChild(c);
+  });
+
+  /* ---------------- sound (generated, no assets) ---------------- */
+  function beep(freq, dur, type, vol, delay) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay || 0);
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(vol || 0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + dur);
+    } catch (e) { /* no audio, no problem */ }
+  }
+  function noise(dur, vol, freq) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var len = Math.floor(audioCtx.sampleRate * dur);
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      var src = audioCtx.createBufferSource(); src.buffer = buf;
+      var f = audioCtx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = freq || 5200; f.Q.value = .7;
+      var g = audioCtx.createGain(); g.gain.value = vol || .06;
+      src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+      src.start();
+    } catch (e) { /* no audio, no problem */ }
+  }
+  function slide(f1, f2, dur, type, vol, delay) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay || 0);
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(f1, t);
+      o.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t + dur);
+      g.gain.setValueAtTime(vol || 0.1, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + dur);
+    } catch (e) { /* no audio, no problem */ }
+  }
+  var sfx = {
+    cook:  function () { beep(320, .12, "triangle", .1); beep(480, .1, "triangle", .08, .06); noise(.55, .05, 5600); },
+    pop:   function () { slide(420, 980, .13, "sine", .14); },
+    ding:  function () { slide(900, 1568, .14, "sine", .1); beep(2093, .2, "sine", .05, .05); },
+    buy:   function () { slide(600, 1200, .16, "triangle", .13); beep(1568, .2, "square", .06, .1); beep(2093, .26, "square", .06, .18); },
+    warn:  function () { beep(880, .09, "square", .05); beep(880, .09, "square", .05, .13); },
+    coin:  function (combo) { var p = 1 + Math.min(combo || 0, 12) * .045;
+             beep(990 * p, .09, "square", .06); beep(1320 * p, .14, "square", .06, .07); },
+    perfect: function () { beep(784, .1, "sine", .12); beep(988, .1, "sine", .12, .08); beep(1319, .18, "sine", .12, .16); },
+    bad:   function () { beep(196, .22, "sawtooth", .07); },
+    fan:   function () { noise(.28, .07, 900); beep(240, .08, "triangle", .05); beep(300, .08, "triangle", .05, .05); },
+    bell:  function () { beep(1568, .5, "sine", .1); beep(1568, .7, "sine", .08, .45); },
+    fever: function () { [784, 988, 1175, 1568, 1976].forEach(function (f, i) { beep(f, .16, "square", .06, i * .07); }); noise(.5, .05, 3000); },
+    gust:  function () { noise(1.1, .09, 700); }, off: function () { slide(500, 60, .5, "sawtooth", .07); },
+    choir: function () { [523, 659, 784].forEach(function (f, i) { beep(f, .6, "sine", .07, i * .12); }); },
+    rush:  function () { beep(1319, .35, "sine", .11); beep(1319, .35, "sine", .11, .32); beep(1760, .6, "sine", .11, .64); },
+    fanfare: function () { [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) {
+             beep(f, .22, "triangle", .12, i * .13); }); }
+  };
+
+  /* ================= STALL NAME ================= */
+  var nameInput = $("stallName");
+  try { nameInput.value = localStorage.getItem(NAME_KEY) || ""; } catch (e) { /* ignore */ }
+  nameInput.addEventListener("input", function () {
+    try { localStorage.setItem(NAME_KEY, nameInput.value); } catch (e) { /* ignore */ }
+  });
+  function stallName() { return nameInput.value.trim() || "Bibingka Stall"; }
+
+  /* ---------------- music: original loop, synthesized ---------------- */
+  var MELODY = [523,0,659,784,0,659, 880,0,784,659,0,0, 587,0,659,784,0,587, 659,587,523,523,0,0,
+                523,0,659,784,0,880, 1047,0,880,784,0,0, 880,784,659,587,0,659, 587,0,494,523,0,0];
+  var BASS = [131,196, 175,196, 147,196, 131,131, 131,196, 175,131, 175,147, 196,131];
+  var musicStep = 0, musicNext = 0, musicTimer = null;
+  function musicTick() {
+    if (!audioCtx || !soundOn || !state || state.phase !== "playing") { musicNext = 0; return; }
+    var t = audioCtx.currentTime;
+    if (musicNext < t) musicNext = t + 0.05;
+    while (musicNext < t + 0.2) {
+      var i = musicStep % MELODY.length, d = musicNext - t;
+      if (MELODY[i]) beep(MELODY[i], .22, "triangle", .045, d);
+      if (i % 3 === 0) beep(BASS[(i / 3) % BASS.length], .3, "sine", .07, d);
+      musicStep++;
+      if (feverOn() && MELODY[i] && i % 2 === 0) beep(MELODY[i] * 2, .08, "square", .02, d);
+      musicNext += feverOn() ? 0.13 : rushActive() ? 0.15 : 0.18;
+    }
+  }
+  function musicStart() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) { return; }
+    musicStep = 0; musicNext = 0;
+    if (!musicTimer) musicTimer = setInterval(musicTick, 60);
+  }
+
+  /* ================= SCORE PICTURE ================= */
+  var shareBlob = null, shareUrl = "";
+  function makeScoreCard(rank) {
+    /* painted at 216 x 216, then blown up five times */
+    var c = document.createElement("canvas"); c.width = c.height = 1080;
+    var a = document.createElement("canvas"); a.width = a.height = 216;
+    var g = a.getContext("2d"), N = night();
+    g.drawImage(skyCanvas(216, 100, 3, N.sky), 0, 0); g.drawImage(plazaCanvas(216, 100, N.sky, 4), 0, 0);
+    [PEOPLE[4], PEOPLE[0], PEOPLE[9]].forEach(function (p, i) { var s = person(p, i === 1 ? "happy" : "idle"), x = 14 + i * 64; g.drawImage(s.back, x, 36); g.drawImage(s.body, x, 36); g.drawImage(s.head, x, 36); });
+    g.drawImage(awningCanvas(216, 8), 0, 0); g.drawImage(ledgeCanvas(216, 24), 0, 96);
+    COOK_ORDER.forEach(function (t, i) { g.drawImage(foodSprite(t, "sakto"), 10 + i * 33, 88); });
+    g.fillStyle = css(INK); g.fillRect(0, 118, 216, 98); g.fillStyle = "#d8924a"; g.fillRect(4, 121, 208, 92); g.fillStyle = "#fff3da"; g.fillRect(6, 123, 204, 88);
+    g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(a, 0, 0, 1080, 1080);
+    g.textAlign = "center"; g.textBaseline = "alphabetic";
+    function line(text, y, size, color, max) { g.fillStyle = color; g.font = "700 " + size + 'px "Kakanin Pixel", monospace'; g.fillText(text, 540, y, max || 960); }
+    /* game name on the sky, with a dark edge so it reads on any night */
+    g.lineJoin = "miter"; g.strokeStyle = css(INK); g.lineWidth = 20; g.font = '700 80px "Kakanin Pixel", monospace';
+    g.strokeText("SAKTO! Bibingka Rush", 540, 146, 1000); line("SAKTO! Bibingka Rush", 146, 80, "#ffcf4a", 1000);
+    line(stallName(), 685, 60, "#a3263e");
+    line("Gabi " + state.night + " ng 9 · " + N.name, 738, 40, "#8a4b22");
+    line("₱" + state.kita.toLocaleString("en-US"), 868, 140, "#2c8a3e");
+    line(rank.title, 926, 50, "#c2255c");
+    line("Served " + state.served + " · Best combo ×" + state.bestCombo + " · " + upgradeTag(), 972, 30, "#4a2414");
+    line("Kaya mo bang talunin? React sa game post!", 1010, 30, "#4a2414"); line("#appbuildersphgamejam2026", 1042, 30, "#a3263e");
+    shareBlob = null;
+    c.toBlob(function (b) { shareBlob = b; }, "image/png");
+    shareUrl = c.toDataURL("image/png");
+  }
+  function showScoreImage() { $("shareImg").src = shareUrl; $("shareOverlay").hidden = false; }
+  function shareScore() {
+    var file = null;
+    try { if (shareBlob) file = new File([shareBlob], "bibingka-score.png", { type: "image/png" }); } catch (e) { /* old browser */ }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch(function (e) { if (e.name !== "AbortError") showScoreImage(); });
+    } else showScoreImage();
+  }
+
+  /* ================= HELPERS ================= */
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function fmtClock(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function money(n) { return "₱" + n.toLocaleString("en-US"); }
+  /* only ever called with the game's own text, {name} becomes an icon */
+  function say(msg) {
+    el.ticker.innerHTML = rich(msg);
+    el.ticker.classList.remove("pop"); void el.ticker.offsetWidth; el.ticker.classList.add("pop");
+  }
+  function at(node, fy) {
+    var a = node.getBoundingClientRect(), b = el.app.getBoundingClientRect();
+    return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height * (fy === undefined ? .5 : fy) };
+  }
+  function floaty(node, text, cls, fy) {
+    var p = at(node, fy === undefined ? .3 : fy), d = document.createElement("div");
+    d.className = "floaty" + (cls ? " " + cls : ""); d.textContent = text;
+    d.style.left = clamp(p.x, 50, el.app.clientWidth - 50) + "px"; d.style.top = p.y + "px";
+    el.app.appendChild(d); setTimeout(function () { d.remove(); }, 1100);
+  }
+  function banner(title, small, cls) {
+    var b = $("rushBanner"); b.className = "rush-banner " + (cls || ""); b.innerHTML = title + "<small>" + small + "</small>";
+    void b.offsetWidth; b.classList.add("show");
+  }
+  function shakeApp() { if (calm) return; el.app.classList.remove("shake"); void el.app.offsetWidth; el.app.classList.add("shake"); }
+
+  /* ---- pixel particles and food in flight, drawn on one overlay canvas ---- */
+  var bits = [], flights = [], fxDirty = false;
+  function burst(node, names, count, fy) {
+    if (calm) return;
+    var p = at(node, fy);
+    for (var i = 0; i < count; i++) {
+      var a = Math.random() * Math.PI * 2, v = 30 + Math.random() * 46;
+      bits.push({ img: icon(names[i % names.length]), x: p.x / px, y: p.y / px, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 42, t: .55 + Math.random() * .35 });
+    }
+  }
+  function fly(img, a, b, secs) { if (!calm) flights.push({ img: img, a: a, b: b, t: 0, d: secs || .3 }); }
+  function drawFx(dt) {
+    if (!bits.length && !flights.length) { if (fxDirty) { fg.clearRect(0, 0, el.fx.width, el.fx.height); fxDirty = false; } return; }
+    fxDirty = true; fg.clearRect(0, 0, el.fx.width, el.fx.height);
+    bits = bits.filter(function (b) {
+      b.t -= dt; b.vy += 190 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.t < .15 && (b.t * 40 | 0) % 2) return b.t > 0;
+      fg.drawImage(b.img, Math.round(b.x - b.img.width / 2), Math.round(b.y - b.img.height / 2)); return b.t > 0;
+    });
+    flights = flights.filter(function (f) {
+      f.t += dt / f.d; var k = Math.min(1, f.t), x = (f.a.x + (f.b.x - f.a.x) * k) / px, y = (f.a.y + (f.b.y - f.a.y) * k) / px - Math.sin(k * Math.PI) * 26;
+      fg.drawImage(f.img, Math.round(x - f.img.width / 2), Math.round(y - f.img.height / 2)); return f.t < 1;
+    });
+  }
+
+  function rushAt() { return night().rushAt || RUSH_AT; }
+  function rushActive() { return state.rushDone && state.phase !== "ended"; }
+  function feverOn() { return state.feverT > 0; }
+  function qualityOf(progress, type) {
+    var zone = effectiveZone(type);
+    if (progress < zone[0]) return "hilaw";
+    if (progress <= zone[1]) return "sakto";
+    if (progress <= 100) return "toasty";
+    return "sunog";
+  }
+  /* how cooked it looks, lined up with the real zones so the food itself tells the truth */
+  function looksLike(pot) {
+    var z = effectiveZone(pot.type), p = pot.progress;
+    if (p < z[0]) return Math.floor(p / z[0] * 6) / 6 * .98;
+    if (p <= z[1]) return 1 + Math.floor((p - z[0]) / (z[1] - z[0]) * 2.99) / 3 + .01;
+    if (p <= 100) return 2 + Math.floor((p - z[1]) / (100 - z[1]) * 2.99) / 3 + .01;
+    return 3;
+  }
+  function worstQuality(a, b) { var rank = { hilaw: 0, toasty: 1, sakto: 2 }; return rank[a] <= rank[b] ? a : b; }
+
+  /* ================= ACTIONS ================= */
+  function startCooking(type) {
+    if (state.phase !== "playing") return;
+    var idx = state.pots.indexOf(null);
+    if (idx === -1) { say("{fire} Puno ang mga kalan! Hintayin munang maluto."); sfx.bad(); return; }
+    if (state.tray.length + state.pots.filter(Boolean).length >= trayCap()) {
+      say("{basket} Umaapaw na ang tray (" + trayCap() + ")! Mag-serve ka muna."); sfx.bad(); return;
+    }
+    state.pots[idx] = { type: type, progress: 0, stage: 1, q1: null, t: 0 };
+    fly(foodSprite(type, "hilaw", 1), at(cookBtns[type]), at(potEls[idx].b, .3), .22);
+    if (type === "sapin") say("Sapin-sapin, layer 1: tap sa SAKTO zone para sa layer 2!");
+    if (state.tut === 0) { state.tut = 1; say("{clock} Hintayin ang green SAKTO zone, saka i-tap ang kalan!"); }
+    sfx.cook(); renderPots();
+  }
+
+  function tapPot(idx) {
+    if (state.phase !== "playing") return;
+    var pot = state.pots[idx], node = potEls[idx].b;
+    if (!pot) { say("Bakante ang kalan na yan. Pumili ng lulutuin sa baba!"); return; }
+    if (pot.t < .18) return; /* a double tap on the food button should not pull it raw */
+    var q = qualityOf(pot.progress, pot.type);
+    if (pot.type === "sapin" && pot.stage === 1 && q !== "sunog") {
+      pot.q1 = q; pot.stage = 2; pot.progress = 0; pot.t = 0;
+      if (q === "sakto") { say("{star} Layer 1 SAKTO! Hintayin ulit ang green zone."); floaty(node, "LAYER 2!"); sfx.ding(); }
+      else if (q === "hilaw") { say("Layer 1 hilaw… Bawiin mo sa layer 2!"); floaty(node, "hilaw layer…", "bad"); sfx.bad(); }
+      else { say("Layer 1 toasty. Ingat sa sunog ang layer 2!"); floaty(node, "toasty layer", "tip"); sfx.pop(); }
+      burst(node, ["star", "spark"], 5, .3); renderPots(); return;
+    }
+    if (pot.type === "sapin" && pot.q1) q = worstQuality(pot.q1, q);
+    if (state.tut <= 2 && q !== "sunog") state.tut = 3;
+    state.pots[idx] = null;
+    if (q === "sunog") {
+      state.sunog++; breakCombo();
+      say("{trash} Sunog! Tinapon na. Combo reset!");
+      floaty(node, "SUNOG!", "bad"); burst(node, ["smoke", "fire", "smoke"], 6, .3); shakeApp(); sfx.bad();
+    } else {
+      var prog = pot.progress, z = effectiveZone(pot.type);
+      state.tray.push({ type: pot.type, quality: q, dark: state.dark && q === "sakto", isNew: true });
+      fly(foodSprite(pot.type, q), at(node, .3), at(el.tray), .28);
+      if (q === "sakto") {
+        say(state.dark ? "{candle} Nakapa mo sa dilim! +₱15 pag na-serve." : "{star} Sakto! Golden brown! Nasa tray na.");
+        floaty(node, "SAKTO!"); burst(node, ["star", "spark", "star"], 7, .3); sfx.ding();
+      } else if (q === "hilaw") {
+        if (prog >= z[0] - 10) { say("Sayang! Konti na lang, sakto na! Nasa tray na yan."); floaty(node, "muntik na!", "bad"); }
+        else { say("Hilaw pa yan ah… pero nasa tray na."); floaty(node, "hilaw…", "bad"); }
+        sfx.bad();
+      } else {
+        say(prog <= z[1] + 5 ? "Muntik nang sakto, toasty lang! Pwede na yan." : "Medyo toasty, pero pwede na!");
+        floaty(node, "toasty!", "tip"); sfx.pop();
+      }
+    }
+    if (state.tut === 3) say("{hand} Nasa tray na! I-tap ang suki para mag-serve!");
+    renderPots(); renderTray(); renderHud(); renderCustomers();
+  }
+
+  function breakCombo() { state.combo = 0; }
+  function startFever() {
+    state.feverT = night().fever || FEVER_SECS; state.fevers++;
+    banner("COMBO FEVER!", "DOBLE KITA, " + state.feverT + " SEGUNDO!", "gold");
+    say("{fire} COMBO FEVER! Doble lahat ng kita, bilisan mo!");
+    sfx.fever(); burst(el.scene, ["star", "coin", "fire", "spark"], 16);
+  }
+  function earn(n) { state.cash += n; state.kita += n; }
+
+  function serveCustomer(cust, byHelper) {
+    if (state.phase !== "playing" || cust.mode === "happy" || cust.mode === "leave") return;
+    var node = slotEls[cust.slot], need = cust.items.filter(function (i) { return !i.done; }), item = null, best = -1;
+    var order = { sakto: 0, toasty: 1, hilaw: 2 };
+    /* one matching item per tap, best quality first */
+    for (var n = 0; n < need.length && best < 0; n++) {
+      state.tray.forEach(function (t, i) { if (t.type === need[n].type && (best < 0 || order[t.quality] < order[state.tray[best].quality])) best = i; });
+      if (best >= 0) item = need[n];
+    }
+    if (!item) {
+      say(cust.person.name + ": “Wala pa yung " + FOOD[need[0].type].name + " ko!” Magluto ka muna!");
+      sfx.bad(); cust.nope = .35; return;
+    }
+    if (state.tut === 3) { state.tut = 4; state.tutT = 2.6; }
+    var chip = el.tray.children[best], food = state.tray[best], raw = food.quality === "hilaw", mult = feverOn() ? 2 : 1;
+    fly(foodSprite(food.type, food.quality), chip ? at(chip) : at(el.tray), at(node, .62), .26);
+    state.tray.splice(best, 1); item.done = true;
+
+    var base = FOOD[item.type].price + FOOD[item.type].kesoBonus * lvl("kesong"), pay = base, note = "";
+    var special = item.special ? SPECIALS[item.special] : null, fever = false;
+    if (raw) {
+      pay = Math.round(base * .5); breakCombo();
+      note = cust.person.name + ": “" + pick(HILAW_LINES) + "”" + (special ? " Walang " + special.label + " bonus." : "");
+      sfx.bad();
+    } else {
+      state.combo++; state.bestCombo = Math.max(state.bestCombo, state.combo);
+      if (food.quality === "sakto") { pay += 15; state.perfect++; note = "{star} Sakto bonus +₱15!"; }
+      if (special) {
+        var sTotal = special.bonus + 20 * lvl("tsokolate"), sBonus = food.quality === "sakto" ? sTotal : Math.round(sTotal / 2);
+        pay += sBonus; note = "{" + special.icon + "} " + special.label + " bonus +₱" + sBonus + "!";
+      }
+      if (food.dark) { pay += 15; note = "{candle} Sakto sa dilim +₱15!"; }
+      if (rushActive()) { pay += 10; note = (note ? note + " " : "") + "Rush +₱10!"; }
+      pay += Math.min(state.combo, 10) * 2;
+      fever = state.combo % FEVER_AT === 0;
+      if (state.combo % FEVER_AT === 5 && !feverOn()) note = "{fire} Combo ×" + state.combo + "! Lima pa, Combo Fever na!";
+    }
+    pay *= mult; earn(pay);
+    floaty(node, "+₱" + pay, raw ? "bad" : mult > 1 ? "fever" : "", .68);
+    if (!raw) burst(node, mult > 1 ? ["coin", "star", "coin"] : ["coin", "spark"], cust.vip || mult > 1 ? 9 : 5, .8);
+    if (note) say(note);
+
+    if (cust.items.every(function (i) { return i.done; })) {
+      /* order complete: patience tip, doubled for VIPs */
+      var frac = cust.patience / cust.maxPatience;
+      var tip = Math.round((frac > .6 ? 20 : frac > .35 ? 10 : 0) * (cust.vip ? 2 : 1) * (1 + .5 * lvl("tip")));
+      if (raw) tip = 0;
+      if (cust.bonus) tip += cust.bonus;
+      tip *= mult;
+      if (tip > 0) {
+        earn(tip); floaty(node, (cust.bonus ? "BONUS" : "TIP") + " +₱" + tip, "tip", .24);
+        burst(node, ["heart", "star", "coin"], cust.bonus ? 14 : 7, .8);
+        say(cust.person.name + ": “" + pick(HAPPY_LINES) + "” (" + (cust.bonus ? "bonus" : "tip") + " ₱" + tip + ")");
+        sfx.perfect();
+      } else if (!raw) { say(cust.person.name + ": “" + pick(HAPPY_LINES) + "”"); sfx.coin(state.combo); }
+      state.served++; cust.mode = "happy"; cust.mt = 0; cust.food = food;
+    } else {
+      sfx.coin(state.combo);
+      if (!byHelper) say("Isa pa! Hinihintay ni " + cust.person.name + " ang kulang…");
+    }
+    if (fever) startFever();
+    renderCustomers(); renderTray(); renderHud(); renderUpgrades();
+  }
+
+  function makeItem(ramp) {
+    /* the mix widens as the morning goes: sapin-sapin joins about 15 s in, suman about 32 s */
+    var heavy = night().heavy;
+    var weights = heavy ? { bibingka: 16, puto: 14, kutsinta: 10, pichi: 8, sapin: 24, suman: 24 } : {
+      bibingka: 30, puto: 24, kutsinta: 18, pichi: 14, sapin: state.elapsed > 15 ? 9 : 0, suman: state.elapsed > 32 ? 7 : 0 };
+    var total = 0, type = "bibingka";
+    COOK_ORDER.forEach(function (t) { total += weights[t]; });
+    var roll = Math.random() * total;
+    for (var i = 0; i < COOK_ORDER.length; i++) { roll -= weights[COOK_ORDER[i]]; if (roll <= 0) { type = COOK_ORDER[i]; break; } }
+    var item = { type: type, done: false, special: null };
+    /* specials appear once the player has the basics down */
+    var chance = night().special ? night().special : .16 + ramp * .18;
+    if (state.elapsed > (night().special ? 3 : 10) && Math.random() < chance + .05 * lvl("tsokolate")) item.special = FOOD[type].special;
+    return item;
+  }
+  function unused(list) {
+    var used = custs().map(function (c) { return c.person.name; }), pool = list.filter(function (p) { return used.indexOf(p.name) === -1; });
+    return pick(pool.length ? pool : list);
+  }
+  function freeSlot() { var f = [1, 0, 2].filter(function (i) { return !state.slots[i]; }); return f.length ? pick(f) : -1; }
+  function addCustomer(slot, person, items, patience, vip, extra) {
+    items.forEach(function (it) { patience += it.type === "sapin" || it.type === "suman" ? 5 : it.type === "bibingka" || it.type === "puto" ? 1.5 : 0; });
+    patience *= (1 + .2 * lvl("pasensya")) * (night().patience || 1);
+    var c = { id: state.nextId++, slot: slot, person: person, items: items, vip: !!vip, patience: patience, maxPatience: patience,
+      mode: "enter", mt: 0, t: 0, seed: Math.random() * 9, from: slot === 0 ? -1 : slot === 2 ? 1 : Math.random() < .5 ? -1 : 1, nope: 0 };
+    for (var k in extra) c[k] = extra[k];
+    state.slots[slot] = c; return c;
+  }
+  function spawnCustomer() {
+    var slot = freeSlot(), ramp = state.elapsed / GAME_SECS, items = [], i, t; if (slot < 0) return;
+    var N = night();
+    if (N.mayor && !state.mayorDone && state.elapsed > 26) {
+      state.mayorDone = true;
+      ["bibingka", "puto", "kutsinta"].forEach(function (ty) { for (i = 0; i < 2; i++) items.push({ type: ty, done: false, special: null }); });
+      addCustomer(slot, VIPS[2], items, 46, true, { bonus: 300 });
+      banner("SI MAYOR!", "ANIM NA ORDER, +₱300 PAG KUMPLETO", "blue"); say("{crown} Nandito na si Mayor! Anim na order, +₱300 kapag kumpleto."); sfx.rush(); return;
+    }
+    if (N.choir && state.choirIn <= 0) {
+      state.choirIn = 17; t = pick(["bibingka", "puto", "kutsinta", "pichi"]);
+      for (i = 0; i < 3; i++) items.push({ type: t, done: false, special: null });
+      addCustomer(slot, unused(CHOIR), items, 27, false, { bonus: 60 });
+      say("{note} Choir order: tatlong " + FOOD[t].name + "! +₱60 kapag kumpleto."); sfx.choir(); return;
+    }
+    var isVip = state.elapsed > [18, 12, 6, 0][lvl("parol")] && !custs().some(function (c) { return c.vip; }) && Math.random() < .13 + .08 * lvl("parol");
+    if (isVip) {
+      var n = Math.random() < .5 ? 2 : 3;
+      for (i = 0; i < n; i++) items.push(makeItem(ramp));
+      if (!items.some(function (it) { return it.special; }) && Math.random() < .7) items[0].special = FOOD[items[0].type].special;
+      var who = unused(N.mayor ? VIPS.filter(function (v) { return v.name !== "Mayor"; }) : VIPS);
+      addCustomer(slot, who, items, 30 + Math.random() * 5, true);
+      say("{star} VIP suki! Si " + who.name + ", malaki mag-tip yan!"); sfx.ding();
+    } else {
+      items.push(makeItem(ramp));
+      if (Math.random() < .18 + ramp * .42) items.push(makeItem(ramp));
+      if (ramp > .55 && Math.random() < .16) items.push(makeItem(ramp));
+      addCustomer(slot, unused(PEOPLE), items, 24 - ramp * 7 + Math.random() * 4, false);
+    }
+  }
+
+  var shopReturn = "start", resetArmed = false;
+  function renderShop(justBought) {
+    $("shopWallet").textContent = "Ipon " + money(meta.wallet);
+    $("shopGrid").innerHTML = UPGRADES.map(function (u) {
+      var l = lvl(u.id), maxed = l >= u.prices.length;
+      var price = maxed ? null : u.prices[l];
+      var afford = !maxed && meta.wallet >= price;
+      var pips = u.prices.map(function (_, i) {
+        return '<i class="' + (i < l ? "on" : "") + '"></i>';
+      }).join("");
+      var effect = maxed
+        ? "<b>" + u.effects[l] + "</b>, max na!"
+        : (l > 0 ? u.effects[l] + " → <b>" + u.effects[l + 1] + "</b>" : "<b>" + u.effects[1] + "</b>");
+      return '<div class="up-card' + (afford ? " afford" : "") + (maxed ? " maxed" : "") +
+        (justBought === u.id ? " bought" : "") + '">' +
+        '<div class="up-top"><span class="up-icon">' + ico(u.icon) + '</span><span>' +
+        '<span class="up-name">' + u.name + '</span><span class="up-pips">' + pips + "</span></span></div>" +
+        '<div class="up-effect">' + effect + "</div>" +
+        (maxed
+          ? '<button class="up-buy max" disabled>MAX</button>'
+          : '<button class="up-buy" data-buy="' + u.id + '"' + (afford ? "" : " disabled") +
+            ">Bili " + money(price) + "</button>") +
+        "</div>";
+    }).join("");
+    Array.prototype.forEach.call($("shopGrid").querySelectorAll("[data-buy]"), function (btn) {
+      btn.addEventListener("click", function () { buyShopUpgrade(btn.getAttribute("data-buy")); });
+    });
+    renderUpgrades();
+  }
+  function buyShopUpgrade(id) {
+    var u = UPGRADES.filter(function (x) { return x.id === id; })[0];
+    if (!u) return;
+    var l = lvl(id);
+    if (l >= u.prices.length || meta.wallet < u.prices[l]) { sfx.bad(); return; }
+    meta.wallet -= u.prices[l];
+    meta.levels[id] = l + 1;
+    saveMeta();
+    sfx.buy();
+    if (id === "kalan") {
+      while (state.pots.length < 3 + lvl("kalan")) state.pots.push(null);
+      say("May " + state.pots.length + " kalan ka na! Tycoon era!");
+    } else {
+      say("{" + u.icon + "} " + u.name + " Lv" + (l + 1) + ": " + u.effects[l + 1] + "!");
+    }
+    renderShop(id);
+    renderAll();
+  }
+  function openShop(from) {
+    shopReturn = from;
+    resetArmed = false;
+    $("shopReset").textContent = "Reset ipon + upgrades";
+    if (from === "playing" && state.phase === "playing") state.phase = "paused";
+    renderShop();
+    el.shopOverlay.hidden = false;
+    sfx.pop();
+  }
+  function closeShop() {
+    el.shopOverlay.hidden = true;
+    if (shopReturn === "playing" && state.phase === "paused") resumeGame();
+  }
+
+  /* ================= INTERFACE ================= */
+  var last = {};
+  function put(key, v, fn) { if (last[key] !== v) { last[key] = v; fn(v); } }
+  function renderHud() {
+    if (last.cash !== undefined && state.cash > last.cash) { el.cash.classList.remove("pop"); void el.cash.offsetWidth; el.cash.classList.add("pop"); }
+    put("cash", state.cash, function (v) { el.cash.textContent = money(v); });
+    put("combo", state.combo, function (v) { el.combo.textContent = "×" + v; });
+    var on = feverOn() ? Math.ceil(state.feverT / (night().fever || FEVER_SECS) * 10) : state.combo % FEVER_AT;
+    put("pips", on, function (v) { pipEls.forEach(function (p, i) { p.className = i < v ? "on" : ""; }); });
+    put("fever", feverOn(), function (v) { $("comboStat").classList.toggle("fever", v); el.app.classList.toggle("fever", v); });
+    put("clock", fmtClock(state.timeLeft), function (v) { el.clock.textContent = v; });
+    put("time", Math.round(Math.max(0, state.timeLeft / GAME_SECS * 100) * 2) / 2, function (v) { el.timefill.style.width = v + "%"; });
+    put("low", state.timeLeft <= 10, function (v) { el.timefill.classList.toggle("low", v); });
+    put("dark", state.dark, function (v) { el.app.classList.toggle("dark", v); });
+    put("nightLabel", state.night, function (v) { $("nightLabel").innerHTML = "Gabi " + v + "<i> · " + night().name + "</i>"; });
+    put("heat", Math.round(state.heat), function (h) { el.heatmask.style.width = (100 - h) + "%"; el.heatneedle.style.left = clamp(h, 1, 99) + "%"; });
+  }
+  function trayHas(type) { return state.tray.some(function (t) { return t.type === type; }); }
+  function canServe(c) { return c.mode !== "happy" && c.mode !== "leave" && c.items.some(function (i) { return !i.done && trayHas(i.type); }); }
+  function renderNeeded() {
+    COOK_ORDER.forEach(function (type) {
+      var need = 0;
+      custs().forEach(function (c) { if (c.mode !== "leave") c.items.forEach(function (i) { if (!i.done && i.type === type) need++; }); });
+      var have = state.tray.concat(state.pots.filter(Boolean)).filter(function (t) { return t.type === type; }).length;
+      put("need" + type, state.phase === "playing" && need > have, function (v) { cookBtns[type].classList.toggle("needed", v); });
+    });
+  }
+  function renderCustomers() {
+    slotEls.forEach(function (b, i) {
+      var c = state.slots[i], busy = !!c && c.mode !== "happy" && c.mode !== "leave";
+      put("cust" + i, c ? c.id : 0, function () { b.firstChild.textContent = c ? c.person.name : ""; });
+      if (b.disabled === busy) b.disabled = !busy;
+      put("custl" + i, busy ? "Serve " + c.person.name + ": " + c.items.filter(function (x) { return !x.done; }).map(function (x) { return FOOD[x.type].name; }).join(", ") : "Bakante", function (v) { b.setAttribute("aria-label", v); });
+    });
+    renderNeeded();
+  }
+  function renderPots() {
+    buildPots();
+    state.pots.forEach(function (pot, i) {
+      var P = potEls[i], q = pot ? qualityOf(pot.progress, pot.type) : "free";
+      var text = !pot ? "bakante" : q === "hilaw" ? (pot.type === "sapin" ? "layer " + pot.stage + "/2" : "hilaw pa") : q === "sakto" ? (pot.type === "sapin" && pot.stage === 1 ? "LAYER 2!" : "SAKTO!") : q === "toasty" ? "toasty na!" : "SUNOG!";
+      if (state.pots.length > 4) text = text.replace(/ (pa|na!)$/, "").replace("layer ", "L"); /* five stoves are narrow */
+      var key = q + (pot ? pot.type + pot.stage : "");
+      if (P.key === key) return;
+      P.key = key; P.b.className = "pot " + q; P.status.textContent = text;
+      P.b.setAttribute("aria-label", pot ? "Kunin ang " + FOOD[pot.type].name + " sa kalan " + (i + 1) + ", " + text : "Bakanteng kalan " + (i + 1));
+      if (pot) { var z = effectiveZone(pot.type); P.bar.style.background = "linear-gradient(90deg,#7fb2e5 0 " + z[0] + "%,#4fc45a " + z[0] + "% " + z[1] + "%,#ffa52e " + z[1] + "%)"; }
+    });
+    var full = state.pots.indexOf(null) === -1;
+    COOK_ORDER.forEach(function (type) { var d = full || state.phase !== "playing"; if (cookBtns[type].disabled !== d) cookBtns[type].disabled = d; });
+    renderNeeded();
+  }
+  function renderTray() {
+    $("trayLabel").textContent = state.tray.length + "/" + trayCap();
+    if (!state.tray.length) { el.tray.innerHTML = '<span class="none">Wala pang luto!</span>'; return; }
+    el.tray.innerHTML = state.tray.map(function (t, i) {
+      var isNew = t.isNew; t.isNew = false;
+      return '<button class="chip ' + t.quality + (isNew ? " new" : "") + '" data-tray="' + i + '" aria-label="' + FOOD[t.type].name + " (" + t.quality + '), tap para itapon"><img alt="" src="' + foodURL(t.type, t.quality) + '"></button>';
+    }).join("");
+  }
+  el.tray.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-tray]"); if (!b || state.phase !== "playing") return;
+    var gone = state.tray.splice(+b.getAttribute("data-tray"), 1)[0];
+    say("{trash} Tinapon ang " + FOOD[gone.type].name + " (" + gone.quality + ")."); burst(b, ["smoke"], 3); sfx.pop();
+    renderTray(); renderCustomers();
+  });
+  function foodURL(type, q) { return cached("furl" + type + q, function () { return foodSprite(type, q).toDataURL(); }); }
+
+  function renderUpgrades() {
+    put("wallet", meta.wallet, function (v) { $("shopBtnWallet").textContent = v >= 10000 ? "₱" + (v / 1000).toFixed(v < 1e5 ? 1 : 0) + "k" : money(v); });
+    var dot = el.shopBtn.querySelector(".dot");
+    if (anyAffordable() && !dot) { dot = document.createElement("span"); dot.className = "dot"; el.shopBtn.appendChild(dot); } else if (!anyAffordable() && dot) dot.remove();
+    $("helperBadge").hidden = !lvl("helper"); $("helperBadge").textContent = "Helper Lv" + lvl("helper");
+    $("shopBtnStart").textContent = "Upgrade Shop · Ipon " + money(meta.wallet) + (anyAffordable() ? " · may kaya ka na!" : "");
+  }
+  function renderNights() {
+    function row(node, live) {
+      node.innerHTML = "";
+      NIGHTS.forEach(function (N, i) {
+        var n = i + 1, b = document.createElement(live ? "button" : "button"), done = nights.best[n] >= 0;
+        b.type = "button"; b.className = (done ? "done" : "") + (live && n === chosenNight ? " sel" : "");
+        b.disabled = n > nights.open || !live && !done;
+        if (!live) b.tabIndex = -1;
+        b.innerHTML = b.disabled ? (live ? ico("lock") : "") : live ? String(n) : done ? ico("star") : "";
+        b.setAttribute("aria-label", "Gabi " + n + ", " + N.name + (n > nights.open ? ", naka-lock" : done ? ", best ₱" + nights.best[n] : ""));
+        if (live) b.addEventListener("click", function () { chosenNight = n; renderNights(); sfx.pop(); });
+        node.appendChild(b);
+      });
+    }
+    row($("nights"), true); row($("endNights"), false);
+    var N = NIGHTS[chosenNight - 1], b = nights.best[chosenNight];
+    $("nightTip").innerHTML = ico(N.icon) + " <b>Gabi " + chosenNight + ": " + N.name + ".</b> " + N.tip + (b >= 0 ? " Best mo: " + money(b) + "." : "");
+    if (state.phase === "ready") { state.night = chosenNight; renderHud(); }
+  }
+  function renderBest() {
+    var s = $("startBest"); s.hidden = !(sessionBest > 0);
+    s.innerHTML = ico("trophy") + " Best mo: " + money(sessionBest) + (bestRankTitle ? " · " + bestRankTitle : "") + (nightsDone() === 9 ? "<br>" + ico("star") + " Kumpleto mo ang siyam na gabi!" : "");
+  }
+  function renderAll() { renderHud(); renderCustomers(); renderPots(); renderTray(); renderUpgrades(); }
+
+  /* ================= THE PLAZA, DRAWN EVERY FRAME ================= */
+  var clockT = 0, walkers = [], drops = [], sparks = [];
+  for (var wi = 0; wi < 5; wi++) walkers.push({ x: Math.random(), v: (Math.random() < .5 ? -1 : 1) * (.018 + Math.random() * .02), n: wi, y: Math.random() });
+  function moodOf(c) {
+    var frac = c.patience / c.maxPatience, blink = (clockT + c.seed) % 3.4 < .14;
+    if (c.mode === "happy") return "happy";
+    if (c.mode === "leave") return "sad";
+    if (frac <= .28) return (clockT * 3 + c.seed | 0) % 2 ? "angry" : "angry2";
+    if (frac <= .5) return blink ? "annoyedBlink" : "annoyed";
+    if (c.t < 1.7 && c.mode === "wait") return (clockT * 7 | 0) % 2 ? "talk" : "idle";
+    return blink ? "blink" : "idle";
+  }
+  function groupItems(items) {
+    var out = [];
+    items.forEach(function (i) {
+      var g = out.filter(function (o) { return o.type === i.type && o.special === i.special; })[0];
+      if (!g) out.push(g = { type: i.type, special: i.special, left: 0 });
+      if (!i.done) g.left++;
+    });
+    return out;
+  }
+  function drawCard(g, c, cx, top, cw) {
+    var it = groupItems(c.items), frac = c.patience / c.maxPatience, ready = canServe(c), n = it.length;
+    var mini = n > 2 || n === 2 && cw < 60 || SH - LEDGE < 90, iw = mini ? 21 : 28, ih = mini ? 17 : 22, step = mini ? Math.min(18, Math.floor((cw - 8 - 20) / Math.max(1, n - 1))) : 25;
+    var w = Math.min(cw, Math.max(38, 10 + iw + (n - 1) * step)), h = ih + 7, x = Math.round(cx - w / 2), pop = c.mode === "wait" ? clamp(c.mt * 8, 0, 1) : 1;
+    var tone = ready ? "ready" : frac <= .28 ? "angry" : frac <= .5 ? "hurry" : c.vip ? "vip" : "norm";
+    var y = top + Math.round((1 - pop) * 5) + (ready && !calm && (clockT * 4 | 0) % 2 ? -1 : 0);
+    if (c.mode !== "wait") return;
+    g.drawImage(cardCanvas(w, h, tone), x, y);
+    var sx = Math.round(cx - (iw + (n - 1) * step) / 2);
+    it.forEach(function (o, i) {
+      var ix = sx + i * step, iy = y + 3;
+      if (!o.left) g.globalAlpha = .35;
+      g.drawImage(mini ? miniFood(o.type) : foodSprite(o.type, "sakto"), ix, iy); g.globalAlpha = 1;
+      if (!o.left) g.drawImage(icon("check"), ix + (iw >> 1) - 4, iy + (ih >> 1) - 3);
+      else {
+        if (o.special) g.drawImage(icon(SPECIALS[o.special].icon), ix + iw - 11, iy - 4 + ((clockT * 3 + i | 0) % 2 && !calm ? 1 : 0));
+        if (o.left > 1) g.drawImage(countSprite(Math.min(4, o.left)), ix + iw - 11, iy + ih - 7);
+      }
+    });
+    if (c.vip) g.drawImage(icon("crown"), x - 2, y - 4);
+  }
+  function drawScene(dt) {
+    var g = sg, i; if (!g) return;
+    var fl = SH - LEDGE, up = clamp(Math.round((fl - 92) * .5), 0, 34), N = night(), sky = N.sky || "clear", colW = SW / 3;
+    var day = clamp((state.phase === "ready" ? .28 : state.elapsed / GAME_SECS), 0, 1) * 4.99, s0 = Math.floor(day), k = day - s0;
+    g.drawImage(skyCanvas(SW, fl, s0, sky), 0, 0);
+    if (k > .04) { g.globalAlpha = k; g.drawImage(skyCanvas(SW, fl, Math.min(5, s0 + 1), sky), 0, 0); g.globalAlpha = 1; }
+    /* stars fade as the sun comes up */
+    if (sky !== "rain") for (i = 0; i < SW * .28; i++) {
+      var tw = Math.sin(clockT * (1 + hash(i, 5, 1) * 2) + i) * .5 + .5; if (tw * (1 - day / 5) < .22) continue;
+      g.fillStyle = tw > .8 ? "#fffbe0" : "#a8a0e0"; g.fillRect(hash(i, 1, 1) * SW | 0, hash(i, 2, 1) * fl * .62 | 0, 1, 1);
+    }
+    if (sky !== "rain") { g.fillStyle = "#fff0b8"; disk(g, SW * .84 | 0, 26 + day * 3 | 0, 7); g.fillStyle = "#ffd98a"; g.fillRect((SW * .84 | 0) - 3, 25 + day * 3 | 0, 2, 2); g.fillRect((SW * .84 | 0) + 2, 29 + day * 3 | 0, 3, 2); }
+    if (sky === "fest") fireworks(g, dt, fl);
+    g.drawImage(plazaCanvas(SW, fl, sky, up), 0, 0);
+    /* churchgoers, many more once the mass lets out */
+    var want = rushActive() ? 13 : 5, gy = fl - 13 - up;
+    while (walkers.length < want) walkers.push({ x: .5, v: (Math.random() < .5 ? -1 : 1) * (.05 + Math.random() * .05), n: walkers.length, y: Math.random() });
+    if (walkers.length > want && !rushActive()) walkers.length = want;
+    walkers.sort(function (a, b) { return a.y - b.y; }).forEach(function (w) {
+      if (!calm) w.x += w.v * dt; if (w.x < -.06 || w.x > 1.06) { if (rushActive()) { w.x = .5; w.y = Math.random() * .4; } else w.v *= -1; }
+      if (w.v && rushActive()) w.y = Math.min(1, w.y + dt * .12);
+      g.drawImage(walker(w.n, (clockT * 5 + w.n | 0) % 2), Math.round(w.x * SW) - 4, Math.round(gy - 12 + w.y * (up * .6 + 5)));
+    });
+    /* parols hanging from the awning */
+    var bright = lvl("parol") > 0, cols = [["#ffc93c", "#e0457b"], ["#e8455a", "#ffd43b"], ["#3fae5a", "#ffe27a"], ["#4a8fe8", "#ffb0d0"]];
+    for (i = 0; i < 4; i++) {
+      var r = (i % 3 ? 9 : 11) + (bright ? 1 : 0), px0 = i === 0 ? colW * .1 : i === 3 ? SW - colW * .1 : i * colW, sw = calm ? 0 : Math.round(Math.sin(clockT * 1.3 + i * 1.7) * 1.4), ln = 14 + (i % 3 ? 5 : 0);
+      g.fillStyle = "#2a1422"; g.fillRect(px0 | 0, 8, 1, ln - 6);
+      var lit = !state.dark && ((clockT * (rushActive() || feverOn() ? 5 : 1.6) + i | 0) % 2 === 0 || bright);
+      g.drawImage(parolSprite(cols[i][0], cols[i][1], r, lit), Math.round(px0 - r - 2.5) + sw, ln - 2);
+    }
+    /* customers */
+    for (i = 0; i < 3; i++) if (state.slots[i]) drawCustomer(g, state.slots[i], Math.round(colW * (i + .5)), fl, colW);
+    if (sky === "rain") rain(g, dt, fl);
+    if (N.gust) wind(g, dt, fl);
+    if (state.dark) darkness(g, fl);
+    /* counter: hands, name plate row and patience */
+    g.drawImage(ledgeCanvas(SW, LEDGE), 0, fl);
+    for (i = 0; i < 3; i++) if (state.slots[i]) {
+      var c = state.slots[i], cx = Math.round(colW * (i + .5)), frac = clamp(c.patience / c.maxPatience, 0, 1), bw = Math.round(colW - 12);
+      if (c.mode === "wait") {
+        var drum = frac <= .28 ? (clockT * 9 | 0) % 2 : frac <= .5 ? (clockT * 4 | 0) % 2 : 0;
+        g.drawImage(handSprite(c.person, "rest"), cx - 24, fl - 2); if (c.t > 1.1) g.drawImage(handSprite(c.person, "rest"), cx + 14, fl - 2 - (calm ? 0 : drum));
+        g.fillStyle = css(INK); g.fillRect(cx - (bw >> 1) - 1, fl + LEDGE - 7, bw + 2, 5);
+        g.fillStyle = "#5c3a34"; g.fillRect(cx - (bw >> 1), fl + LEDGE - 6, bw, 3);
+        var col = frac > .5 ? ["#8af07a", "#3fae4a"] : frac > .28 ? ["#ffd97a", "#f08a1e"] : ["#ff9a8a", "#dc2f3f"], fw = Math.max(1, Math.round(bw * frac));
+        g.fillStyle = col[0]; g.fillRect(cx - (bw >> 1), fl + LEDGE - 6, fw, 1); g.fillStyle = col[1]; g.fillRect(cx - (bw >> 1), fl + LEDGE - 5, fw, 2);
+      }
+    }
+    for (i = 0; i < 3; i++) if (state.slots[i]) drawCard(g, state.slots[i], Math.round(colW * (i + .5)), fl < 90 ? 8 : clamp(fl - 98, 11, 60), Math.floor(colW - 2));
+    /* awning with fairy lights */
+    g.drawImage(awningCanvas(SW, 7), 0, 0);
+    var bulbs = ["#ffd43b", "#ff6b6b", "#69db7c", "#74c0fc", "#f783ac"];
+    for (i = 0; i < SW / 9; i++) {
+      var on = !state.dark && (i + (clockT * (feverOn() ? 9 : rushActive() ? 5 : 2) | 0)) % 3 !== 0, bx = i * 9 + 4, byy = 1 + Math.round(Math.abs(Math.sin(i * .7)) * 1.6);
+      g.fillStyle = on ? bulbs[i % 5] : "#5a3a4a"; g.fillRect(bx, byy, 2, 2); if (on) { g.fillStyle = "#fffbe8"; g.fillRect(bx, byy, 1, 1); }
+    }
+    if (feverOn()) fever(g, fl);
+    drawBackdrop(dt || .1);
+  }
+  function drawBackdrop(dt) {
+    if (!bgBox || (bgT -= dt) > 0) return; bgT = .1; /* ten times a second is plenty back here */
+    var B = bgBox, g = bg, i, x, sky = night().sky || "clear", bars = [[0, B.L], [B.R, B.w]];
+    var day = clamp((state.phase === "ready" ? .28 : state.elapsed / GAME_SECS), 0, 1) * 4.99, s0 = Math.floor(day), k = day - s0;
+    [[s0, 1], [Math.min(5, s0 + 1), k]].forEach(function (q) {
+      if (q[1] < .04) return; g.globalAlpha = q[1];
+      var c = skyCanvas(SW, B.fl, q[0], sky);
+      for (x = B.L % SW - SW; x < B.w; x += SW) { if (x >= B.L && x + SW <= B.R) continue; g.drawImage(c, x, B.top); if (B.top > 0) g.drawImage(c, 0, 0, SW, 1, x, 0, SW, B.top); }
+    });
+    g.globalAlpha = 1;
+    if (sky !== "rain") for (i = 0; i < B.w * .3; i++) {
+      var tw = Math.sin(clockT * (1 + hash(i, 5, 1) * 2) + i) * .5 + .5; if (tw * (1 - day / 5) < .22) continue;
+      g.fillStyle = tw > .8 ? "#fffbe0" : "#a8a0e0"; g.fillRect(hash(i, 7, 1) * B.w | 0, hash(i, 8, 1) * B.g * .7 | 0, 1, 1);
+    }
+    g.drawImage(barsCanvas(B, sky), 0, 0);
+    bars.forEach(function (b, side) {
+      var w = b[1] - b[0]; if (w < 14) return;
+      g.save(); g.beginPath(); g.rect(b[0], 0, w, B.h); g.clip();
+      var folk = Math.min(8, Math.round(w / (rushActive() ? 14 : 28)));
+      for (i = 0; i < folk; i++) {
+        var v = (hash(i, side, 21) < .5 ? -1 : 1) * (3 + hash(i, side, 22) * 5), t = hash(i, side, 23) * (w + 20) + (calm ? 0 : clockT * v);
+        x = ((t % (w + 20)) + w + 20) % (w + 20) - 10;
+        g.drawImage(walker(i + side * 3, calm ? 0 : (clockT * 5 + i | 0) % 2), Math.round(b[0] + x) - 4, Math.round(B.g - 10 + (i + .5) / folk * 26));
+      }
+      /* sagging string of lights with a parol now and then */
+      var cols = [["#ffc93c", "#e0457b"], ["#e8455a", "#ffd43b"], ["#3fae5a", "#ffe27a"], ["#4a8fe8", "#ffb0d0"]], bulbs = ["#ffd43b", "#ff6b6b", "#69db7c", "#74c0fc", "#f783ac"], span = 58;
+      for (i = 0; i < w; i++) {
+        var from = side ? i : w - 1 - i, u = i % span / span, y = 8 + Math.round(Math.sin(u * Math.PI) * 9), gx = b[0] + from;
+        g.fillStyle = "#2a1422"; g.fillRect(gx, y, 1, 1);
+        if (i % 9 === 4) { g.fillStyle = !state.dark && (i / 9 + (clockT * (feverOn() ? 9 : rushActive() ? 5 : 2) | 0) | 0) % 3 ? bulbs[(i / 9 | 0) % 5] : "#5a3a4a"; g.fillRect(gx, y + 1, 2, 2); }
+        if (i % span === span / 2) { var c = cols[(i / span | 0) % 4], r = 9; g.fillStyle = "#2a1422"; g.fillRect(gx, y, 1, 8); g.drawImage(parolSprite(c[0], c[1], r, !state.dark && ((clockT * 1.6 + i | 0) % 2 === 0)), Math.round(gx - r - 2.5) + (calm ? 0 : Math.round(Math.sin(clockT * 1.3 + i))), y + 6); }
+      }
+      if (sky === "rain") { g.fillStyle = "rgba(170,190,235,.55)"; for (i = 0; i < w * .5; i++) { var ry = (hash(i, side, 31) * B.h + (calm ? 0 : clockT * 170)) % B.h | 0; g.fillRect(b[0] + (hash(i, side, 32) * w | 0), ry, 1, 4); } }
+      /* a little dimmer than the game, so the eye stays on the stall */
+      g.fillStyle = state.dark ? "rgba(8,4,26,.66)" : "rgba(14,8,34,.26)"; g.fillRect(b[0], 0, w, B.h);
+      g.restore();
+    });
+  }
+  function disk(g, x, y, r) { for (var j = -r; j <= r; j++) { var w = Math.floor(Math.sqrt(r * r - j * j + .5 * r)); g.fillRect(x - w, y + j, w * 2 + 1, 1); } }
+  function drawCustomer(g, c, cx, fl, colW) {
+    /* on short screens people duck behind the counter so the order card never hides a face */
+    var x = cx - 30, y = Math.max(fl - 63, Math.min(24, fl - 41)), f = clockT + c.seed, hy = 0, by = 0, mood = moodOf(c);
+    if (c.mode === "enter") { var e = clamp(c.mt / .5, 0, 1); x += Math.round(c.from * (1 - e) * colW * 1.15); by = (c.mt * 9 | 0) % 2 ? -2 : 0; }
+    else if (c.mode === "leave") { x += Math.round(c.from * clamp((c.mt - .16) / .55, 0, 1) * colW * 1.25); by = (c.mt * 9 | 0) % 2 ? -2 : 0; hy = 1; }
+    else if (c.mode === "happy") by = -Math.round(Math.abs(Math.sin(c.mt * 11)) * 5);
+    else {
+      hy = Math.sin(f * 2.4) > .1 ? 1 : 0;
+      if (mood.indexOf("angry") === 0) x += (clockT * 12 | 0) % 2;
+      if (c.nope > 0) x += (c.nope * 24 | 0) % 2 ? 2 : -2;
+    }
+    if (calm) { hy = by = 0; }
+    var s = person(c.person, mood); y += by;
+    g.drawImage(s.back, x, y + hy); g.drawImage(s.body, x, y); g.drawImage(s.head, x, y + hy);
+    if (c.mode === "wait" && c.t < 1.1) g.drawImage(handSprite(c.person, "wave"), x + 45 + ((clockT * 7 | 0) % 2 && !calm ? 2 : 0), y + 31);
+    if (c.mode === "happy") {
+      g.drawImage(handSprite(c.person, "fist"), x - 1, y + 28 + (c.mt * 10 | 0) % 2); g.drawImage(handSprite(c.person, "fist"), x + 45, y + 28 + (c.mt * 10 + 1 | 0) % 2);
+      g.drawImage(foodSprite(c.food.type, c.food.quality), x + 16, y + 43);
+      for (var i = 0; i < 3; i++) { var ht = (c.mt * 1.5 + i * .33) % 1; g.drawImage(icon(i === 1 ? "star" : "heart"), x + [4, 26, 48][i], Math.round(y + 8 - ht * 22)); }
+    }
+    if (mood.indexOf("angry") === 0) { /* anger mark and steam */
+      g.fillStyle = "#e8353f"; var ax = x + 45, ay = y + 4 + (clockT * 5 | 0) % 2;
+      g.fillRect(ax, ay + 2, 3, 2); g.fillRect(ax + 2, ay, 2, 3); g.fillRect(ax + 5, ay, 2, 3); g.fillRect(ax + 6, ay + 2, 3, 2); g.fillRect(ax, ay + 5, 3, 2); g.fillRect(ax + 2, ay + 6, 2, 3); g.fillRect(ax + 5, ay + 6, 2, 3); g.fillRect(ax + 6, ay + 5, 3, 2);
+      if (!calm) { var st = (clockT * 1.8 + c.seed) % 1; g.globalAlpha = 1 - st; g.drawImage(icon("smoke"), x + 2 - Math.round(st * 6), y + 12 - Math.round(st * 9)); g.globalAlpha = 1; }
+    } else if (mood.indexOf("annoyed") === 0) { var sw = calm ? 0 : (clockT * 1.2 + c.seed) % 1 * 6 | 0; g.fillStyle = "#2b5fa8"; g.fillRect(x + 45, y + 17 + sw, 3, 4); g.fillStyle = "#9fd4ff"; g.fillRect(x + 46, y + 16 + sw, 1, 1); g.fillRect(x + 46, y + 18 + sw, 1, 2); }
+  }
+  function rain(g, dt, fl) {
+    if (!drops.length) for (var i = 0; i < 70; i++) drops.push({ x: Math.random(), y: Math.random(), v: .9 + Math.random() * .7 });
+    drops.forEach(function (d) {
+      if (!calm) { d.y += d.v * dt * 1.5; d.x -= dt * .12; } if (d.y > 1) { d.y = 0; d.x = Math.random() * 1.15; }
+      var x = d.x * SW | 0, y = d.y * fl | 0; g.fillStyle = d.v > 1.2 ? "#a8c8f0" : "#6a88c0"; g.fillRect(x, y, 1, 3); g.fillRect(x - 1, y + 3, 1, 2);
+    });
+  }
+  function wind(g, dt, fl) {
+    var hard = state.gustT > 0;
+    for (var i = 0; i < (hard ? 16 : 5); i++) {
+      var t = (clockT * (hard ? 1.6 : .35) + hash(i, 1, 6)) % 1, y = hash(i, 2, 6) * fl * .85 + Math.sin(clockT * 3 + i) * 4;
+      if (calm) t = hash(i, 1, 6);
+      if (hard) { g.fillStyle = i % 2 ? "#cfdcff" : "#8fa4e0"; g.fillRect(t * (SW + 40) - 30 | 0, y | 0, 12 + i % 4 * 5, 1); }
+      if (i < 6) { g.fillStyle = i % 2 ? "#7ac04a" : "#d8a43a"; var lx = t * (SW + 20) - 10 | 0; g.fillRect(lx, y | 0, 3, 2); g.fillRect(lx + 1, (y | 0) - 1, 2, 1); }
+    }
+  }
+  function fireworks(g, dt, fl) {
+    if (!calm && Math.random() < dt * (rushActive() ? 2.4 : .8)) { var x = Math.random() * SW, y = 16 + Math.random() * fl * .4, col = pick(["#ffd43b", "#ff7ab0", "#7ae0a0", "#8ab8ff"]); for (var i = 0; i < 26; i++) { var a = i / 26 * Math.PI * 2, v = i % 2 ? 26 : 16; sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 1, c: col }); } }
+    sparks = sparks.filter(function (s) { s.t -= dt * .9; s.x += s.vx * dt; s.y += s.vy * dt + dt * 6; s.vx *= .985; s.vy *= .985; g.fillStyle = s.t > .7 ? "#fffbe8" : s.c; if (s.t > .25 || (s.t * 30 | 0) % 2) g.fillRect(s.x | 0, s.y | 0, 1 + (s.t > .5), 1 + (s.t > .5)); return s.t > 0; });
+  }
+  /* lights out: a dithered pool of candle light around each customer's face */
+  function darkness(g, fl) {
+    var c = cached("dark" + SW + "," + fl, function () {
+      var S = new Px(SW, fl); for (var y = 0; y < fl; y++) for (var x = 0; x < SW; x++) {
+        var col = SW / 3, dx = (x % col) - col / 2, dy = y - fl + 30, d = Math.sqrt(dx * dx * 1.1 + dy * dy) / 46;
+        if (clamp(d, 0, .94) > (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16) S.set(x, y, [12, 8, 34]);
+      } return S.canvas(); });
+    g.globalAlpha = .8; g.drawImage(c, 0, 0); g.globalAlpha = 1;
+    for (var i = 1; i < 3; i++) g.drawImage(icon("candle"), Math.round(SW / 3 * i) - 5, fl - 9 - ((clockT * 6 + i | 0) % 2 && !calm ? 1 : 0));
+  }
+  function fever(g, fl) {
+    var i, cx = SW / 2;
+    for (i = 0; i < 26; i++) { var t = calm ? hash(i, 3, 8) : (clockT * (.5 + hash(i, 1, 8)) + hash(i, 2, 8)) % 1, x = hash(i, 4, 8) * SW, y = fl - t * fl; if (Math.abs(x - cx) < 0) continue; g.fillStyle = i % 3 ? "#ffd43b" : "#fff6c0"; g.fillRect(x | 0, y | 0, 1 + i % 2, 1 + i % 2); }
+    g.fillStyle = (clockT * 6 | 0) % 2 && !calm ? "#ffd43b" : "#ff8a1e"; g.fillRect(0, 0, 2, fl); g.fillRect(SW - 2, 0, 2, fl); g.fillRect(0, fl - 1, SW, 2);
+  }
+
+  /* ---- each stove: coals, pan, food stage, steam or smoke ---- */
+  function drawPots() {
+    var f = clockT * 8 | 0, glow = clamp(Math.round(state.heat / 25), 0, 4);
+    potEls.forEach(function (P, i) {
+      var pot = state.pots[i], g = P.g, u = pot ? looksLike(pot) : 0;
+      if (pot) P.needle.style.left = Math.min(100, pot.progress).toFixed(1) + "%";
+      var key = f + "," + glow + (pot ? pot.type : "");
+      if (P.f === key) return; P.f = key;
+      g.clearRect(0, 0, 48, 50);
+      var flick = calm ? 0 : (f + i * 3) % 7 === 0 ? -1 : 0;
+      g.drawImage(kalanSprite(clamp(glow + flick, 0, 4)), 0, 10);
+      if (!pot) { g.drawImage(coldKalan(), 0, 8); return; }
+      var drop = pot.t < .12 ? -4 : pot.t < .2 ? 1 : 0;
+      g.drawImage(potSprite(pot.type, u, pot.type === "sapin" ? pot.stage : 2, calm ? 0 : (f >> 1) % 2), 0, 8 + (calm ? 0 : drop));
+      var n, t;
+      if (u < 2) for (n = 0; n < (u >= 1 ? 3 : u > .3 ? 2 : 1); n++) { /* steam curls */
+        t = calm ? .4 + n * .2 : (clockT * .8 + n * .37 + i * .2) % 1; var sx = 15 + n * 9 + Math.round(Math.sin(t * 7 + n) * 1.8), sy = Math.round(12 - t * 11);
+        g.globalAlpha = t < .55 ? .85 : .5; g.fillStyle = "#fffaf0"; g.fillRect(sx - 1, sy, 4, 2); g.fillRect(sx, sy - 1, 2, 4); if (t < .5) g.fillRect(sx + 1, sy + 4, 2, 2); g.globalAlpha = 1;
+      } else { /* smoke, then flames */
+        for (n = 0; n < (u >= 3 ? 4 : 2); n++) { t = calm ? .5 : (clockT * .9 + n * .29) % 1; g.globalAlpha = 1 - t * .6; g.fillStyle = u >= 3 ? "#4a4050" : "#a8a0ac"; var r = 1 + Math.round(t * 3); disk(g, 13 + n * 8 + Math.round(Math.sin(t * 5 + n) * 2), Math.round(14 - t * 14), r); g.globalAlpha = 1; }
+        if (u >= 3) [10, 20, 31].forEach(function (x, m) { var h = 5 + (f + m * 2) % 3 * 2; g.fillStyle = "#e8431f"; g.fillRect(x, 18 - h, 5, h); g.fillRect(x + 1, 16 - h, 3, 3); g.fillStyle = "#ffb01e"; g.fillRect(x + 1, 20 - h, 3, h - 2); g.fillStyle = "#fff0a0"; g.fillRect(x + 2, 22 - h, 1, h - 4 > 0 ? h - 4 : 1); });
+      }
+      if (u >= 1 && u < 2) for (n = 0; n < 3; n++) if ((f + n * 2) % 6 < 3 || calm) { var gx = [6, 38, 24][n], gy = [12, 9, 4][n]; g.fillStyle = "#fffbe0"; g.fillRect(gx - 1, gy, 3, 1); g.fillRect(gx, gy - 1, 1, 3); }
+    });
+  }
+
+  /* ================= GAME LOOP ================= */
+  function step(dt) {
+    var N = night(), i;
+    state.elapsed += dt; state.timeLeft -= dt;
+    if (state.tutT > 0) { state.tutT -= dt; if (state.tutT <= 0 && state.tut === 4) { state.tut = 5; say("{fan} Paypay: mas mainit na uling, mas mabilis maluto!"); } }
+
+    /* charcoal cools down; paypay brings it back */
+    state.heat = Math.max(0, state.heat - dt * 2.4 * (N.cool || 1));
+    if (N.gust) {
+      state.gustIn -= dt;
+      if (state.gustIn <= 0) { state.gustIn = 13 + Math.random() * 3; state.gustT = 1.6; say("{wind} Bugso ng hangin! Nagliyab ang uling!"); sfx.gust(); }
+      if (state.gustT > 0) { state.gustT -= dt; state.heat = Math.min(100, state.heat + dt * 19); }
+    }
+    if (N.brownout) {
+      var bt = (state.elapsed + 6) % 20, dark = state.elapsed > 10 && bt < 7;
+      if (dark !== state.dark) { state.dark = dark; if (dark) { banner("BROWNOUT!", "TINGNAN ANG KULAY NG KAKANIN", "blue"); say("{candle} Walang ilaw! Kulay ng kakanin ang bantayan mo."); sfx.off(); } else { say("{bolt} May ilaw na ulit!"); sfx.pop(); } }
+    }
+    if (state.paypayCd > 0) {
+      state.paypayCd = Math.max(0, state.paypayCd - dt); el.paypay.disabled = state.paypayCd > 0;
+      put("fan", state.paypayCd > 0 ? state.paypayCd.toFixed(1) + "s" : "Paypay!", function (v) { el.paypay.lastChild.textContent = v; });
+    }
+    if (state.feverT > 0) { state.feverT -= dt; if (state.feverT <= 0) { state.feverT = 0; say("Humupa ang Combo Fever. Sampung sunod-sunod ulit!"); } }
+    /* best heat is around 65: too cold is slow, too hot just smokes */
+    var gap = (state.heat - 65) / 38, speed = .55 + .8 * Math.exp(-gap * gap), changed = false;
+    state.pots.forEach(function (pot) {
+      if (!pot) return;
+      var before = qualityOf(pot.progress, pot.type); pot.t += dt;
+      pot.progress += dt * speed * (1 + .12 * lvl("bilis")) * (100 / FOOD[pot.type].cookSecs);
+      var q = qualityOf(pot.progress, pot.type); if (q === before) return;
+      changed = true;
+      if (q === "sakto") {
+        if (!state.dark) sfx.ding();
+        if (pot.type === "sapin" && pot.stage === 1) say("{star} Layer 1 SAKTO! I-tap para sa layer 2!");
+        else if (state.tut === 1) { state.tut = 2; say("{star} SAKTO! I-tap na ang kalan!"); }
+      }
+      if (q === "toasty") { if (!state.dark) say("Toasty na ang " + FOOD[pot.type].name + "! Kunin na!"); sfx.warn(); }
+      if (q === "sunog") { say("{fire} May nasusunog! Itapon agad!"); sfx.bad(); }
+    });
+    if (changed) renderPots();
+
+    /* customers arrive, wait, and leave */
+    var moved = false;
+    for (i = 0; i < 3; i++) {
+      var c = state.slots[i]; if (!c) continue;
+      c.mt += dt; c.nope = Math.max(0, c.nope - dt);
+      if (c.mode === "enter" && c.mt > .5) { c.mode = "wait"; c.mt = 0; }
+      if (c.mode === "enter" || c.mode === "wait") {
+        if (c.mode === "wait") c.t += dt;
+        c.patience -= dt;
+        if (c.patience <= 0) {
+          c.mode = "leave"; c.mt = 0; state.walkouts++; breakCombo(); moved = true;
+          say(c.person.name + ": “" + pick(WALK_LINES) + "” Combo reset!"); sfx.bad(); shakeApp();
+        }
+      } else if (c.mode === "happy" && c.mt > .85 || c.mode === "leave" && c.mt > .75) { state.slots[i] = null; moved = true; }
+    }
+    if (moved) renderCustomers();
+
+    if (!state.sapinSaid && state.elapsed >= 15 && !N.heavy) { state.sapinSaid = true; say("May oorder na ng Sapin-sapin: 2 layers, dalawang tap, ₱90!"); }
+    if (!state.sumanSaid && state.elapsed >= 32 && !N.heavy) { state.sumanSaid = true; say("{leaf} Suman orders! Mabagal lutuin pero ₱95, simulan nang maaga!"); }
+    /* the mass lets out: the last stretch is the busiest */
+    if (!state.rushDone && state.elapsed >= rushAt()) {
+      state.rushDone = true; state.spawnIn = Math.min(state.spawnIn, .25);
+      banner("RUSH HOUR!", "LABASAN NA! +₱10 BAWAT SERVE", ""); say("{bell} Labasan na sa misa! Rush hour hanggang dulo, +₱10 bawat serve!"); sfx.rush();
+    }
+    if (!state.lastCallDone && state.timeLeft <= 10) { state.lastCallDone = true; say("{clock} Last call! Sampung segundo na lang!"); sfx.warn(); }
+    var sec = Math.ceil(state.timeLeft);
+    if (state.timeLeft <= 5.05 && sec !== state.lastTickSec && sec > 0) { state.lastTickSec = sec; beep(1175, .09, "sine", .1); }
+
+    /* tindera helper: serves on her own, and at Lv3 also pulls SAKTO food */
+    if (lvl("helper") > 0 && (state.helperT -= dt) <= 0) {
+      var acted = false;
+      if (lvl("helper") >= 3) for (i = 0; i < state.pots.length && !acted; i++) { var hp = state.pots[i]; if (hp && hp.t > .18 && qualityOf(hp.progress, hp.type) === "sakto") { tapPot(i); acted = true; } }
+      if (!acted) for (i = 0; i < 3 && !acted; i++) { var hc = state.slots[i]; if (hc && canServe(hc)) { serveCustomer(hc, true); acted = true; } }
+      state.helperT = acted ? [0, 4, 2.5, 1.5][lvl("helper")] : .4;
+    }
+
+    state.choirIn -= dt; state.spawnIn -= dt;
+    if (state.spawnIn <= 0) {
+      if (freeSlot() >= 0) {
+        spawnCustomer(); renderCustomers();
+        state.spawnIn = (4.4 - state.elapsed / GAME_SECS * 1.9) * (.8 + Math.random() * .45) * (rushActive() ? .45 : 1);
+      } else state.spawnIn = rushActive() ? .25 : .6;
+    }
+    if (state.timeLeft <= 0) endGame();
+  }
+  var idleT = 0;
+  function frame(ts) {
+    rafId = requestAnimationFrame(frame);
+    var dt = clamp((ts - lastTs) / 1000 || 0, 0, .05); lastTs = ts;
+    var playing = state.phase === "playing";
+    if (!playing) { /* behind the menus the plaza only needs a slow redraw */
+      if (state.phase === "paused") return;
+      idleT += dt; if (idleT < .09) { drawFx(dt); return; } dt = idleT; idleT = 0;
+    }
+    clockT += dt;
+    if (playing) { step(dt); renderHud(); }
+    drawPots(); drawScene(dt); drawFx(playing ? dt : .016);
+  }
+
+  function startGame() {
+    buzzUI(); state = freshState(); state.phase = "playing"; last = {}; potEls.forEach(function (p) { p.key = p.f = ""; });
+    walkers.length = Math.min(walkers.length, 5); bits = []; flights = []; sparks = [];
+    spawnCustomer(); spawnCustomer(); state.spawnIn = 3.2;
+    el.startOverlay.hidden = el.pauseOverlay.hidden = el.endOverlay.hidden = true;
+    el.paypay.disabled = false; el.paypay.lastChild.textContent = "Paypay!"; el.app.classList.remove("dark", "fever"); $("comboStat").classList.remove("fever");
+    renderAll(); layout();
+    banner("GABI " + state.night, night().name.toUpperCase(), "blue");
+    say(state.night === 1 ? "{hand} Pumili ng kakanin sa baba para sa unang suki!" : "{" + night().icon + "} " + night().tip);
+    sfx.bell(); musicStart();
+  }
+  function buzzUI() { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+
+  function endGame() {
+    state.phase = "ended"; state.timeLeft = 0; state.feverT = 0; state.dark = false;
+    var n = state.night, rank = rankFor(state.kita), prev = nights.best[n], first = !(prev >= 0), record = !first && state.kita > prev, wasAll = nightsDone() === 9;
+    if (first || record) nights.best[n] = state.kita;
+    if (n < 9 && nights.open <= n) nights.open = n + 1;
+    save(NIGHT_KEY, nights);
+    if (state.kita > sessionBest) { sessionBest = state.kita; bestRankTitle = rank.title; saveBest(sessionBest, bestRankTitle); }
+    meta.wallet += state.kita; meta.runs++; saveMeta();
+    makeScoreCard(rank);
+    var all = nightsDone() === 9;
+    $("endStall").textContent = stallName() + " · Gabi " + n + ": " + night().name;
+    $("endTitle").textContent = all && !wasAll ? "Kumpleto ang siyam na gabi!" : "Umaga na! Kita mo ngayon:";
+    $("finalKita").textContent = money(state.kita);
+    $("finalRank").innerHTML = ico(rank.icon) + " " + rank.title;
+    $("recordWrap").innerHTML = record ? '<span class="record">BAGONG RECORD SA GABI ' + n + "!</span>" : "";
+    $("finalLine").textContent = all && !wasAll ? "Natapos mo ang Simbang Gabi. Humiling ka na!" : rank.line;
+    var nx = $("nextBtn"); nx.hidden = n >= 9;
+    if (n < 9) nx.innerHTML = "Gabi " + (n + 1) + ": " + NIGHTS[n].name + "<small>" + ico(NIGHTS[n].icon) + " " + NIGHTS[n].tip + "</small>";
+    $("challengeLine").innerHTML = ico("trophy") + " Kaya mo bang talunin ang " + money(state.kita) + " ko sa Gabi " + n + "? Best combo ko: ×" + state.bestCombo + " · " + upgradeTag();
+    $("copyBtn").textContent = "Copy my score";
+    $("iponLine").innerHTML = ico("coin") + " +" + money(state.kita) + " sa ipon. Total: " + money(meta.wallet) + (anyAffordable() ? ". May kaya ka nang i-upgrade!" : "");
+    $("stServed").textContent = state.served; $("stPerfect").textContent = state.perfect; $("stCombo").textContent = "×" + state.bestCombo;
+    $("stSunog").textContent = state.sunog; $("stWalk").textContent = state.walkouts;
+    $("stBest").textContent = money(nights.best[n]); $("stBestLabel").textContent = "Best, gabi " + n;
+    chosenNight = n; renderNights(); renderBest(); renderAll();
+    el.endOverlay.hidden = false; $("endCard").scrollTop = 0;
+    if (!calm) for (var i = 0; i < 40; i++) {
+      var c = document.createElement("span"); c.className = "confetti"; c.style.left = Math.random() * 97 + "%"; c.style.setProperty("--dx", Math.round(Math.random() * 60 - 30) + "px");
+      c.style.background = ["#ffd43b", "#ff6b6b", "#69db7c", "#74c0fc", "#f783ac", "#ffa94d"][i % 6]; c.style.animationDelay = Math.random() * .9 + "s";
+      $("endCard").appendChild(c); (function (d) { setTimeout(function () { d.remove(); }, 3400); })(c);
+    }
+    sfx.fanfare(); setTimeout(function () { sfx.bell(); }, 850);
+  }
+  function pauseGame() { if (state.phase !== "playing") return; state.phase = "paused"; el.pauseOverlay.hidden = false; }
+  function resumeGame() { if (state.phase !== "paused") return; state.phase = "playing"; el.pauseOverlay.hidden = true; }
+  function toMenu() {
+    state = freshState(); last = {}; potEls.forEach(function (p) { p.key = p.f = ""; });
+    el.pauseOverlay.hidden = el.endOverlay.hidden = true; el.startOverlay.hidden = false; el.app.classList.remove("dark", "fever"); renderNights(); renderBest(); renderAll();
+  }
+
+  /* ================= BUTTONS ================= */
+  el.paypay.addEventListener("click", function () {
+    if (state.phase !== "playing" || state.paypayCd > 0) return;
+    state.paypayCd = 2.5; el.paypay.disabled = true; last.fan = "";
+    state.heat = Math.min(100, state.heat + 15);
+    burst(el.paypay, ["fire", "spark"], 4); potEls.forEach(function (p) { burst(p.b, ["spark"], 2, .75); });
+    el.paypay.classList.remove("fanning"); void el.paypay.offsetWidth; el.paypay.classList.add("fanning");
+    if (state.heat > 85) say("{smoke} Sobrang init! Mas mabagal maluto. Palamigin nang konti!");
+    else if (state.heat >= 45) say("{fire} Sakto ang uling! Pinakamabilis maluto dito.");
+    sfx.fan(); renderHud();
+  });
+  el.shopBtn.addEventListener("click", function () { openShop(state.phase === "playing" ? "playing" : state.phase); });
+  $("shopBtnStart").addEventListener("click", function () { openShop("start"); });
+  $("shopBtnPause").addEventListener("click", function () { openShop("pause"); });
+  $("shopBtnEnd").addEventListener("click", function () { openShop("end"); });
+  $("shopClose").addEventListener("click", closeShop);
+  $("shopDone").addEventListener("click", closeShop);
+  el.shopOverlay.addEventListener("click", function (e) { if (e.target === el.shopOverlay) closeShop(); });
+  $("shopReset").addEventListener("click", function () {
+    if (!resetArmed) { resetArmed = true; this.textContent = "Sigurado ka? Tap ulit"; return; }
+    meta.wallet = 0; meta.levels = {}; meta.runs = 0; saveMeta();
+    resetArmed = false; this.textContent = "Reset ipon + upgrades";
+    if (state.phase === "ready" || state.phase === "ended") state.pots = [null, null, null];
+    renderShop(); renderAll(); say("Reset! Bagong simula ang stall.");
+  });
+  $("copyBtn").addEventListener("click", function () {
+    var text = stallName() + " sa SAKTO! Bibingka Rush: kumita ako ng " + money(state.kita) + " sa Gabi " + state.night + " (" + night().name + ")! Rank: " + rankFor(state.kita).title +
+      " · Best combo ×" + state.bestCombo + " · Served " + state.served + " suki · " + upgradeTag() + ".\nKaya mo bang talunin ang " + money(state.kita) + " ko? Nag-enjoy ka? React sa mismong game post!\n#appbuildersphgamejam2026";
+    var btn = this; function done() { btn.textContent = "Copied!"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand("copy")) done(); else btn.textContent = text; } catch (e) { btn.textContent = text; }
+      ta.remove();
+    }
+  });
+  $("startBtn").addEventListener("click", startGame);
+  $("nextBtn").addEventListener("click", function () { chosenNight = Math.min(9, state.night + 1); startGame(); });
+  $("againBtn").addEventListener("click", function () { chosenNight = state.night; startGame(); });
+  $("restartBtn1").addEventListener("click", startGame);
+  $("nightsBtn").addEventListener("click", toMenu);
+  $("resumeBtn").addEventListener("click", resumeGame);
+  $("shareBtn").addEventListener("click", shareScore);
+  $("shareClose").addEventListener("click", function () { $("shareOverlay").hidden = true; });
+  $("pauseBtn").addEventListener("click", function () { if (state.phase === "playing") pauseGame(); else if (state.phase === "paused") resumeGame(); });
+  $("soundBtn").addEventListener("click", function () { soundOn = !soundOn; this.innerHTML = ico(soundOn ? "sound" : "mute"); if (soundOn) sfx.pop(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON" && (e.key === "Enter" || e.key === " "))) return;
+    if (!$("shareOverlay").hidden) { if (e.key === "Escape") $("shareOverlay").hidden = true; return; }
+    if (!el.shopOverlay.hidden) { if (e.key === "Escape" || e.key === "Enter") closeShop(); return; }
+    if ((state.phase === "ready" || state.phase === "ended") && (e.key === "Enter" || e.key === " ")) { startGame(); return; }
+    var i = parseInt(e.key, 10) - 1;
+    if (i >= 0 && i < COOK_ORDER.length) startCooking(COOK_ORDER[i]);
+    var k = e.key.toLowerCase(), pk = "asdfg".indexOf(k), ck = "jkl".indexOf(k);
+    if (pk >= 0 && pk < state.pots.length && k.length === 1) tapPot(pk);
+    if (ck >= 0 && k.length === 1 && state.slots[ck]) serveCustomer(state.slots[ck]);
+    if (k === "f" && state.pots.length < 4) el.paypay.click();
+    if (k === " ") { e.preventDefault(); el.paypay.click(); }
+    if (k === "p" || e.key === "Escape") $("pauseBtn").click();
+  });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pauseGame(); });
+
+  buildPots(); renderNights(); renderBest(); renderShop(); renderAll(); layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  /* draw the tray pictures one by one behind the start screen, so the first serve of each food never stutters */
+  (function warm(list) {
+    if (!list.length) return;
+    foodURL(list[0][0], list[0][1]); setTimeout(warm, 30, list.slice(1));
+  })([].concat.apply([], ["sakto", "toasty", "hilaw"].map(function (q) { return COOK_ORDER.map(function (t) { return [t, q]; }); })));
+  rafId = requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
