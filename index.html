@@ -237,6 +237,14 @@
   .rules .meter i { font-style: normal; padding: 4px 0 3px; background: #7fb2e5; overflow: hidden; } .rules .meter i + i { background: #4fc45a; } .rules .meter i + i + i { background: #ffa52e; }
   /* the close button stays in reach while the list scrolls */
   .helpfoot { position: sticky; bottom: -14px; margin: 8px -6px -8px; padding: 1px 6px 10px; background: #fff3da; } .helpfoot .bigbtn { margin-top: 8px; }
+  /* wish ending: the sunrise fills the screen, the card slides in after it */
+  .wish { place-items: end center; background: #1a1648; overflow: hidden; } .wish canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .wish .card { position: relative; } .wish.go .card { animation: wishin .5s steps(9) 1.5s both; } @keyframes wishin { from { transform: translateY(115%); } }
+  .wish textarea { display: block; width: 100%; margin-top: 10px; padding: 4px 10px; resize: none; text-align: center; font: inherit; font-weight: 700; font-size: max(16px, calc(var(--d1) * 10)); line-height: 1.3; border: var(--px) solid var(--ink); border-radius: 0; background: #fffaf0; color: #4a2414; user-select: text; -webkit-user-select: text; }
+  .wish textarea::placeholder { color: #a8876a; }
+  .wish img { display: block; max-width: 100%; max-height: 48vh; margin: 10px auto 0; border: var(--px) solid var(--ink); -webkit-touch-callout: default; }
+  @media (max-height: 520px) and (min-width: 600px) { .wish { place-items: center end; } .wish .card { width: 56%; } }
+  @media (prefers-reduced-motion: reduce) { .wish.go .card { animation: none; } }
   .keys { display: none; } @media (hover: hover) and (pointer: fine) { .keys { display: block; } }
   @media (max-height: 620px), (max-height: 900px) and (min-width: 600px) { #startOverlay .cast-row { display: none; } }
   @media (max-width: 350px) { .shop-grid { gap: 6px; } .hud { gap: 6px; } .iconbtn { width: 34px; } }
@@ -305,6 +313,7 @@
       <button class="ghostbtn" id="helpBtnStart">Paano maglaro?</button>
       <button class="ghostbtn" id="shopBtnStart">Upgrade Shop</button>
     </div>
+    <button class="ghostbtn gold" id="wishBtnStart" hidden>Ang hiling mo</button>
   </div>
 </div>
 
@@ -337,6 +346,7 @@
     <div><span class="rank-badge" id="finalRank">Bibingka Beginner</span></div>
     <div id="recordWrap"></div>
     <p class="sub" id="finalLine"></p>
+    <button class="bigbtn" id="wishBtnEnd" hidden>Ang hiling mo</button>
     <button class="bigbtn" id="nextBtn"></button>
     <button class="ghostbtn" id="againBtn">Isa pang umaga!</button>
     <div class="stats">
@@ -359,10 +369,32 @@
   </div>
 </div>
 
+<div class="overlay wish" id="wishOverlay" hidden>
+  <canvas id="wishCv" aria-hidden="true"></canvas>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+    <h2 id="wishTitle">Kumpleto ang siyam na gabi!</h2>
+    <div id="wishForm">
+      <p class="sub">Sabi nila, natutupad ang hiling ng nakakumpleto ng Simbang Gabi. Ano ang sa iyo?</p>
+      <textarea id="wishText" rows="3" maxlength="80" enterkeyhint="done" autocomplete="off" aria-label="Ang hiling mo" placeholder="Isulat ang hiling mo"></textarea>
+      <button class="bigbtn" id="wishSend">Humiling</button>
+      <button class="ghostbtn" id="wishSkip">Sa susunod na lang</button>
+      <p class="fine">Sa device mo lang naka-save ang hiling mo.</p>
+    </div>
+    <div id="wishDone" hidden>
+      <img id="wishImg" alt="Ang hiling mo, may larawan ng umaga sa plaza">
+      <button class="bigbtn" id="wishShare">I-share ang hiling</button>
+      <div class="btnpair">
+        <button class="ghostbtn" id="wishEdit">Palitan</button>
+        <button class="ghostbtn" id="wishClose">Tapos na</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="shareOverlay" hidden>
   <div class="card">
-    <p class="sub">Long-press the picture to save it, then send it to your friends.</p>
-    <img id="shareImg" alt="Your score card">
+    <p class="sub">Long-press or right-click the picture to save it, then send it to your friends.</p>
+    <img id="shareImg" alt="Your picture to share">
     <button class="ghostbtn" id="shareClose">Close</button>
   </div>
 </div>
@@ -1641,14 +1673,15 @@
     c.toBlob(function (b) { shareBlob = b; }, "image/png");
     shareUrl = c.toDataURL("image/png");
   }
-  function showScoreImage() { $("shareImg").src = shareUrl; $("shareOverlay").hidden = false; }
-  function shareScore() {
+  function sharePicture(blob, url, name) {
     var file = null;
-    try { if (shareBlob) file = new File([shareBlob], "bibingka-score.png", { type: "image/png" }); } catch (e) { /* old browser */ }
+    function show() { $("shareImg").src = url; $("shareOverlay").hidden = false; }
+    try { if (blob) file = new File([blob], name, { type: "image/png" }); } catch (e) { /* old browser */ }
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file] }).catch(function (e) { if (e.name !== "AbortError") showScoreImage(); });
-    } else showScoreImage();
+      navigator.share({ files: [file] }).catch(function (e) { if (e.name !== "AbortError") show(); });
+    } else show();
   }
+  function shareScore() { sharePicture(shareBlob, shareUrl, "bibingka-score.png"); }
 
   /* ================= HELPERS ================= */
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -2063,6 +2096,7 @@
     if (state.phase === "ready") { state.night = chosenNight; renderHud(); }
   }
   function renderBest() {
+    $("wishBtnStart").hidden = $("wishBtnEnd").hidden = nightsDone() < 9;
     var s = $("startBest"); s.hidden = !(sessionBest > 0);
     s.innerHTML = ico("trophy") + " Best mo: " + money(sessionBest) + (bestRankTitle ? " · " + bestRankTitle : "") + (nightsDone() === 9 ? "<br>" + ico("star") + " Kumpleto mo ang siyam na gabi!" : "");
   }
@@ -2386,6 +2420,7 @@
   function frame(ts) {
     rafId = requestAnimationFrame(frame);
     var dt = clamp((ts - lastTs) / 1000 || 0, 0, .05); lastTs = ts;
+    if (wish.on) { drawWish(dt); return; }
     var playing = state.phase === "playing";
     if (!playing) { /* behind the menus the plaza only needs a slow redraw */
       if (state.phase === "paused") return;
@@ -2424,7 +2459,7 @@
     $("finalKita").textContent = money(state.kita);
     $("finalRank").innerHTML = ico(rank.icon) + " " + rank.title;
     $("recordWrap").innerHTML = record ? '<span class="record">BAGONG RECORD SA GABI ' + n + "!</span>" : "";
-    $("finalLine").textContent = all && !wasAll ? "Natapos mo ang Simbang Gabi. Humiling ka na!" : rank.line;
+    $("finalLine").textContent = all && !wasAll ? "Natapos mo ang Simbang Gabi!" : rank.line;
     var nx = $("nextBtn"); nx.hidden = n >= 9;
     if (n < 9) nx.innerHTML = "Gabi " + (n + 1) + ": " + NIGHTS[n].name + "<small>" + ico(NIGHTS[n].icon) + " " + NIGHTS[n].tip + "</small>";
     $("challengeLine").innerHTML = ico("trophy") + " Kaya mo bang talunin ang " + money(state.kita) + " ko sa Gabi " + n + "? Best combo ko: ×" + state.bestCombo + " · " + upgradeTag();
@@ -2441,6 +2476,7 @@
       $("endCard").appendChild(c); (function (d) { setTimeout(function () { d.remove(); }, 3400); })(c);
     }
     sfx.fanfare(); setTimeout(function () { sfx.bell(); }, 850);
+    if (all && !wasAll) openWish();
   }
   function pauseGame() { if (state.phase !== "playing") return; state.phase = "paused"; el.pauseOverlay.hidden = false; }
   function resumeGame() { if (state.phase !== "paused") return; state.phase = "playing"; el.pauseOverlay.hidden = true; }
@@ -2499,6 +2535,108 @@
   $("shareClose").addEventListener("click", function () { $("shareOverlay").hidden = true; });
   $("pauseBtn").addEventListener("click", function () { if (state.phase === "playing") pauseGame(); else if (state.phase === "paused") resumeGame(); });
   $("soundBtn").addEventListener("click", function () { soundOn = !soundOn; this.innerHTML = ico(soundOn ? "sound" : "mute"); if (soundOn) sfx.pop(); });
+  /* ================= WISH ENDING ================= */
+  var WISH_KEY = "bibingka-stall-wish-v1", wish = { on: false, t: 0, fly: -1, up: 0, side: 0, from: null, blob: null, url: "" };
+  function openWish() {
+    wish.from = document.activeElement; wish.on = true; wish.t = 0; wish.fly = -1;
+    $("wishText").value = load(WISH_KEY) || "";
+    $("wishDone").hidden = true; $("wishForm").hidden = false; $("wishSend").disabled = false;
+    var o = $("wishOverlay"); o.hidden = false; o.classList.remove("go"); void o.offsetWidth; o.classList.add("go"); sizeWish();
+    setTimeout(function () { if (wish.on) sfx.choir(); }, 1600);
+  }
+  function closeWish() { wish.on = false; $("wishOverlay").hidden = true; if (wish.from && wish.from.focus) wish.from.focus({ preventScroll: true }); }
+  /* the church stands above the card, or beside it when the screen is short and wide */
+  function sizeWish() {
+    var c = $("wishCv"), card = $("wishOverlay").querySelector(".card"), w = window.innerWidth, h = window.innerHeight, z = Math.max(2, Math.round(h / 230));
+    c.width = Math.ceil(w / z); c.height = Math.ceil(h / z);
+    var beside = h <= 520 && w >= 600;
+    wish.side = beside ? Math.round(card.offsetWidth / z) : 0;
+    wish.up = beside ? 14 : clamp(Math.round((card.offsetHeight + 12) / z) - 7, 4, c.height - 92);
+  }
+  /* one sunrise painter for the live scene and for the picture; k runs 0 to 1 */
+  function paintSunrise(g, W, H, up, side, k) {
+    var day = 2 + k * 2.99, s0 = Math.floor(day), f = day - s0, gy = H - 13 - up, cx = Math.round((W - side) / 2), sy = Math.round(gy - 14 - k * 38), i;
+    g.drawImage(skyCanvas(W, H - up, s0, "clear"), 0, 0); g.globalAlpha = f; g.drawImage(skyCanvas(W, H - up, Math.min(5, s0 + 1), "clear"), 0, 0); g.globalAlpha = 1;
+    for (i = 0; i < W * .2; i++) { if (hash(i, 7, 1) < k) continue; g.fillStyle = "#fffbe0"; g.fillRect(hash(i, 1, 1) * W | 0, hash(i, 2, 1) * (gy - 30) | 0, 1, 1); }
+    [[34, .16], [28, .22], [22, 1]].forEach(function (q) { g.globalAlpha = q[1]; g.fillStyle = q[1] === 1 ? "#fff2b0" : "#ffe08a"; disk(g, cx, sy, q[0]); }); g.globalAlpha = 1;
+    var p = plazaCanvas(W + side, H, "clear", up), d = cached("plazaDay" + W + "," + H + up + side, function () {
+      var c = document.createElement("canvas"); c.width = p.width; c.height = p.height; var x = c.getContext("2d");
+      x.drawImage(p, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(255,186,110,.34)"; x.fillRect(0, 0, c.width, c.height); return c;
+    });
+    g.drawImage(p, -side, 0); g.globalAlpha = k; g.drawImage(d, -side, 0); g.globalAlpha = 1;
+    return { cx: cx, gy: gy };
+  }
+  function drawWish(dt) {
+    var c = $("wishCv"), g = c.getContext("2d"), W = c.width, H = c.height, i; wish.t += dt;
+    var k = calm ? 1 : clamp(wish.t / 7, 0, 1), P = paintSunrise(g, W, H, wish.up, wish.side, k * (2 - k));
+    /* everyone walks out of the church and home */
+    for (i = 0; i < 8; i++) {
+      var q = calm ? .3 + i * .08 : (wish.t * .035 + i / 8) % 1, dir = i % 2 ? 1 : -1;
+      g.drawImage(walker(i, calm ? 0 : (wish.t * 5 + i | 0) % 2), Math.round(P.cx + dir * q * W * .6) - 4, Math.round(P.gy - 11 + Math.min(1, q * 3) * (2 + i % 3 * 2)));
+    }
+    var cols = [["#ffc93c", "#e0457b"], ["#e8455a", "#ffd43b"], ["#3fae5a", "#ffe27a"], ["#4a8fe8", "#ffb0d0"]], n = Math.max(3, Math.round(W / 60));
+    for (i = 0; i < n; i++) {
+      var r = i % 2 ? 7 : 9, x = Math.round((i + .5) * W / n), ln = i % 2 ? 9 : 4;
+      g.fillStyle = "#2a1422"; g.fillRect(x, 0, 1, ln + 3); g.drawImage(parolSprite(cols[i % 4][0], cols[i % 4][1], r, (wish.t * 1.6 + i | 0) % 2 === 0), x - r - 2 + (calm ? 0 : Math.round(Math.sin(wish.t * 1.3 + i * 1.7))), ln);
+    }
+    if (wish.fly >= 0) {
+      /* the wish goes up as a star */
+      wish.fly += dt / 1.6; var e = Math.min(1, wish.fly), y = (H - wish.up) - (H - wish.up - 26) * e * (2 - e), s = icon("star");
+      for (i = 1; i < 9; i++) { g.fillStyle = i % 2 ? "#fffbe0" : "#ffd43b"; g.fillRect(Math.round(P.cx + Math.sin(i * 2.3 + wish.t * 8) * i * .7), Math.round(y + 6 + i * 4), 2, 2); }
+      g.drawImage(s, Math.round(P.cx - s.width / 2), Math.round(y - s.height / 2));
+      if (e === 1) { wish.fly = -1; showWish(); }
+    }
+  }
+  function sendWish() {
+    var t = $("wishText").value.replace(/\s+/g, " ").trim();
+    if (wish.fly >= 0 || !$("wishDone").hidden) return;
+    if (!t) { $("wishText").focus(); return; }
+    save(WISH_KEY, t); $("wishText").blur(); $("wishSend").disabled = true; makeWishCard(t); sfx.perfect();
+    if (calm) showWish(); else wish.fly = 0;
+  }
+  function showWish() {
+    if (!wish.on) return;
+    $("wishImg").src = wish.url; $("wishForm").hidden = true; $("wishDone").hidden = false; sfx.bell(); $("wishShare").focus({ preventScroll: true });
+  }
+  function makeWishCard(text) {
+    /* same size and frame as the score picture */
+    var c = document.createElement("canvas"), a = document.createElement("canvas"), g = a.getContext("2d"), total = 0, i;
+    c.width = c.height = 1080; a.width = a.height = 216;
+    paintSunrise(g, 216, 120, 4, 0, 1);
+    for (i = 0; i < 4; i++) g.drawImage(walker(i, i % 2), [52, 76, 132, 156][i], 94 + i % 2 * 3);
+    g.fillStyle = css(INK); g.fillRect(0, 118, 216, 98); g.fillStyle = "#d8924a"; g.fillRect(4, 121, 208, 92); g.fillStyle = "#fff3da"; g.fillRect(6, 123, 204, 88);
+    g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(a, 0, 0, 1080, 1080); g.textAlign = "center";
+    function font(n) { g.font = "700 " + n + 'px "Kakanin Pixel", monospace'; }
+    function line(t, y, n, color) { font(n); g.fillStyle = color; g.fillText(t, 540, y, 970); }
+    font(80); g.strokeStyle = css(INK); g.lineWidth = 20; g.strokeText("SAKTO! Bibingka Rush", 540, 116, 1000); line("SAKTO! Bibingka Rush", 116, 80, "#ffcf4a");
+    line("Ang hiling ko ngayong Pasko", 678, 40, "#8a4b22");
+    /* the biggest size that fits the wish in the space it has */
+    var size = [90, 80, 70, 60, 50, 40].filter(function (n) { font(n); return wrap(n).length * n * 1.1 <= 230; })[0] || 40, rows = (font(size), wrap(size));
+    function wrap() {
+      var out = [""];
+      text.split(" ").forEach(function (w) {
+        while (g.measureText(w).width > 940) { var m = w.length; while (g.measureText(w.slice(0, m)).width > 940) m--; out.push(w.slice(0, m)); w = w.slice(m); }
+        var l = out[out.length - 1], j = l ? l + " " + w : w;
+        if (g.measureText(j).width > 940) out.push(w); else out[out.length - 1] = j;
+      });
+      return out.filter(Boolean);
+    }
+    rows.forEach(function (t, n) { line(t, 808 + size * .35 + (n - (rows.length - 1) / 2) * size * 1.1, size, "#a3263e"); });
+    for (i = 1; i <= 9; i++) total += Math.max(0, nights.best[i] || 0);
+    line(stallName() + " · Siyam na gabi · " + money(total), 964, 40, "#2c8a3e");
+    line("sakto-bibingka-rush.vercel.app", 1006, 30, "#4a2414"); line("#appbuildersphgamejam2026", 1040, 30, "#a3263e");
+    wish.blob = null; c.toBlob(function (b) { wish.blob = b; }, "image/png"); wish.url = c.toDataURL("image/png");
+  }
+  $("wishBtnStart").addEventListener("click", openWish);
+  $("wishBtnEnd").addEventListener("click", openWish);
+  $("wishSend").addEventListener("click", sendWish);
+  $("wishSkip").addEventListener("click", closeWish);
+  $("wishClose").addEventListener("click", closeWish);
+  $("wishShare").addEventListener("click", function () { sharePicture(wish.blob, wish.url, "sakto-hiling.png"); });
+  $("wishEdit").addEventListener("click", function () { $("wishDone").hidden = true; $("wishForm").hidden = false; $("wishSend").disabled = false; $("wishText").focus(); });
+  $("wishText").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); sendWish(); } });
+  window.addEventListener("resize", function () { if (wish.on && $("wishDone").hidden) sizeWish(); });
+
   /* ================= HOW TO PLAY ================= */
   var helpFrom = null;
   function openHelp() {
@@ -2523,6 +2661,7 @@
     });
   }
   document.addEventListener("keydown", function (e) {
+    if (wish.on) { if (e.key === "Escape") { if (!$("shareOverlay").hidden) $("shareOverlay").hidden = true; else closeWish(); } return; }
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON" && (e.key === "Enter" || e.key === " "))) return;
     if (!$("helpOverlay").hidden) { if (e.key === "Escape" || e.key === "Enter") closeHelp(); return; }
     if (!$("shareOverlay").hidden) { if (e.key === "Escape") $("shareOverlay").hidden = true; return; }
