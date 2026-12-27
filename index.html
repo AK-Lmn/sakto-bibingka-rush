@@ -228,7 +228,17 @@
   .up-buy { min-height: 40px; font-weight: 700; --face: #4fb856; --lo: #2c7a3c; color: #fff; } .up-buy:disabled { --face: #cbb898; --lo: #ab9676; color: #7a6448; cursor: default; }
   .shop-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; } .shop-reset { min-height: 44px; margin-top: 12px; color: #a3263e; text-decoration: underline; }
 
-  @media (max-height: 620px), (max-height: 800px) and (min-width: 600px) { #startOverlay .cast-row { display: none; } }
+  .btnpair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* how to play */
+  .rules { list-style: none; margin: 10px 0 0; padding: 0; text-align: left; }
+  .rules li { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-top: 2px solid #f0d9ac; } .rules li:first-child { border-top: 0; }
+  .rules canvas { display: block; margin: 0 auto; } .rules b { display: block; color: #a3263e; line-height: 1.1; margin-bottom: 2px; }
+  .rules .meter { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 6px; border: 2px solid var(--ink); font-weight: 700; text-align: center; line-height: 1; color: var(--ink); }
+  .rules .meter i { font-style: normal; padding: 4px 0 3px; background: #7fb2e5; overflow: hidden; } .rules .meter i + i { background: #4fc45a; } .rules .meter i + i + i { background: #ffa52e; }
+  /* the close button stays in reach while the list scrolls */
+  .helpfoot { position: sticky; bottom: -14px; margin: 8px -6px -8px; padding: 1px 6px 10px; background: #fff3da; } .helpfoot .bigbtn { margin-top: 8px; }
+  .keys { display: none; } @media (hover: hover) and (pointer: fine) { .keys { display: block; } }
+  @media (max-height: 620px), (max-height: 900px) and (min-width: 600px) { #startOverlay .cast-row { display: none; } }
   @media (max-width: 350px) { .shop-grid { gap: 6px; } .hud { gap: 6px; } .iconbtn { width: 34px; } }
   /* wider than tall (desktop, or a phone held sideways): plaza left, stall right */
   @media (min-aspect-ratio: 115/100) {
@@ -291,7 +301,10 @@
     <p class="fine" id="startBest" hidden></p>
     <label class="namebox">Pangalan ng stall mo<input id="stallName" maxlength="18" placeholder="Bibingka Stall" autocomplete="off"></label>
     <button class="bigbtn" id="startBtn">Buksan ang Stall!</button>
-    <button class="ghostbtn" id="shopBtnStart">Upgrade Shop</button>
+    <div class="btnpair">
+      <button class="ghostbtn" id="helpBtnStart">Paano maglaro?</button>
+      <button class="ghostbtn" id="shopBtnStart">Upgrade Shop</button>
+    </div>
   </div>
 </div>
 
@@ -300,9 +313,19 @@
     <h2>Pahinga muna</h2>
     <p class="sub">Nagkakape lang ang tindera. The suki can wait, konti lang.</p>
     <button class="bigbtn" id="resumeBtn">Balik sa Stall</button>
+    <button class="ghostbtn" id="helpBtnPause">Paano maglaro?</button>
     <button class="ghostbtn" id="shopBtnPause">Upgrade Shop</button>
     <button class="ghostbtn" id="restartBtn1">Ulitin ang gabi</button>
     <button class="ghostbtn" id="nightsBtn">Pumili ng ibang gabi</button>
+  </div>
+</div>
+
+<div class="overlay" id="helpOverlay" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Paano maglaro</h2>
+    <ol class="rules" id="rules"></ol>
+    <p class="fine keys">Keyboard: 1-6 magluto, A S D kalan, J K L suki, Space paypay, P pause</p>
+    <div class="helpfoot"><button class="bigbtn" id="helpClose">Gets ko na!</button></div>
   </div>
 </div>
 
@@ -2467,13 +2490,41 @@
   $("againBtn").addEventListener("click", function () { chosenNight = state.night; startGame(); });
   $("restartBtn1").addEventListener("click", startGame);
   $("nightsBtn").addEventListener("click", toMenu);
+  $("helpBtnStart").addEventListener("click", openHelp);
+  $("helpBtnPause").addEventListener("click", openHelp);
+  $("helpClose").addEventListener("click", closeHelp);
+  $("helpOverlay").addEventListener("click", function (e) { if (e.target === this) closeHelp(); });
   $("resumeBtn").addEventListener("click", resumeGame);
   $("shareBtn").addEventListener("click", shareScore);
   $("shareClose").addEventListener("click", function () { $("shareOverlay").hidden = true; });
   $("pauseBtn").addEventListener("click", function () { if (state.phase === "playing") pauseGame(); else if (state.phase === "paused") resumeGame(); });
   $("soundBtn").addEventListener("click", function () { soundOn = !soundOn; this.innerHTML = ico(soundOn ? "sound" : "mute"); if (soundOn) sfx.pop(); });
+  /* ================= HOW TO PLAY ================= */
+  var helpFrom = null;
+  function openHelp() {
+    helpFrom = document.activeElement;
+    if (!$("rules").firstChild) buildRules();
+    $("helpOverlay").hidden = false; $("helpOverlay").firstElementChild.scrollTop = 0; $("helpClose").focus({ preventScroll: true });
+  }
+  function closeHelp() { $("helpOverlay").hidden = true; if (helpFrom) helpFrom.focus({ preventScroll: true }); }
+  function buildRules() {
+    function stove(type, u) { return function (g) { g.drawImage(kalanSprite(3), 0, 10); g.drawImage(potSprite(type, u, 2, 0), 0, 8); }; }
+    function big(name, z) { return function (g) { var c = icon(name); g.imageSmoothingEnabled = false; g.drawImage(c, (48 - c.width * z) >> 1, (50 - c.height * z) >> 1, c.width * z, c.height * z); }; }
+    [["Magluto", "May ! sa kakaning order ng suki. Tap mo para maluto.", stove("bibingka", 0)],
+     ["Kunin pag SAKTO", "Tap ang kalan habang nasa green ang guhit.<span class=\"meter\"><i>hilaw</i><i>SAKTO</i><i>toasty</i></span>", stove("bibingka", 1.4)],
+     ["I-serve", "Tap ang suki bago maubos ang pasensya niya.", function (g) { var p = person(PEOPLE[0], "happy"); [p.back, p.body, p.head].forEach(function (c) { g.drawImage(c, -6, -6); }); }],
+     ["Magpaypay", "Lumalamig ang uling. Nasa green dapat para mabilis maluto.", big("fan", 3)],
+     ["Mag-combo", "Bawat ika-10 sunod-sunod, doble kita! Balik sa zero kapag hilaw, nasunog o may umalis.", big("fire", 3)],
+     ["Tandaan", "Sapin-sapin: dalawang layer, dalawang tap. Sa dulo, rush hour na!", function (g) { g.drawImage(foodSprite("sapin", "sakto"), 10, 14); }]
+    ].forEach(function (r) {
+      var li = document.createElement("li"), c = document.createElement("canvas"), d = document.createElement("div");
+      c.width = 48; c.height = 50; c.style.width = "60px"; c.style.height = "62.5px"; c.setAttribute("aria-hidden", "true"); r[2](c.getContext("2d"));
+      d.innerHTML = "<b>" + r[0] + "</b>" + r[1]; li.appendChild(c); li.appendChild(d); $("rules").appendChild(li);
+    });
+  }
   document.addEventListener("keydown", function (e) {
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON" && (e.key === "Enter" || e.key === " "))) return;
+    if (!$("helpOverlay").hidden) { if (e.key === "Escape" || e.key === "Enter") closeHelp(); return; }
     if (!$("shareOverlay").hidden) { if (e.key === "Escape") $("shareOverlay").hidden = true; return; }
     if (!el.shopOverlay.hidden) { if (e.key === "Escape" || e.key === "Enter") closeShop(); return; }
     if ((state.phase === "ready" || state.phase === "ended") && (e.key === "Enter" || e.key === " ")) { startGame(); return; }
