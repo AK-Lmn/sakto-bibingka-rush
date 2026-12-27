@@ -129,7 +129,7 @@
   .dark .pot.sakto, .dark .pot.sunog { animation: none; box-shadow: inset 0 0 0 var(--px) var(--ink); }
   .dark .pot .zonebar, .dark .pot .status { visibility: hidden; }
   .heatrow { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
-  .heatlabel { font-weight: 700; color: #ffd9a0; }
+  .heatlabel { flex: none; padding-left: 5px; font-weight: 700; color: #ffe9bd; text-shadow: 1px 1px 0 var(--ink), -1px 0 0 var(--ink), 0 -1px 0 var(--ink); }
   .heatbar { flex: 1; height: 14px; border: 2px solid var(--ink); position: relative; overflow: hidden;
     background: linear-gradient(90deg, #4a6fa5 0 25%, #d8a63a 25% 45%, #49b04f 45% 82%, #f58a2c 82% 91%, #dc3545 91%); }
   .heatmask { position: absolute; inset: 0 0 0 auto; background: rgba(24, 10, 22, .72); }
@@ -141,7 +141,7 @@
 
   .trayrow { display: flex; align-items: center; gap: 6px; padding: 0 8px 2px; }
   .tray { flex: 1; min-width: 0; height: 42px; display: flex; align-items: center; padding: 0 5px; background: #c98a4a var(--weavebg); box-shadow: inset 0 0 0 var(--px) var(--ink), inset 0 0 0 calc(var(--px) * 2) #8a4b22; }
-  .tray .none { color: #4a2414; font-weight: 700; padding-left: 6px; }
+  .tray .none { color: #fff3da; font-weight: 700; margin-left: 4px; padding: 4px 6px 3px; background: rgba(43, 22, 38, .82); line-height: 1; }
   .chip { position: relative; flex: 0 1 44px; min-width: 12px; height: 38px; }
   .chip img { position: absolute; left: 50%; top: 50%; width: calc(var(--tp) * 28); height: calc(var(--tp) * 22); transform: translate(-50%, -50%); }
   .chip.new { animation: land .3s steps(4) backwards; }
@@ -164,6 +164,10 @@
   .cookbtn:disabled canvas { filter: brightness(.7) saturate(.8); }
   .cookbtn .tag { display: none; position: absolute; z-index: 2; right: calc(var(--px) * -1); top: calc(var(--px) * -1); padding: 3px 4px 2px; background: #e8353f; color: #fff; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px var(--ink); }
   .cookbtn.needed .tag { display: block; }
+  .cookbtn .secs { position: absolute; z-index: 2; left: calc(var(--px) * 2); top: calc(var(--px) * 2); padding: 2px 4px 1px; background: rgba(24, 10, 22, .82); color: #fff3da; line-height: 1; }
+  /* key letters, only where there is likely a keyboard */
+  @media (hover: hover) and (pointer: fine) { [data-key]::after { content: attr(data-key); position: absolute; z-index: 2; left: 5px; top: 5px; min-width: 1.5em; padding: 3px 4px 2px; background: #ffe9bd; color: #2b1626; font-weight: 700; line-height: 1; text-align: center; box-shadow: 0 0 0 2px var(--ink); }
+    .cookbtn[data-key]::after { left: auto; right: 5px; top: 5px; } .cookbtn.needed[data-key]::after { right: 28px; } .cust[data-key]::after { top: auto; left: 50%; bottom: calc(var(--px) * 21); transform: translateX(-50%); } .cust:disabled::after { display: none; } }
   .cookbtn.needed::before { content: ""; position: absolute; inset: 0; z-index: 1; border: calc(var(--px) * 1.5) solid #ffd43b; animation: need .5s steps(2) infinite; pointer-events: none; }
   @keyframes need { 50% { border-color: #fff6c0; } }
 
@@ -198,6 +202,7 @@
   .fine { color: #8a4b22; }
   .bigbtn, .ghostbtn { display: block; width: calc(100% - var(--px) * 2); margin: 12px var(--px) 0; font-weight: 700; }
   .bigbtn { min-height: 54px; padding: 9px 8px 11px; font-size: calc(var(--d2) * 10); line-height: 1; --face: #4fb856; --lo: #2c7a3c; color: #fff; text-shadow: 2px 2px 0 #1c5230; }
+  .bigbtn:disabled { --face: #c9b28a; --lo: #8a7350; color: #4a2414; text-shadow: none; }
   .bigbtn small { display: block; font-weight: 400; line-height: 1.15; margin-top: 6px; font-size: calc(var(--d1) * 10); text-shadow: none; }
   .ghostbtn { min-height: 44px; --face: #ffe0a8; --lo: #d8a468; } .ghostbtn.gold { --face: #ffc93c; --lo: #c9861e; }
   #startBtn { position: sticky; bottom: 2px; z-index: 2; }
@@ -333,7 +338,7 @@
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <h2 id="helpTitle">Paano maglaro</h2>
     <ol class="rules" id="rules"></ol>
-    <p class="fine keys">Keyboard: 1-6 magluto, A S D kalan, J K L suki, Space paypay, P pause</p>
+    <p class="fine keys">Keyboard: 1-6 magluto, A S D (o Q W E) kalan, J K L suki, Space paypay, P pause</p>
     <div class="helpfoot"><button class="bigbtn" id="helpClose">Gets ko na!</button></div>
   </div>
 </div>
@@ -346,6 +351,7 @@
     <div><span class="rank-badge" id="finalRank">Bibingka Beginner</span></div>
     <div id="recordWrap"></div>
     <p class="sub" id="finalLine"></p>
+    <p class="fine" id="kitaLine"></p>
     <button class="bigbtn" id="wishBtnEnd" hidden>Ang hiling mo</button>
     <button class="bigbtn" id="nextBtn"></button>
     <button class="ghostbtn" id="againBtn">Isa pang umaga!</button>
@@ -1299,7 +1305,7 @@
   /* ================= NINE NIGHTS =================
      Every field after tip is a rule change that step(), spawnCustomer() or serveCustomer() reads. */
   var NIGHTS = [
-    { name: "Unang Gabi", icon: "moon", tip: "Mabait pa ang mga suki: mas mahaba ang pasensya nila.", patience: 1.25 },
+    { name: "Unang Gabi", icon: "moon", tip: "Mabait pa ang mga suki: mas mahaba ang pasensya nila.", patience: 1.25, easy: true },
     { name: "Tag-ulan", icon: "rain", tip: "Umuulan! Doble bilis lumamig ang uling, kaya paypay lang nang paypay.", sky: "rain", cool: 2.2 },
     { name: "Choir Night", icon: "note", tip: "Dadaan ang choir. Tatlong pareho ang order nila, at may +₱60 kapag kumpleto.", choir: true },
     { name: "Amihan", icon: "wind", tip: "Bugso ng hangin! Biglang umiinit ang uling, kaya huwag sobrahan ang paypay.", gust: true, cool: .75 },
@@ -1335,8 +1341,10 @@
     { min: 2800, icon: "star", title: "Suki Magnet", line: "May regulars ka na. Bukas ulit, same spot!" },
     { min: 1700, icon: "moon", title: "Kalan Apprentice", line: "Konting paypay pa, boss level na yan." },
     { min: 800,  icon: "pan", title: "Bibingka Beginner", line: "May sunog, may hilaw, pero may kita!" },
+    { min: 400,  icon: "tsokolate", title: "Tinderang Nagkakape", line: "Gising na! Bilisan pa nang konti sa susunod." },
     { min: 0,    icon: "sad", title: "Tindera na Inaantok", line: "Nagising ka ng 4AM para matulog sa stall." }
   ];
+  var GOAL = 500; /* earnings that open the next night */
   function rankFor(k) { return RANKS.filter(function (r) { return k >= r.min; })[0]; }
 
   /* ================= SAVED DATA ================= */
@@ -1364,7 +1372,12 @@
   var nights = load(NIGHT_KEY) || {};
   nights = { open: clamp(Math.floor(+nights.open) || 1, 1, 9), best: nights.best && typeof nights.best === "object" ? nights.best : {} };
   var chosenNight = nights.open;
-  function nightsDone() { var n = 0; for (var i = 1; i <= 9; i++) if (nights.best[i] >= 0) n++; return n; }
+  function nightsDone() { var n = 0; for (var i = 1; i <= 9; i++) if (passed(i)) n++; return n; }
+  function passed(n) { return nights.open > n || nights.best[n] >= GOAL; }
+  /* what the player has been shown once: the first order, and the two taps of sapin-sapin */
+  var COACH_KEY = "bibingka-stall-coach-v1", coach = load(COACH_KEY) || {};
+  if (nights.best[1] >= 0) coach.order = 1;
+  function learned(k) { coach[k] = 1; save(COACH_KEY, coach); }
 
   var UPGRADES = [
     { id:"tray", icon:"basket", name:"Malaking Tray", prices:[250,600,1200],
@@ -1419,7 +1432,8 @@
       spawnIn: 0, nextId: 1, helperT: 0,
       gustIn: 9, gustT: 0, choirIn: 12, mayorDone: false, dark: false,
       rushDone: false, lastCallDone: false, lastTickSec: -1,
-      paypayCd: 0,
+      paypayCd: 0, guide: false, armed: null,
+      from: { benta: 0, sakto: 0, combo: 0, bonus: 0, tip: 0, fever: 0 }, // where the money came from
       tut: 0  // 0 cook -> 1 wait for sakto -> 2 tap pot -> 3 tap suki -> 4 paypay -> 5 done
     };
   }
@@ -1452,14 +1466,14 @@
   var cookBtns = {};
   COOK_ORDER.forEach(function (type) {
     var b = document.createElement("button"), f = FOOD[type];
-    b.className = "cookbtn"; b.setAttribute("data-cook", type); b.setAttribute("aria-label", "Cook " + f.name + ", ₱" + f.price);
-    b.innerHTML = '<canvas aria-hidden="true"></canvas><span class="tag" aria-hidden="true">!</span><span class="lab"><span>' + f.short + "</span><em><i>₱</i>" + f.price + "</em></span>";
+    b.className = "cookbtn"; b.setAttribute("data-cook", type); b.setAttribute("data-key", COOK_ORDER.indexOf(type) + 1); b.setAttribute("aria-label", "Cook " + f.name + ", ₱" + f.price);
+    b.innerHTML = '<canvas aria-hidden="true"></canvas><span class="tag" aria-hidden="true">!</span><span class="secs" aria-hidden="true"></span><span class="lab"><span>' + f.short + "</span><em><i>₱</i>" + f.price + "</em></span>";
     b.addEventListener("click", function () { startCooking(type, b); });
     cookBtns[type] = el.controls.appendChild(b);
   });
   /* customers and stoves keep the same buttons all round, so a tap is never lost to a redraw */
   var slotEls = [0, 1, 2].map(function (i) {
-    var b = document.createElement("button"); b.className = "cust"; b.disabled = true; b.innerHTML = '<span class="name"></span>';
+    var b = document.createElement("button"); b.className = "cust"; b.disabled = true; b.setAttribute("data-key", "JKL"[i]); b.innerHTML = '<span class="name"></span>';
     b.addEventListener("click", function () { var c = state.slots[i]; if (c) serveCustomer(c); });
     return el.customers.appendChild(b);
   });
@@ -1468,7 +1482,7 @@
     if (potEls.length === state.pots.length) return;
     el.pots.innerHTML = "";
     potEls = state.pots.map(function (_, i) {
-      var b = document.createElement("button"); b.className = "pot free";
+      var b = document.createElement("button"); b.className = "pot free"; b.setAttribute("data-key", "ASDFG"[i]);
       b.innerHTML = '<canvas width="48" height="50" aria-hidden="true"></canvas><span class="zonebar"><span class="needle"></span></span><span class="status"></span>';
       b.addEventListener("click", function () { tapPot(i); });
       el.pots.appendChild(b);
@@ -1757,14 +1771,15 @@
   /* ================= ACTIONS ================= */
   function startCooking(type) {
     if (state.phase !== "playing") return;
+    if (state.guide && (type !== "bibingka" || state.pots.some(Boolean) || state.tray.length)) { say(state.pots.some(Boolean) || state.tray.length ? "Isa muna! Tapusin natin itong unang order." : "{hand} Bibingka ang order. I-tap ang may ! sa baba."); return; }
     var idx = state.pots.indexOf(null);
     if (idx === -1) { say("{fire} Puno ang mga kalan! Hintayin munang maluto."); sfx.bad(); return; }
     if (state.tray.length + state.pots.filter(Boolean).length >= trayCap()) {
       say("{basket} Umaapaw na ang tray (" + trayCap() + ")! Mag-serve ka muna."); sfx.bad(); return;
     }
-    state.pots[idx] = { type: type, progress: 0, stage: 1, q1: null, t: 0 };
+    state.pots[idx] = { type: type, progress: 0, stage: 1, q1: null, t: 0, hold: false, burnt: 0 };
     fly(foodSprite(type, "hilaw", 1), at(cookBtns[type]), at(potEls[idx].b, .3), .22);
-    if (type === "sapin") say("Sapin-sapin, layer 1: tap sa SAKTO zone para sa layer 2!");
+    if (type === "sapin") say("Sapin-sapin, dalawang tap:<br>layer 1 sa green, tapos layer 2 sa green.");
     if (state.tut === 0) { state.tut = 1; say("{clock} Hintayin ang green SAKTO zone, saka i-tap ang kalan!"); }
     sfx.cook(); renderPots();
   }
@@ -1775,19 +1790,22 @@
     if (!pot) { say("Bakante ang kalan na yan. Pumili ng lulutuin sa baba!"); return; }
     if (pot.t < .18) return; /* a double tap on the food button should not pull it raw */
     var q = qualityOf(pot.progress, pot.type);
+    if (state.guide && q === "hilaw") { say("{clock} Hilaw pa! Hintayin munang pumasok sa green ang guhit."); return; }
+    if (q === "sunog" && pot.burnt < .45) q = "toasty"; /* a tap aimed at toasty still counts just after it burns */
     if (pot.type === "sapin" && pot.stage === 1 && q !== "sunog") {
-      pot.q1 = q; pot.stage = 2; pot.progress = 0; pot.t = 0;
-      if (q === "sakto") { say("{star} Layer 1 SAKTO! Hintayin ulit ang green zone."); floaty(node, "LAYER 2!"); sfx.ding(); }
+      pot.q1 = q; pot.stage = 2; pot.progress = 0; pot.t = 0; pot.hold = false; pot.burnt = 0;
+      if (q === "sakto") { say("{star} Layer 1 SAKTO! Hintayin ulit ang green, saka i-tap para kunin."); floaty(node, "LAYER 2!"); sfx.ding(); }
       else if (q === "hilaw") { say("Layer 1 hilaw… Bawiin mo sa layer 2!"); floaty(node, "hilaw layer…", "bad"); sfx.bad(); }
       else { say("Layer 1 toasty. Ingat sa sunog ang layer 2!"); floaty(node, "toasty layer", "tip"); sfx.pop(); }
       burst(node, ["star", "spark"], 5, .3); renderPots(); return;
     }
     if (pot.type === "sapin" && pot.q1) q = worstQuality(pot.q1, q);
     if (state.tut <= 2 && q !== "sunog") state.tut = 3;
+    if (pot.type === "sapin" && q !== "sunog") learned("sapin");
     state.pots[idx] = null;
     if (q === "sunog") {
       state.sunog++; breakCombo();
-      say("{trash} Sunog! Tinapon na. Combo reset!");
+      say("{trash} Sunog na, kaya itinapon. Walang napunta sa tray. Combo reset!");
       floaty(node, "SUNOG!", "bad"); burst(node, ["smoke", "fire", "smoke"], 6, .3); shakeApp(); sfx.bad();
     } else {
       var prog = pot.progress, z = effectiveZone(pot.type);
@@ -1801,8 +1819,8 @@
         else { say("Hilaw pa yan ah… pero nasa tray na."); floaty(node, "hilaw…", "bad"); }
         sfx.bad();
       } else {
-        say(prog <= z[1] + 5 ? "Muntik nang sakto, toasty lang! Pwede na yan." : "Medyo toasty, pero pwede na!");
-        floaty(node, "toasty!", "tip"); sfx.pop();
+        say("Toasty, pero nasa tray na! Buo ang presyo, walang sakto bonus.");
+        floaty(node, "toasty, ok pa!", "tip"); sfx.pop();
       }
     }
     if (state.tut === 3) say("{hand} Nasa tray na! I-tap ang suki para mag-serve!");
@@ -1836,29 +1854,34 @@
     fly(foodSprite(food.type, food.quality), chip ? at(chip) : at(el.tray), at(node, .62), .26);
     state.tray.splice(best, 1); item.done = true;
 
-    var base = FOOD[item.type].price + FOOD[item.type].kesoBonus * lvl("kesong"), pay = base, note = "";
+    var from = state.from, sum = [];
+    function add(kind, label, n) { pay += n; from[kind] += n; if (n) sum.push(kind === "benta" ? n + label : "+" + n + " " + label); }
+    var base = FOOD[item.type].price + FOOD[item.type].kesoBonus * lvl("kesong"), pay = 0, note = "";
     var special = item.special ? SPECIALS[item.special] : null, fever = false;
     if (raw) {
-      pay = Math.round(base * .5); breakCombo();
-      note = cust.person.name + ": “" + pick(HILAW_LINES) + "”" + (special ? " Walang " + special.label + " bonus." : "");
+      add("benta", " (kalahati, hilaw)", Math.round(base * .5)); breakCombo();
+      note = "“" + pick(HILAW_LINES) + "”";
       sfx.bad();
     } else {
       state.combo++; state.bestCombo = Math.max(state.bestCombo, state.combo);
-      if (food.quality === "sakto") { pay += 15; state.perfect++; note = "{star} Sakto bonus +₱15!"; }
+      add("benta", "", base);
+      if (food.quality === "sakto") { add("sakto", "sakto", 15); state.perfect++; }
       if (special) {
         var sTotal = special.bonus + 20 * lvl("tsokolate"), sBonus = food.quality === "sakto" ? sTotal : Math.round(sTotal / 2);
-        pay += sBonus; note = "{" + special.icon + "} " + special.label + " bonus +₱" + sBonus + "!";
+        add("bonus", special.label.replace(/^(extra|may) /, ""), sBonus);
       }
-      if (food.dark) { pay += 15; note = "{candle} Sakto sa dilim +₱15!"; }
-      if (rushActive()) { pay += 10; note = (note ? note + " " : "") + "Rush +₱10!"; }
-      pay += Math.min(state.combo, 10) * 2;
+      if (food.dark) add("bonus", "dilim", 15);
+      if (rushActive()) add("bonus", "rush", 10);
+      add("combo", "combo", Math.min(state.combo, 10) * 2);
       fever = state.combo % FEVER_AT === 0;
       if (state.combo % FEVER_AT === 5 && !feverOn()) note = "{fire} Combo ×" + state.combo + "! Lima pa, Combo Fever na!";
     }
+    if (mult > 1) { from.fever += pay; sum.push("(doble)"); }
     pay *= mult; earn(pay);
+    function bill(tip) { return "+₱" + (pay + (tip || 0)) + ": " + sum.join(" ") + (tip ? " +" + tip + (cust.bonus ? " bonus" : " tip") : ""); }
     floaty(node, "+₱" + pay, raw ? "bad" : mult > 1 ? "fever" : "", .68);
     if (!raw) burst(node, mult > 1 ? ["coin", "star", "coin"] : ["coin", "spark"], cust.vip || mult > 1 ? 9 : 5, .8);
-    if (note) say(note);
+    say((note ? note + "<br>" : "") + bill());
 
     if (cust.items.every(function (i) { return i.done; })) {
       /* order complete: patience tip, doubled for VIPs */
@@ -1868,17 +1891,18 @@
       if (cust.bonus) tip += cust.bonus;
       tip *= mult;
       if (tip > 0) {
-        earn(tip); floaty(node, (cust.bonus ? "BONUS" : "TIP") + " +₱" + tip, "tip", .24);
+        from.tip += tip; earn(tip); floaty(node, (cust.bonus ? "BONUS" : "TIP") + " +₱" + tip, "tip", .24);
         burst(node, ["heart", "star", "coin"], cust.bonus ? 14 : 7, .8);
-        say(cust.person.name + ": “" + pick(HAPPY_LINES) + "” (" + (cust.bonus ? "bonus" : "tip") + " ₱" + tip + ")");
+        say("“" + pick(HAPPY_LINES) + "”<br>" + bill(tip));
         sfx.perfect();
-      } else if (!raw) { say(cust.person.name + ": “" + pick(HAPPY_LINES) + "”"); sfx.coin(state.combo); }
+      } else if (!raw) { say("“" + pick(HAPPY_LINES) + "”<br>" + bill()); sfx.coin(state.combo); }
       state.served++; cust.mode = "happy"; cust.mt = 0; cust.food = food;
     } else {
       sfx.coin(state.combo);
-      if (!byHelper) say("Isa pa! Hinihintay ni " + cust.person.name + " ang kulang…");
+      if (!byHelper && !(state.combo % FEVER_AT === 5)) say(bill() + "<br>Hinihintay pa ni " + cust.person.name + " ang kulang.");
     }
     if (fever) startFever();
+    if (state.guide) { state.guide = false; learned("order"); state.spawnIn = 1.6; state.tut = 5; say("{star} Ayos, ganyan lang! +" + money(state.kita) + "<br>Tumatakbo na ang oras!"); }
     renderCustomers(); renderTray(); renderHud(); renderUpgrades();
   }
 
@@ -1935,7 +1959,7 @@
       say("{star} VIP suki! Si " + who.name + ", malaki mag-tip yan!"); sfx.ding();
     } else {
       items.push(makeItem(ramp));
-      if (Math.random() < .18 + ramp * .42) items.push(makeItem(ramp));
+      if (!(N.easy && state.elapsed < 26) && Math.random() < .18 + ramp * .42) items.push(makeItem(ramp));
       if (ramp > .55 && Math.random() < .16) items.push(makeItem(ramp));
       addCustomer(slot, unused(PEOPLE), items, 24 - ramp * 7 + Math.random() * 4, false);
     }
@@ -2042,7 +2066,7 @@
     buildPots();
     state.pots.forEach(function (pot, i) {
       var P = potEls[i], q = pot ? qualityOf(pot.progress, pot.type) : "free";
-      var text = !pot ? "bakante" : q === "hilaw" ? (pot.type === "sapin" ? "layer " + pot.stage + "/2" : "hilaw pa") : q === "sakto" ? (pot.type === "sapin" && pot.stage === 1 ? "LAYER 2!" : "SAKTO!") : q === "toasty" ? "toasty na!" : "SUNOG!";
+      var text = !pot ? "bakante" : q === "hilaw" ? (pot.type === "sapin" ? "layer " + pot.stage + "/2" : "hilaw pa") : q === "sakto" ? (pot.type === "sapin" ? "TAP " + pot.stage + "/2!" : "SAKTO!") : q === "toasty" ? "toasty na!" : "SUNOG!";
       if (state.pots.length > 4) text = text.replace(/ (pa|na!)$/, "").replace("layer ", "L"); /* five stoves are narrow */
       var key = q + (pot ? pot.type + pot.stage : "");
       if (P.key === key) return;
@@ -2059,12 +2083,15 @@
     if (!state.tray.length) { el.tray.innerHTML = '<span class="none">Wala pang luto!</span>'; return; }
     el.tray.innerHTML = state.tray.map(function (t, i) {
       var isNew = t.isNew; t.isNew = false;
-      return '<button class="chip ' + t.quality + (isNew ? " new" : "") + '" data-tray="' + i + '" aria-label="' + FOOD[t.type].name + " (" + t.quality + '), tap para itapon"><img alt="" src="' + foodURL(t.type, t.quality) + '"></button>';
+      return '<button class="chip ' + t.quality + (isNew ? " new" : "") + '" data-tray="' + i + '" aria-label="' + FOOD[t.type].name + " (" + t.quality + '), tap para i-serve"><img alt="" src="' + foodURL(t.type, t.quality) + '"></button>';
     }).join("");
   }
   el.tray.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-tray]"); if (!b || state.phase !== "playing") return;
-    var gone = state.tray.splice(+b.getAttribute("data-tray"), 1)[0];
+    var food = state.tray[+b.getAttribute("data-tray")], wants = custs().filter(function (c) { return c.mode !== "happy" && c.mode !== "leave" && c.items.some(function (i) { return !i.done && i.type === food.type; }); });
+    if (wants.length) { serveCustomer(wants.sort(function (a, b) { return a.patience - b.patience; })[0]); return; }
+    if (state.armed !== food) { state.armed = food; say("Walang may order ng " + FOOD[food.type].name + " ngayon. I-tap ulit para itapon."); return; }
+    var gone = state.tray.splice(state.tray.indexOf(food), 1)[0];
     say("{trash} Tinapon ang " + FOOD[gone.type].name + " (" + gone.quality + ")."); burst(b, ["smoke"], 3); sfx.pop();
     renderTray(); renderCustomers();
   });
@@ -2081,19 +2108,19 @@
     function row(node, live) {
       node.innerHTML = "";
       NIGHTS.forEach(function (N, i) {
-        var n = i + 1, b = document.createElement(live ? "button" : "button"), done = nights.best[n] >= 0;
+        var n = i + 1, b = document.createElement(live ? "button" : "button"), done = passed(n);
         b.type = "button"; b.className = (done ? "done" : "") + (live && n === chosenNight ? " sel" : "");
         b.disabled = n > nights.open || !live && !done;
         if (!live) b.tabIndex = -1;
         b.innerHTML = b.disabled ? (live ? ico("lock") : "") : live ? String(n) : done ? ico("star") : "";
-        b.setAttribute("aria-label", "Gabi " + n + ", " + N.name + (n > nights.open ? ", naka-lock" : done ? ", best ₱" + nights.best[n] : ""));
+        b.setAttribute("aria-label", "Gabi " + n + ", " + N.name + (n > nights.open ? ", naka-lock" : nights.best[n] >= 0 ? ", best ₱" + nights.best[n] : ""));
         if (live) b.addEventListener("click", function () { chosenNight = n; renderNights(); sfx.pop(); });
         node.appendChild(b);
       });
     }
     row($("nights"), true); row($("endNights"), false);
     var N = NIGHTS[chosenNight - 1], b = nights.best[chosenNight];
-    $("nightTip").innerHTML = ico(N.icon) + " <b>Gabi " + chosenNight + ": " + N.name + ".</b> " + N.tip + (b >= 0 ? " Best mo: " + money(b) + "." : "");
+    $("nightTip").innerHTML = ico(N.icon) + " <b>Gabi " + chosenNight + ": " + N.name + ".</b> " + N.tip + (b >= 0 && b !== sessionBest ? " Best mo: " + money(b) + "." : "") + (chosenNight < 9 && !passed(chosenNight) ? " <b>Goal: " + money(GOAL) + " para sa Gabi " + (chosenNight + 1) + ".</b>" : "");
     if (state.phase === "ready") { state.night = chosenNight; renderHud(); }
   }
   function renderBest() {
@@ -2101,7 +2128,14 @@
     var s = $("startBest"); s.hidden = !(sessionBest > 0);
     s.innerHTML = ico("trophy") + " Best mo: " + money(sessionBest) + (bestRankTitle ? " · " + bestRankTitle : "") + (nightsDone() === 9 ? "<br>" + ico("star") + " Kumpleto mo ang siyam na gabi!" : "");
   }
-  function renderAll() { renderHud(); renderCustomers(); renderPots(); renderTray(); renderUpgrades(); }
+  /* seconds until SAKTO with the coals in the green */
+  function renderSecs() {
+    COOK_ORDER.forEach(function (type) {
+      var secs = Math.max(1, Math.round(effectiveZone(type)[0] / 100 * FOOD[type].cookSecs / (1.3 * (1 + .12 * lvl("bilis"))) * 2) / 2);
+      cookBtns[type].querySelector(".secs").textContent = secs + "s" + (type === "sapin" ? " x2" : "");
+    });
+  }
+  function renderAll() { renderSecs(); renderHud(); renderCustomers(); renderPots(); renderTray(); renderUpgrades(); }
 
   /* ================= THE PLAZA, DRAWN EVERY FRAME ================= */
   var clockT = 0, walkers = [], drops = [], sparks = [];
@@ -2335,11 +2369,12 @@
   /* ================= GAME LOOP ================= */
   function step(dt) {
     var N = night(), i;
-    state.elapsed += dt; state.timeLeft -= dt;
+    var live = state.guide ? 0 : dt; /* the clock waits while the first order is being taught */
+    state.elapsed += live; state.timeLeft -= live;
     if (state.tutT > 0) { state.tutT -= dt; if (state.tutT <= 0 && state.tut === 4) { state.tut = 5; say("{fan} Paypay: mas mainit na uling, mas mabilis maluto!"); } }
 
     /* charcoal cools down; paypay brings it back */
-    state.heat = Math.max(0, state.heat - dt * 2.4 * (N.cool || 1));
+    state.heat = Math.max(0, state.heat - live * 2.4 * (N.cool || 1));
     if (N.gust) {
       state.gustIn -= dt;
       if (state.gustIn <= 0) { state.gustIn = 13 + Math.random() * 3; state.gustT = 1.6; say("{wind} Bugso ng hangin! Nagliyab ang uling!"); sfx.gust(); }
@@ -2359,12 +2394,17 @@
     state.pots.forEach(function (pot) {
       if (!pot) return;
       var before = qualityOf(pot.progress, pot.type); pot.t += dt;
+      if (before === "sunog") pot.burnt += dt;
+      if (pot.hold) return;
       pot.progress += dt * speed * (1 + .12 * lvl("bilis")) * (100 / FOOD[pot.type].cookSecs);
       var q = qualityOf(pot.progress, pot.type); if (q === before) return;
       changed = true;
       if (q === "sakto") {
         if (!state.dark) sfx.ding();
-        if (pot.type === "sapin" && pot.stage === 1) say("{star} Layer 1 SAKTO! I-tap para sa layer 2!");
+        /* the very first order, and the first sapin-sapin, wait in the green until tapped */
+        if (state.guide || pot.type === "sapin" && !coach.sapin) { pot.hold = true; pot.progress += 5; }
+        if (pot.type === "sapin" && pot.stage === 1) say("{star} Layer 1 SAKTO! I-tap na (1 ng 2) para sa layer 2!");
+        else if (pot.type === "sapin") say("{star} Layer 2 SAKTO! I-tap ulit (2 ng 2) para kunin!");
         else if (state.tut === 1) { state.tut = 2; say("{star} SAKTO! I-tap na ang kalan!"); }
       }
       if (q === "toasty") { if (!state.dark) say("Toasty na ang " + FOOD[pot.type].name + "! Kunin na!"); sfx.warn(); }
@@ -2380,7 +2420,7 @@
       if (c.mode === "enter" && c.mt > .5) { c.mode = "wait"; c.mt = 0; }
       if (c.mode === "enter" || c.mode === "wait") {
         if (c.mode === "wait") c.t += dt;
-        c.patience -= dt;
+        c.patience -= live;
         if (c.patience <= 0) {
           c.mode = "leave"; c.mt = 0; state.walkouts++; breakCombo(); moved = true;
           say(c.person.name + ": “" + pick(WALK_LINES) + "” Combo reset!"); sfx.bad(); shakeApp();
@@ -2408,9 +2448,9 @@
       state.helperT = acted ? [0, 4, 2.5, 1.5][lvl("helper")] : .4;
     }
 
-    state.choirIn -= dt; state.spawnIn -= dt;
-    if (state.spawnIn <= 0) {
-      if (freeSlot() >= 0) {
+    state.choirIn -= live; state.spawnIn -= live;
+    if (state.spawnIn <= 0 && !state.guide) {
+      if (freeSlot() >= 0 && !(N.easy && custs().length >= (state.elapsed < 9 ? 1 : state.elapsed < 26 ? 2 : 3))) {
         spawnCustomer(); renderCustomers();
         state.spawnIn = (4.4 - state.elapsed / GAME_SECS * 1.9) * (.8 + Math.random() * .45) * (rushActive() ? .45 : 1);
       } else state.spawnIn = rushActive() ? .25 : .6;
@@ -2435,12 +2475,14 @@
   function startGame() {
     buzzUI(); state = freshState(); state.phase = "playing"; last = {}; potEls.forEach(function (p) { p.key = p.f = ""; });
     walkers.length = Math.min(walkers.length, 5); bits = []; flights = []; sparks = [];
-    spawnCustomer(); spawnCustomer(); state.spawnIn = 3.2;
+    state.guide = state.night === 1 && !coach.order;
+    if (state.guide) addCustomer(1, PEOPLE[0], [{ type: "bibingka", done: false, special: null }], 26, false);
+    else { spawnCustomer(); if (!night().easy) spawnCustomer(); state.spawnIn = 3.2; }
     el.startOverlay.hidden = el.pauseOverlay.hidden = el.endOverlay.hidden = true;
     el.paypay.disabled = false; el.paypay.lastChild.textContent = "Paypay!"; el.app.classList.remove("dark", "fever"); $("comboStat").classList.remove("fever");
     renderAll(); layout();
     banner("GABI " + state.night, night().name.toUpperCase(), "blue");
-    say(state.night === 1 ? "{hand} Pumili ng kakanin sa baba para sa unang suki!" : "{" + night().icon + "} " + night().tip);
+    say(state.guide ? "{hand} I-tap ang Bibingka sa baba, yung may !<br>Hindi pa tumatakbo ang oras." : state.night === 1 ? "{hand} Pumili ng kakanin sa baba para sa unang suki!" : "{" + night().icon + "} " + night().tip);
     sfx.bell(); musicStart();
   }
   function buzzUI() { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
@@ -2449,7 +2491,7 @@
     state.phase = "ended"; state.timeLeft = 0; state.feverT = 0; state.dark = false;
     var n = state.night, rank = rankFor(state.kita), prev = nights.best[n], first = !(prev >= 0), record = !first && state.kita > prev, wasAll = nightsDone() === 9;
     if (first || record) nights.best[n] = state.kita;
-    if (n < 9 && nights.open <= n) nights.open = n + 1;
+    if (n < 9 && nights.open <= n && state.kita >= GOAL) nights.open = n + 1;
     save(NIGHT_KEY, nights);
     if (state.kita > sessionBest) { sessionBest = state.kita; bestRankTitle = rank.title; saveBest(sessionBest, bestRankTitle); }
     meta.wallet += state.kita; meta.runs++; saveMeta();
@@ -2461,8 +2503,12 @@
     $("finalRank").innerHTML = ico(rank.icon) + " " + rank.title;
     $("recordWrap").innerHTML = record ? '<span class="record">BAGONG RECORD SA GABI ' + n + "!</span>" : "";
     $("finalLine").textContent = all && !wasAll ? "Natapos mo ang Simbang Gabi!" : rank.line;
-    var nx = $("nextBtn"); nx.hidden = n >= 9;
-    if (n < 9) nx.innerHTML = "Gabi " + (n + 1) + ": " + NIGHTS[n].name + "<small>" + ico(NIGHTS[n].icon) + " " + NIGHTS[n].tip + "</small>";
+    var up = RANKS[RANKS.indexOf(rank) - 1];
+    if (up && !(all && !wasAll)) $("finalLine").textContent += " " + money(up.min - state.kita) + " pa, " + up.title + " na!";
+    var f = state.from; $("kitaLine").textContent = [["Benta", f.benta], ["Sakto", f.sakto], ["Combo", f.combo], ["Bonus", f.bonus], ["Tip", f.tip], ["Fever", f.fever]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + " " + money(x[1]); }).join(" · ");
+    var nx = $("nextBtn"); nx.hidden = n >= 9; nx.disabled = n < 9 && nights.open <= n;
+    if (nx.disabled) nx.innerHTML = "Gabi " + (n + 1) + ": naka-lock pa<small>Kumita ng " + money(GOAL) + " sa Gabi " + n + " para mabuksan. Kulang ka ng " + money(GOAL - state.kita) + ".</small>";
+    else if (n < 9) nx.innerHTML = "Gabi " + (n + 1) + ": " + NIGHTS[n].name + "<small>" + ico(NIGHTS[n].icon) + " " + NIGHTS[n].tip + "</small>";
     $("challengeLine").innerHTML = ico("trophy") + " Kaya mo bang talunin ang " + money(state.kita) + " ko sa Gabi " + n + "? Best combo ko: ×" + state.bestCombo + " · " + upgradeTag();
     $("copyBtn").textContent = "Copy my score";
     $("iponLine").innerHTML = ico("coin") + " +" + money(state.kita) + " sa ipon. Total: " + money(meta.wallet) + (anyAffordable() ? ". May kaya ka nang i-upgrade!" : "");
@@ -2649,12 +2695,13 @@
   function buildRules() {
     function stove(type, u) { return function (g) { g.drawImage(kalanSprite(3), 0, 10); g.drawImage(potSprite(type, u, 2, 0), 0, 8); }; }
     function big(name, z) { return function (g) { var c = icon(name); g.imageSmoothingEnabled = false; g.drawImage(c, (48 - c.width * z) >> 1, (50 - c.height * z) >> 1, c.width * z, c.height * z); }; }
-    [["Magluto", "May ! sa kakaning order ng suki. Tap mo para maluto.", stove("bibingka", 0)],
+    [["Magluto", "May ! sa kakaning order ng suki. Tap mo para maluto. Nasa kanto kung ilang segundo bago mag-sakto.", stove("bibingka", 0)],
      ["Kunin pag SAKTO", "Tap ang kalan habang nasa green ang guhit.<span class=\"meter\"><i>hilaw</i><i>SAKTO</i><i>toasty</i></span>", stove("bibingka", 1.4)],
      ["I-serve", "Tap ang suki bago maubos ang pasensya niya.", function (g) { var p = person(PEOPLE[0], "happy"); [p.back, p.body, p.head].forEach(function (c) { g.drawImage(c, -6, -6); }); }],
      ["Magpaypay", "Lumalamig ang uling. Nasa green dapat para mabilis maluto.", big("fan", 3)],
      ["Mag-combo", "Bawat ika-10 sunod-sunod, doble kita! Balik sa zero kapag hilaw, nasunog o may umalis.", big("fire", 3)],
-     ["Tandaan", "Sapin-sapin: dalawang layer, dalawang tap. Sa dulo, rush hour na!", function (g) { g.drawImage(foodSprite("sapin", "sakto"), 10, 14); }]
+     ["Sapin-sapin", "Dalawang tap: sa green para sa layer 2, tapos sa green ulit para kunin.", function (g) { g.drawImage(foodSprite("sapin", "sakto"), 10, 14); }],
+     ["Kita", "Presyo, +₱15 pag sakto, +₱2 bawat combo, at tip pag mabilis. " + money(GOAL) + " sa isang gabi ang magbubukas ng susunod.", big("coin", 3)]
     ].forEach(function (r) {
       var li = document.createElement("li"), c = document.createElement("canvas"), d = document.createElement("div");
       c.width = 48; c.height = 50; c.style.width = "60px"; c.style.height = "62.5px"; c.setAttribute("aria-hidden", "true"); r[2](c.getContext("2d"));
@@ -2670,7 +2717,7 @@
     if ((state.phase === "ready" || state.phase === "ended") && (e.key === "Enter" || e.key === " ")) { startGame(); return; }
     var i = parseInt(e.key, 10) - 1;
     if (i >= 0 && i < COOK_ORDER.length) startCooking(COOK_ORDER[i]);
-    var k = e.key.toLowerCase(), pk = "asdfg".indexOf(k), ck = "jkl".indexOf(k);
+    var k = e.key.toLowerCase(), pk = Math.max("asdfg".indexOf(k), "qwert".indexOf(k)), ck = "jkl".indexOf(k);
     if (pk >= 0 && pk < state.pots.length && k.length === 1) tapPot(pk);
     if (ck >= 0 && k.length === 1 && state.slots[ck]) serveCustomer(state.slots[ck]);
     if (k === "f" && state.pots.length < 4) el.paypay.click();
