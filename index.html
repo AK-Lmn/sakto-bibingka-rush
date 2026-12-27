@@ -1646,6 +1646,7 @@
   }
 
   /* ================= SCORE PICTURE ================= */
+  var GAME_LINK = "sakto-bibingka-rush.vercel.app";
   var shareBlob = null, shareUrl = "";
   function makeScoreCard(rank) {
     /* painted at 216 x 216, then blown up five times */
@@ -1668,7 +1669,7 @@
     line("₱" + state.kita.toLocaleString("en-US"), 868, 140, "#2c8a3e");
     line(rank.title, 926, 50, "#c2255c");
     line("Served " + state.served + " · Best combo ×" + state.bestCombo + " · " + upgradeTag(), 972, 30, "#4a2414");
-    line("Kaya mo bang talunin? React sa game post!", 1010, 30, "#4a2414"); line("#appbuildersphgamejam2026", 1042, 30, "#a3263e");
+    line("Kaya mo bang talunin? " + GAME_LINK, 1010, 30, "#4a2414"); line("#appbuildersphgamejam2026", 1042, 30, "#a3263e");
     shareBlob = null;
     c.toBlob(function (b) { shareBlob = b; }, "image/png");
     shareUrl = c.toDataURL("image/png");
@@ -2512,7 +2513,7 @@
   });
   $("copyBtn").addEventListener("click", function () {
     var text = stallName() + " sa SAKTO! Bibingka Rush: kumita ako ng " + money(state.kita) + " sa Gabi " + state.night + " (" + night().name + ")! Rank: " + rankFor(state.kita).title +
-      " · Best combo ×" + state.bestCombo + " · Served " + state.served + " suki · " + upgradeTag() + ".\nKaya mo bang talunin ang " + money(state.kita) + " ko? Nag-enjoy ka? React sa mismong game post!\n#appbuildersphgamejam2026";
+      " · Best combo ×" + state.bestCombo + " · Served " + state.served + " suki · " + upgradeTag() + ".\nKaya mo bang talunin ang " + money(state.kita) + " ko? Laro na: https://" + GAME_LINK + "\nNag-enjoy ka? React sa mismong game post!\n#appbuildersphgamejam2026";
     var btn = this; function done() { btn.textContent = "Copied!"; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
     function fallback() {
@@ -2624,7 +2625,7 @@
     rows.forEach(function (t, n) { line(t, 808 + size * .35 + (n - (rows.length - 1) / 2) * size * 1.1, size, "#a3263e"); });
     for (i = 1; i <= 9; i++) total += Math.max(0, nights.best[i] || 0);
     line(stallName() + " · Siyam na gabi · " + money(total), 964, 40, "#2c8a3e");
-    line("sakto-bibingka-rush.vercel.app", 1006, 30, "#4a2414"); line("#appbuildersphgamejam2026", 1040, 30, "#a3263e");
+    line(GAME_LINK, 1006, 30, "#4a2414"); line("#appbuildersphgamejam2026", 1040, 30, "#a3263e");
     wish.blob = null; c.toBlob(function (b) { wish.blob = b; }, "image/png"); wish.url = c.toDataURL("image/png");
   }
   $("wishBtnStart").addEventListener("click", openWish);
